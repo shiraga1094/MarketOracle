@@ -9,6 +9,7 @@ import numpy as np
 import pandas as pd
 
 from .config import resolve
+from .data.exog import build_exog
 from .data.dataset import SampleBank, build_panel, build_samples
 from .data.news import NewsIndex, load_news
 from .data.prices import load_prices, load_universe
@@ -58,7 +59,8 @@ def load_news_features(cfg: dict) -> tuple[np.ndarray, np.ndarray]:
 def load_bank(cfg: dict, verbose: bool = True) -> SampleBank:
     processed = resolve(cfg, "processed")
     d = cfg["data"]
-    key = hashlib.md5(json.dumps({**d, "_bank_version": BANK_VERSION}, sort_keys=True).encode()).hexdigest()[:10]
+    kd = {k: v for k, v in d.items() if d.get("exog") or k not in ("exog", "exog_lag")}  # old caches stay valid
+    key = hashlib.md5(json.dumps({**kd, "_bank_version": BANK_VERSION}, sort_keys=True).encode()).hexdigest()[:10]
     cache = processed / f"bank_{key}.pkl"
     if cache.exists():
         with open(cache, "rb") as fh:
@@ -67,7 +69,12 @@ def load_bank(cfg: dict, verbose: bool = True) -> SampleBank:
     px = pd.read_csv(processed / f"prices_{d['price_source']}.csv", dtype={"stock_id": str}, parse_dates=["date"])
     taiex = pd.read_csv(processed / "taiex.csv", parse_dates=["date"])
     news = pd.read_pickle(processed / "news.pkl")
-    panel = build_panel(px, taiex)
+    exog_fn = None
+    if d.get("exog"):
+        def exog_fn(dates, stock_ids, volume):
+            return build_exog(resolve(cfg, "raw"), processed, dates, stock_ids, volume, list(d["exog"]),
+                              d.get("exog_lag", 1))
+    panel = build_panel(px, taiex, exog_fn=exog_fn)
     index = NewsIndex(news, news["text_id"].to_numpy())
     bank = build_samples(panel, index, d["window"], d["news_days"], d["max_news"], d["close_time"],
                          start=cfg["evaluation"]["first_data_day"], include_market=d["include_market_news"])

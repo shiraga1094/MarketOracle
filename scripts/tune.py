@@ -9,11 +9,11 @@ tuned on the test set. Afterwards evaluate the chosen setting once with run_expe
     python scripts/tune.py --only base calibrate   # some candidates
 """
 import argparse
-import json
+import re
 
 import _common  # noqa: F401
-import numpy as np
 import pandas as pd
+import yaml
 
 from marketoracle.config import load_config, resolve, with_overrides
 from marketoracle.pipeline import load_bank, news_features_for
@@ -47,9 +47,8 @@ args = ap.parse_args()
 cands = {k: v for k, v in CANDIDATES.items() if not args.only or k in args.only}
 for e in args.extra:
     name, _, kv = e.partition(":")
-    cands[name] = {k: json.loads(v) if v[:1] in "0123456789-[{tf" and v not in ("true", "false") else
-                   (v == "true" if v in ("true", "false") else v)
-                   for k, v in (x.split("=") for x in kv.split(","))}
+    parts = re.split(r",(?![^\[]*\])", kv)  # commas inside [..] lists belong to the value
+    cands[name] = {k: yaml.safe_load(v) for k, v in (x.split("=", 1) for x in parts)}
 
 base = load_config(args.config)
 out_dir = resolve(base, "results") / "tuning"
@@ -57,8 +56,12 @@ out_dir.mkdir(parents=True, exist_ok=True)
 log = out_dir / "tuning_runs.csv"
 done = pd.read_csv(log) if log.exists() else pd.DataFrame()
 
+NEWS_ONLY = {"data.max_news", "data.news_days", "data.include_market_news"}
+
 for name, ov in cands.items():
     for variant in args.variants:
+        if variant == "price" and ov and set(ov) <= NEWS_ONLY:
+            continue  # setting only affects the news branch
         for b in args.backbones:
             for seed in args.seeds:
                 if not done.empty and ((done.candidate == name) & (done.variant == variant) & (done.backbone == b)

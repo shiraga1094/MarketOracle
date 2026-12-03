@@ -36,7 +36,9 @@ class Panel:
     ohl: np.ndarray                  # [T, N, 3] raw open / high / low (NaN if unavailable)
 
 
-def build_panel(px: pd.DataFrame, taiex: pd.DataFrame, use_ohlcv: bool | None = None) -> Panel:
+def build_panel(px: pd.DataFrame, taiex: pd.DataFrame, use_ohlcv: bool | None = None,
+                exog_fn=None) -> Panel:
+    """exog_fn(dates, stock_ids, volume) -> {name: wide frame}: extra features (see data/exog.py)."""
     dates = pd.DatetimeIndex(sorted(set(taiex["date"]) & set(px["date"])))
     stock_ids = sorted(px["stock_id"].unique())
 
@@ -74,6 +76,11 @@ def build_panel(px: pd.DataFrame, taiex: pd.DataFrame, use_ohlcv: bool | None = 
         for n in OHLCV_FEATURES:  # a missing candle is neutral (0), it must not drop the sample
             f[n] = f[n].fillna(0.0).where(r.notna())
         names += OHLCV_FEATURES
+
+    if exog_fn is not None:  # extra daily features; unavailable values are neutral (0)
+        for n, v in exog_fn(dates, stock_ids, wide("volume")).items():
+            f[n] = v.replace([np.inf, -np.inf], np.nan).fillna(0.0).where(r.notna())
+            names.append(n)
 
     feats = np.stack([f[n].to_numpy(np.float64) for n in names], axis=-1).astype(np.float32)
     feats[~np.isfinite(feats)] = np.nan

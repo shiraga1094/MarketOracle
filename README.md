@@ -154,6 +154,38 @@ Walk-forward test 2024-01 … 2026-11 (34,092 stock-days), 5 seeds per neural mo
   FinBERT sentiment score was about as good as the full embedding.
 * DA ≈ 51%, and the Sharpe ratios are before trading costs (Taiwan round-trip cost ≈ 0.4%).
 
+### Improvement search (`scripts/tune.py`, chosen on validation only)
+
+Every candidate was trained on all 6 folds x 4 models x 2 seeds. The score is the validation MSE
+divided by the naive forecast's MSE (seed noise ≈ 0.24%). Only the chosen setting was then run on the
+test periods, once.
+
+| change vs default | val MSE / naive | wins vs default (fold x seed x model) |
+|---|---|---|
+| stronger regularisation (dropout 0.4, wd 1e-2) | −0.15% | 30/48 |
+| smaller model (d 64, 1 layer) | −0.13% | 29/48 |
+| close-only loss (`ohl_weight 0`) | −0.09% | 28/48 |
+| **all three combined → `configs/tuned.yaml`** | **−0.34%** | **36/48** |
+| calibration, Huber loss, lower lr, 10-day window | −0.07 … +0.14% | ≤ 25/48 |
+| fewer headlines (K=20) / shorter news window (3 days) | +0.11% / +0.25% | 9/24 / 5/24 |
+| add market-wide headlines | +0.77% | 4/24 |
+| extra data on top of tuned (`data.exog`): margin / SBL / day-trading, institutional flows, futures OI, put/call ratio, NASDAQ | −0.14 … +0.05% | ≤ 21/48 |
+
+Test results with `configs/tuned.yaml` (5 seeds, `results_tuned/report.md`):
+
+| model | MSE ×1e4 default → tuned | R²oos % (tuned) |
+|---|---|---|
+| Price-only LSTM | 6.529 → 6.399 | −0.24 |
+| News LSTM | 6.415 → 6.389 | −0.08 |
+| Price-only Transformer | 6.420 → 6.372 | +0.19 |
+| **News Transformer** | 6.384 → **6.363** | **+0.32** (best model; DM vs naive p = 0.38) |
+| LSTM + Transformer average (news) | 6.385 → 6.371 | +0.20 |
+
+The tuned setting helps every model, the price-only ones most. Because of that, the news-vs-price
+gap gets smaller (DM p = 0.11 for LSTM, 0.20 for Transformer). Much of the default news gain was a
+regularisation effect on an overfitting price-only network. With `ohl_weight 0` the open/high/low
+outputs are not trained, so draw K-line charts with the default models.
+
 Figures in `results/figures/`: `splits.png`, `loss_curve_{lstm,transformer}.png`,
 `kline_<stock>_<model>.png` (predicted vs actual K-line), `cumulative_return_*.png`, `per_period_gain.png`.
 The predicted candles are one-day-ahead and very small. The models predict moves close to zero, so

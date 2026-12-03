@@ -1,0 +1,223 @@
+base             price lstm        s0: val MSE/naive 0.9937  val DA 0.5179
+base             price lstm        s1: val MSE/naive 0.9912  val DA 0.5211
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+base             price transformer s0: val MSE/naive 0.9913  val DA 0.5253
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+base             price transformer s1: val MSE/naive 0.9944  val DA 0.5206
+base             news  lstm        s0: val MSE/naive 0.9896  val DA 0.5221
+base             news  lstm        s1: val MSE/naive 0.9912  val DA 0.5168
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+base             news  transformer s0: val MSE/naive 0.9934  val DA 0.5253
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+base             news  transformer s1: val MSE/naive 0.9914  val DA 0.5307
+calibrate        price lstm        s0: val MSE/naive 0.9906  val DA 0.5144
+calibrate        price lstm        s1: val MSE/naive 0.9898  val DA 0.5205
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+calibrate        price transformer s0: val MSE/naive 0.9895  val DA 0.5260
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+calibrate        price transformer s1: val MSE/naive 0.9909  val DA 0.5156
+calibrate        news  lstm        s0: val MSE/naive 0.9925  val DA 0.5236
+calibrate        news  lstm        s1: val MSE/naive 0.9914  val DA 0.5168
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+calibrate        news  transformer s0: val MSE/naive 0.9963  val DA 0.5257
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+calibrate        news  transformer s1: val MSE/naive 0.9897  val DA 0.5358
+huber            price lstm        s0: val MSE/naive 0.9942  val DA 0.5207
+huber            price lstm        s1: val MSE/naive 0.9940  val DA 0.5185
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+huber            price transformer s0: val MSE/naive 0.9924  val DA 0.5328
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+huber            price transformer s1: val MSE/naive 0.9968  val DA 0.5305
+huber            news  lstm        s0: val MSE/naive 0.9894  val DA 0.5286
+huber            news  lstm        s1: val MSE/naive 0.9937  val DA 0.5229
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+huber            news  transformer s0: val MSE/naive 0.9940  val DA 0.5244
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+huber            news  transformer s1: val MSE/naive 0.9905  val DA 0.5337
+huber+calibrate  price lstm        s0: val MSE/naive 0.9956  val DA 0.5178
+huber+calibrate  price lstm        s1: val MSE/naive 0.9949  val DA 0.5213
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+huber+calibrate  price transformer s0: val MSE/naive 0.9910  val DA 0.5326
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+huber+calibrate  price transformer s1: val MSE/naive 0.9944  val DA 0.5208
+huber+calibrate  news  lstm        s0: val MSE/naive 0.9900  val DA 0.5288
+huber+calibrate  news  lstm        s1: val MSE/naive 0.9929  val DA 0.5212
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+huber+calibrate  news  transformer s0: val MSE/naive 0.9942  val DA 0.5251
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+huber+calibrate  news  transformer s1: val MSE/naive 0.9905  val DA 0.5275
+small_model      price lstm        s0: val MSE/naive 0.9905  val DA 0.5221
+small_model      price lstm        s1: val MSE/naive 0.9890  val DA 0.5168
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+small_model      price transformer s0: val MSE/naive 0.9945  val DA 0.5309
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+small_model      price transformer s1: val MSE/naive 0.9897  val DA 0.5286
+small_model      news  lstm        s0: val MSE/naive 0.9899  val DA 0.5190
+small_model      news  lstm        s1: val MSE/naive 0.9900  val DA 0.5243
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+small_model      news  transformer s0: val MSE/naive 0.9897  val DA 0.5221
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+small_model      news  transformer s1: val MSE/naive 0.9927  val DA 0.5210
+strong_reg       price lstm        s0: val MSE/naive 0.9914  val DA 0.5130
+strong_reg       price lstm        s1: val MSE/naive 0.9912  val DA 0.5158
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+strong_reg       price transformer s0: val MSE/naive 0.9911  val DA 0.5194
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+strong_reg       price transformer s1: val MSE/naive 0.9904  val DA 0.5154
+strong_reg       news  lstm        s0: val MSE/naive 0.9907  val DA 0.5191
+strong_reg       news  lstm        s1: val MSE/naive 0.9920  val DA 0.5132
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+strong_reg       news  transformer s0: val MSE/naive 0.9881  val DA 0.5240
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+strong_reg       news  transformer s1: val MSE/naive 0.9893  val DA 0.5226
+low_lr           price lstm        s0: val MSE/naive 0.9915  val DA 0.5120
+low_lr           price lstm        s1: val MSE/naive 0.9907  val DA 0.5155
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+low_lr           price transformer s0: val MSE/naive 0.9940  val DA 0.5277
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+low_lr           price transformer s1: val MSE/naive 0.9955  val DA 0.5177
+low_lr           news  lstm        s0: val MSE/naive 0.9935  val DA 0.5218
+low_lr           news  lstm        s1: val MSE/naive 0.9915  val DA 0.5097
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+low_lr           news  transformer s0: val MSE/naive 0.9936  val DA 0.5253
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  self.seq = nn.TransformerEncoder(layer, num_layers)

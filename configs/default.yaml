@@ -16,6 +16,8 @@ data:
   max_news: 50               # "50 news articles": most recent K headlines in the window
   include_market_news: false # also add 0050 / whole-market headlines to every stock
   close_time: "13:30"        # Taipei market close; only news published before it is usable for t+1
+  exog: []                   # extra feature groups: margin sbl daytrade inst futures us (data/exog.py)
+  exog_lag: 1                # TWSE/TAIFEX reports of day d come out after the close -> used from d+1
 
 finbert:
   model: yiyanghkust/finbert-tone-chinese   # Chinese FinBERT (headlines are Traditional Chinese)
