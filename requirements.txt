@@ -1,0 +1,11 @@
+torch>=2.3
+numpy
+pandas
+transformers>=4.40
+safetensors
+scikit-learn
+scipy
+matplotlib
+pyyaml
+tqdm
+yfinance  # optional: OHLCV source (--price-source yfinance)
