@@ -1,0 +1,619 @@
+  [2024H1] naive: mse=4.575e-04 DA=nan SharpeLS=nan {}
+  [2024H2] naive: mse=5.008e-04 DA=nan SharpeLS=nan {}
+  [2025H1] naive: mse=6.869e-04 DA=nan SharpeLS=nan {}
+  [2025H2] naive: mse=4.083e-04 DA=nan SharpeLS=nan {}
+  [2026H1] naive: mse=9.311e-04 DA=nan SharpeLS=nan {}
+  [2026H2] naive: mse=9.610e-04 DA=nan SharpeLS=nan {}
+  [2024H1] mean: mse=4.556e-04 DA=0.511 SharpeLS=3.13 {}
+  [2024H2] mean: mse=5.027e-04 DA=0.501 SharpeLS=0.36 {}
+  [2025H1] mean: mse=6.877e-04 DA=0.524 SharpeLS=0.56 {}
+  [2025H2] mean: mse=4.068e-04 DA=0.506 SharpeLS=3.26 {}
+  [2026H1] mean: mse=9.258e-04 DA=0.522 SharpeLS=3.90 {}
+  [2026H2] mean: mse=9.612e-04 DA=0.507 SharpeLS=0.83 {}
+  [2024H1] ridge: mse=4.555e-04 DA=0.511 SharpeLS=3.13 {'alpha': 10000000.0}
+  [2024H2] ridge: mse=5.037e-04 DA=0.504 SharpeLS=0.41 {'alpha': 100000.0}
+  [2025H1] ridge: mse=6.867e-04 DA=0.523 SharpeLS=0.54 {'alpha': 1000000.0}
+  [2025H2] ridge: mse=4.155e-04 DA=0.489 SharpeLS=1.36 {'alpha': 10000.0}
+  [2026H1] ridge: mse=9.237e-04 DA=0.523 SharpeLS=3.92 {'alpha': 1000000.0}
+  [2026H2] ridge: mse=9.631e-04 DA=0.507 SharpeLS=0.82 {'alpha': 1000000.0}
+price         lstm        seed=0
+  [2024H1] train=8750 val=3100 test=5850 best_epoch=5/11 mse=4.538e-04 (zero 4.575e-04) DA=0.513 SharpeLS=3.32 (1.4s)
+price         lstm        seed=0
+  [2024H2] train=14700 val=3000 test=6209 best_epoch=5/11 mse=5.106e-04 (zero 5.008e-04) DA=0.508 SharpeLS=0.73 (2.1s)
+price         lstm        seed=0
+  [2025H1] train=20873 val=3037 test=5800 best_epoch=2/8 mse=6.857e-04 (zero 6.869e-04) DA=0.507 SharpeLS=-0.34 (2.1s)
+price         lstm        seed=0
+  [2025H2] train=26709 val=3000 test=6212 best_epoch=3/9 mse=4.060e-04 (zero 4.083e-04) DA=0.507 SharpeLS=3.83 (3.0s)
+price         lstm        seed=0
+  [2026H1] train=32935 val=2989 test=5769 best_epoch=7/13 mse=9.283e-04 (zero 9.311e-04) DA=0.540 SharpeLS=5.54 (5.2s)
+price         lstm        seed=0
+  [2026H2] train=38690 val=3000 test=4252 best_epoch=6/12 mse=1.195e-03 (zero 9.610e-04) DA=0.493 SharpeLS=-0.88 (5.7s)
+price         lstm        seed=1
+  [2024H1] train=8750 val=3100 test=5850 best_epoch=5/11 mse=4.534e-04 (zero 4.575e-04) DA=0.515 SharpeLS=3.39 (1.3s)
+price         lstm        seed=1
+  [2024H2] train=14700 val=3000 test=6209 best_epoch=5/11 mse=5.063e-04 (zero 5.008e-04) DA=0.500 SharpeLS=0.29 (2.1s)
+price         lstm        seed=1
+  [2025H1] train=20873 val=3037 test=5800 best_epoch=2/8 mse=6.867e-04 (zero 6.869e-04) DA=0.513 SharpeLS=-0.10 (2.3s)
+price         lstm        seed=1
+  [2025H2] train=26709 val=3000 test=6212 best_epoch=3/9 mse=4.069e-04 (zero 4.083e-04) DA=0.501 SharpeLS=3.22 (3.3s)
+price         lstm        seed=1
+  [2026H1] train=32935 val=2989 test=5769 best_epoch=11/17 mse=1.023e-03 (zero 9.311e-04) DA=0.527 SharpeLS=4.45 (7.1s)
+price         lstm        seed=1
+  [2026H2] train=38690 val=3000 test=4252 best_epoch=5/11 mse=1.143e-03 (zero 9.610e-04) DA=0.500 SharpeLS=-1.14 (5.3s)
+price         lstm        seed=2
+  [2024H1] train=8750 val=3100 test=5850 best_epoch=5/11 mse=4.534e-04 (zero 4.575e-04) DA=0.519 SharpeLS=3.70 (1.2s)
+price         lstm        seed=2
+  [2024H2] train=14700 val=3000 test=6209 best_epoch=4/10 mse=5.047e-04 (zero 5.008e-04) DA=0.507 SharpeLS=0.57 (1.7s)
+price         lstm        seed=2
+  [2025H1] train=20873 val=3037 test=5800 best_epoch=1/7 mse=6.847e-04 (zero 6.869e-04) DA=0.513 SharpeLS=-0.13 (1.6s)
+price         lstm        seed=2
+  [2025H2] train=26709 val=3000 test=6212 best_epoch=3/9 mse=4.074e-04 (zero 4.083e-04) DA=0.501 SharpeLS=2.30 (2.7s)
+price         lstm        seed=2
+  [2026H1] train=32935 val=2989 test=5769 best_epoch=7/13 mse=9.141e-04 (zero 9.311e-04) DA=0.533 SharpeLS=5.75 (4.8s)
+price         lstm        seed=2
+  [2026H2] train=38690 val=3000 test=4252 best_epoch=3/9 mse=1.017e-03 (zero 9.610e-04) DA=0.498 SharpeLS=0.20 (4.5s)
+price         lstm        seed=3
+  [2024H1] train=8750 val=3100 test=5850 best_epoch=8/14 mse=4.545e-04 (zero 4.575e-04) DA=0.521 SharpeLS=4.12 (1.8s)
+price         lstm        seed=3
+  [2024H2] train=14700 val=3000 test=6209 best_epoch=4/10 mse=5.110e-04 (zero 5.008e-04) DA=0.504 SharpeLS=0.51 (2.0s)
+price         lstm        seed=3
+  [2025H1] train=20873 val=3037 test=5800 best_epoch=1/7 mse=6.850e-04 (zero 6.869e-04) DA=0.525 SharpeLS=0.59 (2.0s)
+price         lstm        seed=3
+  [2025H2] train=26709 val=3000 test=6212 best_epoch=2/8 mse=4.074e-04 (zero 4.083e-04) DA=0.503 SharpeLS=1.31 (2.9s)
+price         lstm        seed=3
+  [2026H1] train=32935 val=2989 test=5769 best_epoch=13/19 mse=9.987e-04 (zero 9.311e-04) DA=0.521 SharpeLS=3.79 (8.4s)
+price         lstm        seed=3
+  [2026H2] train=38690 val=3000 test=4252 best_epoch=2/8 mse=9.682e-04 (zero 9.610e-04) DA=0.507 SharpeLS=0.85 (4.2s)
+price         lstm        seed=4
+  [2024H1] train=8750 val=3100 test=5850 best_epoch=4/10 mse=4.538e-04 (zero 4.575e-04) DA=0.511 SharpeLS=3.13 (1.3s)
+price         lstm        seed=4
+  [2024H2] train=14700 val=3000 test=6209 best_epoch=5/11 mse=5.088e-04 (zero 5.008e-04) DA=0.501 SharpeLS=0.28 (2.3s)
+price         lstm        seed=4
+  [2025H1] train=20873 val=3037 test=5800 best_epoch=2/8 mse=6.837e-04 (zero 6.869e-04) DA=0.516 SharpeLS=0.50 (2.3s)
+price         lstm        seed=4
+  [2025H2] train=26709 val=3000 test=6212 best_epoch=4/10 mse=4.094e-04 (zero 4.083e-04) DA=0.498 SharpeLS=2.15 (3.7s)
+price         lstm        seed=4
+  [2026H1] train=32935 val=2989 test=5769 best_epoch=6/12 mse=9.130e-04 (zero 9.311e-04) DA=0.524 SharpeLS=5.03 (5.3s)
+price         lstm        seed=4
+  [2026H2] train=38690 val=3000 test=4252 best_epoch=7/13 mse=1.254e-03 (zero 9.610e-04) DA=0.506 SharpeLS=-0.08 (6.7s)
+price         transformer seed=0
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  [2024H1] train=8750 val=3100 test=5850 best_epoch=1/7 mse=4.527e-04 (zero 4.575e-04) DA=0.519 SharpeLS=3.94 (1.6s)
+price         transformer seed=0
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  [2024H2] train=14700 val=3000 test=6209 best_epoch=3/9 mse=5.186e-04 (zero 5.008e-04) DA=0.510 SharpeLS=0.21 (3.2s)
+price         transformer seed=0
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  [2025H1] train=20873 val=3037 test=5800 best_epoch=6/12 mse=7.050e-04 (zero 6.869e-04) DA=0.515 SharpeLS=-0.02 (5.9s)
+price         transformer seed=0
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  [2025H2] train=26709 val=3000 test=6212 best_epoch=3/9 mse=4.115e-04 (zero 4.083e-04) DA=0.506 SharpeLS=1.42 (5.6s)
+price         transformer seed=0
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  [2026H1] train=32935 val=2989 test=5769 best_epoch=3/9 mse=9.272e-04 (zero 9.311e-04) DA=0.513 SharpeLS=2.74 (6.9s)
+price         transformer seed=0
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  [2026H2] train=38690 val=3000 test=4252 best_epoch=1/7 mse=9.614e-04 (zero 9.610e-04) DA=0.507 SharpeLS=2.90 (6.4s)
+price         transformer seed=1
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  [2024H1] train=8750 val=3100 test=5850 best_epoch=1/7 mse=4.550e-04 (zero 4.575e-04) DA=0.511 SharpeLS=2.57 (1.6s)
+price         transformer seed=1
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  [2024H2] train=14700 val=3000 test=6209 best_epoch=3/9 mse=5.165e-04 (zero 5.008e-04) DA=0.501 SharpeLS=0.35 (3.2s)
+price         transformer seed=1
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  [2025H1] train=20873 val=3037 test=5800 best_epoch=2/8 mse=6.971e-04 (zero 6.869e-04) DA=0.526 SharpeLS=0.69 (3.9s)
+price         transformer seed=1
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  [2025H2] train=26709 val=3000 test=6212 best_epoch=5/11 mse=4.170e-04 (zero 4.083e-04) DA=0.510 SharpeLS=1.27 (6.8s)
+price         transformer seed=1
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  [2026H1] train=32935 val=2989 test=5769 best_epoch=2/8 mse=9.310e-04 (zero 9.311e-04) DA=0.513 SharpeLS=3.31 (6.2s)
+price         transformer seed=1
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  [2026H2] train=38690 val=3000 test=4252 best_epoch=2/8 mse=9.898e-04 (zero 9.610e-04) DA=0.515 SharpeLS=1.65 (7.3s)
+price         transformer seed=2
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  [2024H1] train=8750 val=3100 test=5850 best_epoch=2/8 mse=4.542e-04 (zero 4.575e-04) DA=0.534 SharpeLS=3.84 (1.8s)
+price         transformer seed=2
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  [2024H2] train=14700 val=3000 test=6209 best_epoch=3/9 mse=5.149e-04 (zero 5.008e-04) DA=0.522 SharpeLS=1.05 (3.2s)
+price         transformer seed=2
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  [2025H1] train=20873 val=3037 test=5800 best_epoch=1/7 mse=6.876e-04 (zero 6.869e-04) DA=0.505 SharpeLS=-0.11 (3.5s)
+price         transformer seed=2
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  [2025H2] train=26709 val=3000 test=6212 best_epoch=1/7 mse=4.107e-04 (zero 4.083e-04) DA=0.498 SharpeLS=1.28 (4.4s)
+price         transformer seed=2
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  [2026H1] train=32935 val=2989 test=5769 best_epoch=10/16 mse=9.678e-04 (zero 9.311e-04) DA=0.503 SharpeLS=1.14 (12.3s)
+price         transformer seed=2
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  [2026H2] train=38690 val=3000 test=4252 best_epoch=1/7 mse=9.783e-04 (zero 9.610e-04) DA=0.519 SharpeLS=1.57 (6.3s)
+price         transformer seed=3
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  [2024H1] train=8750 val=3100 test=5850 best_epoch=2/8 mse=4.538e-04 (zero 4.575e-04) DA=0.527 SharpeLS=3.87 (1.8s)
+price         transformer seed=3
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  [2024H2] train=14700 val=3000 test=6209 best_epoch=1/7 mse=5.032e-04 (zero 5.008e-04) DA=0.509 SharpeLS=0.43 (2.5s)
+price         transformer seed=3
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  [2025H1] train=20873 val=3037 test=5800 best_epoch=2/8 mse=6.893e-04 (zero 6.869e-04) DA=0.528 SharpeLS=1.27 (4.0s)
+price         transformer seed=3
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  [2025H2] train=26709 val=3000 test=6212 best_epoch=4/10 mse=4.093e-04 (zero 4.083e-04) DA=0.504 SharpeLS=2.38 (6.3s)
+price         transformer seed=3
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  [2026H1] train=32935 val=2989 test=5769 best_epoch=1/7 mse=9.324e-04 (zero 9.311e-04) DA=0.511 SharpeLS=1.06 (5.4s)
+price         transformer seed=3
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  [2026H2] train=38690 val=3000 test=4252 best_epoch=4/10 mse=1.001e-03 (zero 9.610e-04) DA=0.517 SharpeLS=1.51 (9.0s)
+price         transformer seed=4
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  [2024H1] train=8750 val=3100 test=5850 best_epoch=1/7 mse=4.532e-04 (zero 4.575e-04) DA=0.519 SharpeLS=3.07 (1.6s)
+price         transformer seed=4
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  [2024H2] train=14700 val=3000 test=6209 best_epoch=2/8 mse=5.068e-04 (zero 5.008e-04) DA=0.515 SharpeLS=0.86 (2.8s)
+price         transformer seed=4
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  [2025H1] train=20873 val=3037 test=5800 best_epoch=4/10 mse=7.050e-04 (zero 6.869e-04) DA=0.515 SharpeLS=0.43 (5.0s)
+price         transformer seed=4
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  [2025H2] train=26709 val=3000 test=6212 best_epoch=1/7 mse=4.128e-04 (zero 4.083e-04) DA=0.496 SharpeLS=-1.02 (4.4s)
+price         transformer seed=4
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  [2026H1] train=32935 val=2989 test=5769 best_epoch=2/8 mse=9.313e-04 (zero 9.311e-04) DA=0.525 SharpeLS=4.23 (6.1s)
+price         transformer seed=4
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  [2026H2] train=38690 val=3000 test=4252 best_epoch=2/8 mse=1.011e-03 (zero 9.610e-04) DA=0.505 SharpeLS=0.56 (7.1s)
+news          lstm        seed=0
+  [2024H1] train=8750 val=3100 test=5850 best_epoch=4/10 mse=4.553e-04 (zero 4.575e-04) DA=0.514 SharpeLS=3.30 (3.0s)
+news          lstm        seed=0
+  [2024H2] train=14700 val=3000 test=6209 best_epoch=4/10 mse=5.123e-04 (zero 5.008e-04) DA=0.505 SharpeLS=0.44 (4.8s)
+news          lstm        seed=0
+  [2025H1] train=20873 val=3037 test=5800 best_epoch=3/9 mse=6.828e-04 (zero 6.869e-04) DA=0.523 SharpeLS=0.88 (6.0s)
+news          lstm        seed=0
+  [2025H2] train=26709 val=3000 test=6212 best_epoch=4/10 mse=4.115e-04 (zero 4.083e-04) DA=0.503 SharpeLS=1.79 (8.5s)
+news          lstm        seed=0
+  [2026H1] train=32935 val=2989 test=5769 best_epoch=1/7 mse=9.192e-04 (zero 9.311e-04) DA=0.522 SharpeLS=3.89 (7.2s)
+news          lstm        seed=0
+  [2026H2] train=38690 val=3000 test=4252 best_epoch=5/11 mse=1.098e-03 (zero 9.610e-04) DA=0.507 SharpeLS=1.33 (13.3s)
+news          lstm        seed=1
+  [2024H1] train=8750 val=3100 test=5850 best_epoch=4/10 mse=4.564e-04 (zero 4.575e-04) DA=0.514 SharpeLS=3.03 (3.0s)
+news          lstm        seed=1
+  [2024H2] train=14700 val=3000 test=6209 best_epoch=4/10 mse=5.123e-04 (zero 5.008e-04) DA=0.505 SharpeLS=0.27 (4.8s)
+news          lstm        seed=1
+  [2025H1] train=20873 val=3037 test=5800 best_epoch=3/9 mse=6.844e-04 (zero 6.869e-04) DA=0.517 SharpeLS=0.80 (6.0s)
+news          lstm        seed=1
+  [2025H2] train=26709 val=3000 test=6212 best_epoch=3/9 mse=4.081e-04 (zero 4.083e-04) DA=0.502 SharpeLS=1.28 (7.6s)
+news          lstm        seed=1
+  [2026H1] train=32935 val=2989 test=5769 best_epoch=1/7 mse=9.221e-04 (zero 9.311e-04) DA=0.523 SharpeLS=3.99 (7.3s)
+news          lstm        seed=1
+  [2026H2] train=38690 val=3000 test=4252 best_epoch=5/11 mse=1.019e-03 (zero 9.610e-04) DA=0.507 SharpeLS=1.86 (13.3s)
+news          lstm        seed=2
+  [2024H1] train=8750 val=3100 test=5850 best_epoch=3/9 mse=4.577e-04 (zero 4.575e-04) DA=0.509 SharpeLS=2.86 (2.7s)
+news          lstm        seed=2
+  [2024H2] train=14700 val=3000 test=6209 best_epoch=3/9 mse=5.030e-04 (zero 5.008e-04) DA=0.500 SharpeLS=0.27 (4.3s)
+news          lstm        seed=2
+  [2025H1] train=20873 val=3037 test=5800 best_epoch=1/7 mse=6.864e-04 (zero 6.869e-04) DA=0.525 SharpeLS=0.60 (4.7s)
+news          lstm        seed=2
+  [2025H2] train=26709 val=3000 test=6212 best_epoch=4/10 mse=4.102e-04 (zero 4.083e-04) DA=0.503 SharpeLS=2.97 (8.4s)
+news          lstm        seed=2
+  [2026H1] train=32935 val=2989 test=5769 best_epoch=6/12 mse=9.154e-04 (zero 9.311e-04) DA=0.532 SharpeLS=4.98 (12.4s)
+news          lstm        seed=2
+  [2026H2] train=38690 val=3000 test=4252 best_epoch=3/9 mse=9.848e-04 (zero 9.610e-04) DA=0.506 SharpeLS=0.32 (10.9s)
+news          lstm        seed=3
+  [2024H1] train=8750 val=3100 test=5850 best_epoch=4/10 mse=4.574e-04 (zero 4.575e-04) DA=0.515 SharpeLS=3.40 (3.0s)
+news          lstm        seed=3
+  [2024H2] train=14700 val=3000 test=6209 best_epoch=4/10 mse=5.087e-04 (zero 5.008e-04) DA=0.510 SharpeLS=0.56 (4.8s)
+news          lstm        seed=3
+  [2025H1] train=20873 val=3037 test=5800 best_epoch=1/7 mse=6.832e-04 (zero 6.869e-04) DA=0.524 SharpeLS=0.75 (4.7s)
+news          lstm        seed=3
+  [2025H2] train=26709 val=3000 test=6212 best_epoch=4/10 mse=4.123e-04 (zero 4.083e-04) DA=0.503 SharpeLS=-1.46 (8.4s)
+news          lstm        seed=3
+  [2026H1] train=32935 val=2989 test=5769 best_epoch=5/11 mse=9.237e-04 (zero 9.311e-04) DA=0.519 SharpeLS=4.47 (11.3s)
+news          lstm        seed=3
+  [2026H2] train=38690 val=3000 test=4252 best_epoch=2/8 mse=9.824e-04 (zero 9.610e-04) DA=0.518 SharpeLS=1.32 (9.7s)
+news          lstm        seed=4
+  [2024H1] train=8750 val=3100 test=5850 best_epoch=5/11 mse=4.568e-04 (zero 4.575e-04) DA=0.518 SharpeLS=2.58 (3.3s)
+news          lstm        seed=4
+  [2024H2] train=14700 val=3000 test=6209 best_epoch=3/9 mse=5.039e-04 (zero 5.008e-04) DA=0.501 SharpeLS=-0.03 (4.3s)
+news          lstm        seed=4
+  [2025H1] train=20873 val=3037 test=5800 best_epoch=1/7 mse=6.827e-04 (zero 6.869e-04) DA=0.521 SharpeLS=0.70 (4.7s)
+news          lstm        seed=4
+  [2025H2] train=26709 val=3000 test=6212 best_epoch=4/10 mse=4.092e-04 (zero 4.083e-04) DA=0.503 SharpeLS=-0.38 (8.5s)
+news          lstm        seed=4
+  [2026H1] train=32935 val=2989 test=5769 best_epoch=2/8 mse=9.158e-04 (zero 9.311e-04) DA=0.516 SharpeLS=4.35 (8.4s)
+news          lstm        seed=4
+  [2026H2] train=38690 val=3000 test=4252 best_epoch=4/10 mse=1.038e-03 (zero 9.610e-04) DA=0.494 SharpeLS=-0.37 (12.1s)
+news          transformer seed=0
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  [2024H1] train=8750 val=3100 test=5850 best_epoch=6/12 mse=4.571e-04 (zero 4.575e-04) DA=0.524 SharpeLS=4.67 (4.4s)
+news          transformer seed=0
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  [2024H2] train=14700 val=3000 test=6209 best_epoch=7/13 mse=5.154e-04 (zero 5.008e-04) DA=0.507 SharpeLS=0.33 (7.7s)
+news          transformer seed=0
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  [2025H1] train=20873 val=3037 test=5800 best_epoch=3/9 mse=6.889e-04 (zero 6.869e-04) DA=0.526 SharpeLS=0.58 (7.4s)
+news          transformer seed=0
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  [2025H2] train=26709 val=3000 test=6212 best_epoch=2/8 mse=4.112e-04 (zero 4.083e-04) DA=0.507 SharpeLS=2.39 (8.4s)
+news          transformer seed=0
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  [2026H1] train=32935 val=2989 test=5769 best_epoch=3/9 mse=9.254e-04 (zero 9.311e-04) DA=0.512 SharpeLS=3.61 (11.6s)
+news          transformer seed=0
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  [2026H2] train=38690 val=3000 test=4252 best_epoch=3/9 mse=9.825e-04 (zero 9.610e-04) DA=0.517 SharpeLS=2.18 (13.5s)
+news          transformer seed=1
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  [2024H1] train=8750 val=3100 test=5850 best_epoch=2/8 mse=4.555e-04 (zero 4.575e-04) DA=0.519 SharpeLS=3.71 (3.0s)
+news          transformer seed=1
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  [2024H2] train=14700 val=3000 test=6209 best_epoch=2/8 mse=5.078e-04 (zero 5.008e-04) DA=0.514 SharpeLS=0.72 (4.8s)
+news          transformer seed=1
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  [2025H1] train=20873 val=3037 test=5800 best_epoch=1/7 mse=6.791e-04 (zero 6.869e-04) DA=0.520 SharpeLS=1.64 (5.8s)
+news          transformer seed=1
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  [2025H2] train=26709 val=3000 test=6212 best_epoch=2/8 mse=4.107e-04 (zero 4.083e-04) DA=0.503 SharpeLS=2.06 (8.4s)
+news          transformer seed=1
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  [2026H1] train=32935 val=2989 test=5769 best_epoch=4/10 mse=9.324e-04 (zero 9.311e-04) DA=0.504 SharpeLS=0.89 (12.7s)
+news          transformer seed=1
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  [2026H2] train=38690 val=3000 test=4252 best_epoch=2/8 mse=9.547e-04 (zero 9.610e-04) DA=0.508 SharpeLS=2.43 (12.0s)
+news          transformer seed=2
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  [2024H1] train=8750 val=3100 test=5850 best_epoch=2/8 mse=4.549e-04 (zero 4.575e-04) DA=0.531 SharpeLS=4.10 (3.0s)
+news          transformer seed=2
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  [2024H2] train=14700 val=3000 test=6209 best_epoch=4/10 mse=5.100e-04 (zero 5.008e-04) DA=0.509 SharpeLS=0.19 (6.1s)
+news          transformer seed=2
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  [2025H1] train=20873 val=3037 test=5800 best_epoch=4/10 mse=6.979e-04 (zero 6.869e-04) DA=0.521 SharpeLS=1.21 (8.3s)
+news          transformer seed=2
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  [2025H2] train=26709 val=3000 test=6212 best_epoch=1/7 mse=4.085e-04 (zero 4.083e-04) DA=0.500 SharpeLS=1.50 (7.5s)
+news          transformer seed=2
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  [2026H1] train=32935 val=2989 test=5769 best_epoch=8/14 mse=9.356e-04 (zero 9.311e-04) DA=0.525 SharpeLS=3.39 (17.9s)
+news          transformer seed=2
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  [2026H2] train=38690 val=3000 test=4252 best_epoch=6/12 mse=1.002e-03 (zero 9.610e-04) DA=0.515 SharpeLS=1.50 (18.0s)
+news          transformer seed=3
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  [2024H1] train=8750 val=3100 test=5850 best_epoch=5/11 mse=4.599e-04 (zero 4.575e-04) DA=0.511 SharpeLS=2.80 (4.1s)
+news          transformer seed=3
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  [2024H2] train=14700 val=3000 test=6209 best_epoch=5/11 mse=5.111e-04 (zero 5.008e-04) DA=0.504 SharpeLS=0.04 (6.5s)
+news          transformer seed=3
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  [2025H1] train=20873 val=3037 test=5800 best_epoch=1/7 mse=6.860e-04 (zero 6.869e-04) DA=0.521 SharpeLS=0.56 (5.8s)
+news          transformer seed=3
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  [2025H2] train=26709 val=3000 test=6212 best_epoch=6/12 mse=4.146e-04 (zero 4.083e-04) DA=0.504 SharpeLS=-0.24 (12.5s)
+news          transformer seed=3
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  [2026H1] train=32935 val=2989 test=5769 best_epoch=6/12 mse=9.224e-04 (zero 9.311e-04) DA=0.516 SharpeLS=3.93 (15.3s)
+news          transformer seed=3
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  [2026H2] train=38690 val=3000 test=4252 best_epoch=2/8 mse=9.805e-04 (zero 9.610e-04) DA=0.500 SharpeLS=0.72 (12.0s)
+news          transformer seed=4
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  [2024H1] train=8750 val=3100 test=5850 best_epoch=3/9 mse=4.555e-04 (zero 4.575e-04) DA=0.531 SharpeLS=5.30 (3.3s)
+news          transformer seed=4
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  [2024H2] train=14700 val=3000 test=6209 best_epoch=3/9 mse=5.156e-04 (zero 5.008e-04) DA=0.500 SharpeLS=-0.27 (5.3s)
+news          transformer seed=4
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  [2025H1] train=20873 val=3037 test=5800 best_epoch=2/8 mse=6.883e-04 (zero 6.869e-04) DA=0.504 SharpeLS=0.03 (6.6s)
+news          transformer seed=4
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  [2025H2] train=26709 val=3000 test=6212 best_epoch=1/7 mse=4.131e-04 (zero 4.083e-04) DA=0.497 SharpeLS=-1.39 (7.4s)
+news          transformer seed=4
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  [2026H1] train=32935 val=2989 test=5769 best_epoch=8/14 mse=9.293e-04 (zero 9.311e-04) DA=0.517 SharpeLS=3.20 (17.8s)
+news          transformer seed=4
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  [2026H2] train=38690 val=3000 test=4252 best_epoch=2/8 mse=9.641e-04 (zero 9.610e-04) DA=0.511 SharpeLS=3.19 (12.0s)
+sentiment     lstm        seed=0
+  [2024H1] train=8750 val=3100 test=5850 best_epoch=3/9 mse=4.557e-04 (zero 4.575e-04) DA=0.520 SharpeLS=3.85 (2.4s)
+sentiment     lstm        seed=0
+  [2024H2] train=14700 val=3000 test=6209 best_epoch=4/10 mse=5.130e-04 (zero 5.008e-04) DA=0.506 SharpeLS=0.26 (4.3s)
+sentiment     lstm        seed=0
+  [2025H1] train=20873 val=3037 test=5800 best_epoch=3/9 mse=6.843e-04 (zero 6.869e-04) DA=0.519 SharpeLS=0.96 (5.4s)
+sentiment     lstm        seed=0
+  [2025H2] train=26709 val=3000 test=6212 best_epoch=4/10 mse=4.098e-04 (zero 4.083e-04) DA=0.506 SharpeLS=2.15 (7.6s)
+sentiment     lstm        seed=0
+  [2026H1] train=32935 val=2989 test=5769 best_epoch=1/7 mse=9.164e-04 (zero 9.311e-04) DA=0.519 SharpeLS=4.02 (6.5s)
+sentiment     lstm        seed=0
+  [2026H2] train=38690 val=3000 test=4252 best_epoch=3/9 mse=1.031e-03 (zero 9.610e-04) DA=0.512 SharpeLS=1.75 (9.8s)
+sentiment     lstm        seed=1
+  [2024H1] train=8750 val=3100 test=5850 best_epoch=4/10 mse=4.582e-04 (zero 4.575e-04) DA=0.508 SharpeLS=1.62 (2.7s)
+sentiment     lstm        seed=1
+  [2024H2] train=14700 val=3000 test=6209 best_epoch=4/10 mse=5.095e-04 (zero 5.008e-04) DA=0.511 SharpeLS=0.51 (4.3s)
+sentiment     lstm        seed=1
+  [2025H1] train=20873 val=3037 test=5800 best_epoch=3/9 mse=6.861e-04 (zero 6.869e-04) DA=0.509 SharpeLS=0.76 (5.4s)
+sentiment     lstm        seed=1
+  [2025H2] train=26709 val=3000 test=6212 best_epoch=3/9 mse=4.081e-04 (zero 4.083e-04) DA=0.509 SharpeLS=1.87 (6.9s)
+sentiment     lstm        seed=1
+  [2026H1] train=32935 val=2989 test=5769 best_epoch=1/7 mse=9.216e-04 (zero 9.311e-04) DA=0.519 SharpeLS=4.07 (6.5s)
+sentiment     lstm        seed=1
+  [2026H2] train=38690 val=3000 test=4252 best_epoch=2/8 mse=9.686e-04 (zero 9.610e-04) DA=0.514 SharpeLS=1.11 (8.7s)
+sentiment     lstm        seed=2
+  [2024H1] train=8750 val=3100 test=5850 best_epoch=4/10 mse=4.568e-04 (zero 4.575e-04) DA=0.515 SharpeLS=3.52 (2.7s)
+sentiment     lstm        seed=2
+  [2024H2] train=14700 val=3000 test=6209 best_epoch=3/9 mse=5.049e-04 (zero 5.008e-04) DA=0.509 SharpeLS=0.58 (3.9s)
+sentiment     lstm        seed=2
+  [2025H1] train=20873 val=3037 test=5800 best_epoch=2/8 mse=6.844e-04 (zero 6.869e-04) DA=0.511 SharpeLS=0.05 (4.8s)
+sentiment     lstm        seed=2
+  [2025H2] train=26709 val=3000 test=6212 best_epoch=3/9 mse=4.101e-04 (zero 4.083e-04) DA=0.501 SharpeLS=-1.16 (6.8s)
+sentiment     lstm        seed=2
+  [2026H1] train=32935 val=2989 test=5769 best_epoch=1/7 mse=9.167e-04 (zero 9.311e-04) DA=0.519 SharpeLS=3.93 (6.5s)
+sentiment     lstm        seed=2
+  [2026H2] train=38690 val=3000 test=4252 best_epoch=3/9 mse=1.006e-03 (zero 9.610e-04) DA=0.512 SharpeLS=1.16 (9.8s)
+sentiment     lstm        seed=3
+  [2024H1] train=8750 val=3100 test=5850 best_epoch=2/8 mse=4.554e-04 (zero 4.575e-04) DA=0.513 SharpeLS=3.18 (2.2s)
+sentiment     lstm        seed=3
+  [2024H2] train=14700 val=3000 test=6209 best_epoch=4/10 mse=5.082e-04 (zero 5.008e-04) DA=0.511 SharpeLS=0.90 (4.3s)
+sentiment     lstm        seed=3
+  [2025H1] train=20873 val=3037 test=5800 best_epoch=1/7 mse=6.855e-04 (zero 6.869e-04) DA=0.523 SharpeLS=0.83 (4.2s)
+sentiment     lstm        seed=3
+  [2025H2] train=26709 val=3000 test=6212 best_epoch=4/10 mse=4.103e-04 (zero 4.083e-04) DA=0.501 SharpeLS=-0.58 (7.6s)
+sentiment     lstm        seed=3
+  [2026H1] train=32935 val=2989 test=5769 best_epoch=1/7 mse=9.218e-04 (zero 9.311e-04) DA=0.516 SharpeLS=4.90 (6.5s)
+sentiment     lstm        seed=3
+  [2026H2] train=38690 val=3000 test=4252 best_epoch=2/8 mse=9.792e-04 (zero 9.610e-04) DA=0.504 SharpeLS=0.34 (8.7s)
+sentiment     lstm        seed=4
+  [2024H1] train=8750 val=3100 test=5850 best_epoch=2/8 mse=4.553e-04 (zero 4.575e-04) DA=0.517 SharpeLS=3.13 (2.2s)
+sentiment     lstm        seed=4
+  [2024H2] train=14700 val=3000 test=6209 best_epoch=3/9 mse=5.073e-04 (zero 5.008e-04) DA=0.506 SharpeLS=0.36 (3.9s)
+sentiment     lstm        seed=4
+  [2025H1] train=20873 val=3037 test=5800 best_epoch=1/7 mse=6.856e-04 (zero 6.869e-04) DA=0.514 SharpeLS=0.68 (4.2s)
+sentiment     lstm        seed=4
+  [2025H2] train=26709 val=3000 test=6212 best_epoch=3/9 mse=4.072e-04 (zero 4.083e-04) DA=0.506 SharpeLS=2.64 (6.9s)
+sentiment     lstm        seed=4
+  [2026H1] train=32935 val=2989 test=5769 best_epoch=2/8 mse=9.186e-04 (zero 9.311e-04) DA=0.515 SharpeLS=3.72 (7.4s)
+sentiment     lstm        seed=4
+  [2026H2] train=38690 val=3000 test=4252 best_epoch=2/8 mse=9.748e-04 (zero 9.610e-04) DA=0.504 SharpeLS=0.37 (8.7s)
+sentiment     transformer seed=0
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  [2024H1] train=8750 val=3100 test=5850 best_epoch=4/10 mse=4.618e-04 (zero 4.575e-04) DA=0.534 SharpeLS=5.19 (3.4s)
+sentiment     transformer seed=0
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  [2024H2] train=14700 val=3000 test=6209 best_epoch=1/7 mse=5.033e-04 (zero 5.008e-04) DA=0.503 SharpeLS=0.39 (3.8s)
+sentiment     transformer seed=0
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  [2025H1] train=20873 val=3037 test=5800 best_epoch=2/8 mse=6.905e-04 (zero 6.869e-04) DA=0.518 SharpeLS=0.37 (6.1s)
+sentiment     transformer seed=0
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  [2025H2] train=26709 val=3000 test=6212 best_epoch=2/8 mse=4.089e-04 (zero 4.083e-04) DA=0.503 SharpeLS=2.81 (7.7s)
+sentiment     transformer seed=0
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  [2026H1] train=32935 val=2989 test=5769 best_epoch=4/10 mse=9.473e-04 (zero 9.311e-04) DA=0.507 SharpeLS=2.18 (11.8s)
+sentiment     transformer seed=0
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  [2026H2] train=38690 val=3000 test=4252 best_epoch=2/8 mse=9.581e-04 (zero 9.610e-04) DA=0.507 SharpeLS=2.05 (11.0s)
+sentiment     transformer seed=1
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  [2024H1] train=8750 val=3100 test=5850 best_epoch=2/8 mse=4.537e-04 (zero 4.575e-04) DA=0.525 SharpeLS=3.83 (2.7s)
+sentiment     transformer seed=1
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  [2024H2] train=14700 val=3000 test=6209 best_epoch=1/7 mse=5.069e-04 (zero 5.008e-04) DA=0.509 SharpeLS=0.33 (3.8s)
+sentiment     transformer seed=1
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  [2025H1] train=20873 val=3037 test=5800 best_epoch=1/7 mse=6.859e-04 (zero 6.869e-04) DA=0.527 SharpeLS=0.96 (5.3s)
+sentiment     transformer seed=1
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  [2025H2] train=26709 val=3000 test=6212 best_epoch=2/8 mse=4.094e-04 (zero 4.083e-04) DA=0.510 SharpeLS=2.64 (7.8s)
+sentiment     transformer seed=1
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  [2026H1] train=32935 val=2989 test=5769 best_epoch=14/20 mse=9.590e-04 (zero 9.311e-04) DA=0.517 SharpeLS=3.14 (23.5s)
+sentiment     transformer seed=1
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  [2026H2] train=38690 val=3000 test=4252 best_epoch=2/8 mse=9.634e-04 (zero 9.610e-04) DA=0.510 SharpeLS=1.70 (11.0s)
+sentiment     transformer seed=2
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  [2024H1] train=8750 val=3100 test=5850 best_epoch=1/7 mse=4.559e-04 (zero 4.575e-04) DA=0.510 SharpeLS=2.80 (2.4s)
+sentiment     transformer seed=2
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  [2024H2] train=14700 val=3000 test=6209 best_epoch=4/10 mse=5.112e-04 (zero 5.008e-04) DA=0.521 SharpeLS=1.08 (5.4s)
+sentiment     transformer seed=2
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  [2025H1] train=20873 val=3037 test=5800 best_epoch=3/9 mse=7.064e-04 (zero 6.869e-04) DA=0.534 SharpeLS=1.11 (6.8s)
+sentiment     transformer seed=2
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  [2025H2] train=26709 val=3000 test=6212 best_epoch=1/7 mse=4.083e-04 (zero 4.083e-04) DA=0.499 SharpeLS=2.41 (6.7s)
+sentiment     transformer seed=2
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  [2026H1] train=32935 val=2989 test=5769 best_epoch=5/11 mse=9.238e-04 (zero 9.311e-04) DA=0.533 SharpeLS=4.61 (12.9s)
+sentiment     transformer seed=2
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  [2026H2] train=38690 val=3000 test=4252 best_epoch=6/12 mse=1.021e-03 (zero 9.610e-04) DA=0.514 SharpeLS=1.17 (16.5s)
+sentiment     transformer seed=3
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  [2024H1] train=8750 val=3100 test=5850 best_epoch=5/11 mse=4.592e-04 (zero 4.575e-04) DA=0.512 SharpeLS=2.67 (3.7s)
+sentiment     transformer seed=3
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  [2024H2] train=14700 val=3000 test=6209 best_epoch=4/10 mse=5.022e-04 (zero 5.008e-04) DA=0.512 SharpeLS=0.87 (5.5s)
+sentiment     transformer seed=3
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  [2025H1] train=20873 val=3037 test=5800 best_epoch=1/7 mse=6.881e-04 (zero 6.869e-04) DA=0.512 SharpeLS=0.73 (5.3s)
+sentiment     transformer seed=3
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  [2025H2] train=26709 val=3000 test=6212 best_epoch=6/12 mse=4.089e-04 (zero 4.083e-04) DA=0.514 SharpeLS=2.24 (11.5s)
+sentiment     transformer seed=3
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  [2026H1] train=32935 val=2989 test=5769 best_epoch=4/10 mse=9.237e-04 (zero 9.311e-04) DA=0.518 SharpeLS=3.76 (11.8s)
+sentiment     transformer seed=3
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  [2026H2] train=38690 val=3000 test=4252 best_epoch=2/8 mse=9.832e-04 (zero 9.610e-04) DA=0.509 SharpeLS=1.10 (11.0s)
+sentiment     transformer seed=4
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  [2024H1] train=8750 val=3100 test=5850 best_epoch=3/9 mse=4.582e-04 (zero 4.575e-04) DA=0.526 SharpeLS=4.61 (3.1s)
+sentiment     transformer seed=4
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  [2024H2] train=14700 val=3000 test=6209 best_epoch=4/10 mse=5.141e-04 (zero 5.008e-04) DA=0.521 SharpeLS=0.44 (5.5s)
+sentiment     transformer seed=4
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  [2025H1] train=20873 val=3037 test=5800 best_epoch=1/7 mse=6.878e-04 (zero 6.869e-04) DA=0.510 SharpeLS=0.04 (5.3s)
+sentiment     transformer seed=4
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  [2025H2] train=26709 val=3000 test=6212 best_epoch=3/9 mse=4.176e-04 (zero 4.083e-04) DA=0.495 SharpeLS=-1.81 (8.7s)
+sentiment     transformer seed=4
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  [2026H1] train=32935 val=2989 test=5769 best_epoch=4/10 mse=9.264e-04 (zero 9.311e-04) DA=0.514 SharpeLS=3.21 (11.7s)
+sentiment     transformer seed=4
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  [2026H2] train=38690 val=3000 test=4252 best_epoch=2/8 mse=9.606e-04 (zero 9.610e-04) DA=0.495 SharpeLS=0.79 (11.1s)
+news_untimed  lstm        seed=0
+  [2024H1] train=8750 val=3100 test=5850 best_epoch=6/12 mse=4.527e-04 (zero 4.575e-04) DA=0.517 SharpeLS=3.34 (3.1s)
+news_untimed  lstm        seed=0
+  [2024H2] train=14700 val=3000 test=6209 best_epoch=5/11 mse=5.028e-04 (zero 5.008e-04) DA=0.499 SharpeLS=-0.05 (4.3s)
+news_untimed  lstm        seed=0
+  [2025H1] train=20873 val=3037 test=5800 best_epoch=3/9 mse=6.806e-04 (zero 6.869e-04) DA=0.528 SharpeLS=1.14 (4.9s)
+news_untimed  lstm        seed=0
+  [2025H2] train=26709 val=3000 test=6212 best_epoch=4/10 mse=4.078e-04 (zero 4.083e-04) DA=0.505 SharpeLS=2.99 (7.0s)
+news_untimed  lstm        seed=0
+  [2026H1] train=32935 val=2989 test=5769 best_epoch=1/7 mse=9.181e-04 (zero 9.311e-04) DA=0.522 SharpeLS=3.86 (5.9s)
+news_untimed  lstm        seed=0
+  [2026H2] train=38690 val=3000 test=4252 best_epoch=5/11 mse=1.102e-03 (zero 9.610e-04) DA=0.511 SharpeLS=0.95 (10.7s)
+news_untimed  lstm        seed=1
+  [2024H1] train=8750 val=3100 test=5850 best_epoch=4/10 mse=4.552e-04 (zero 4.575e-04) DA=0.513 SharpeLS=3.35 (2.4s)
+news_untimed  lstm        seed=1
+  [2024H2] train=14700 val=3000 test=6209 best_epoch=5/11 mse=5.086e-04 (zero 5.008e-04) DA=0.494 SharpeLS=-0.38 (4.3s)
+news_untimed  lstm        seed=1
+  [2025H1] train=20873 val=3037 test=5800 best_epoch=4/10 mse=6.811e-04 (zero 6.869e-04) DA=0.518 SharpeLS=0.76 (5.6s)
+news_untimed  lstm        seed=1
+  [2025H2] train=26709 val=3000 test=6212 best_epoch=3/9 mse=4.088e-04 (zero 4.083e-04) DA=0.502 SharpeLS=1.76 (6.1s)
+news_untimed  lstm        seed=1
+  [2026H1] train=32935 val=2989 test=5769 best_epoch=6/12 mse=9.211e-04 (zero 9.311e-04) DA=0.527 SharpeLS=3.94 (11.2s)
+news_untimed  lstm        seed=1
+  [2026H2] train=38690 val=3000 test=4252 best_epoch=6/12 mse=1.100e-03 (zero 9.610e-04) DA=0.499 SharpeLS=-0.38 (14.5s)
+news_untimed  lstm        seed=2
+  [2024H1] train=8750 val=3100 test=5850 best_epoch=7/13 mse=4.544e-04 (zero 4.575e-04) DA=0.523 SharpeLS=3.93 (3.9s)
+news_untimed  lstm        seed=2
+  [2024H2] train=14700 val=3000 test=6209 best_epoch=3/9 mse=5.028e-04 (zero 5.008e-04) DA=0.502 SharpeLS=0.41 (4.5s)
+news_untimed  lstm        seed=2
+  [2025H1] train=20873 val=3037 test=5800 best_epoch=1/7 mse=6.844e-04 (zero 6.869e-04) DA=0.525 SharpeLS=0.59 (4.9s)
+news_untimed  lstm        seed=2
+  [2025H2] train=26709 val=3000 test=6212 best_epoch=4/10 mse=4.074e-04 (zero 4.083e-04) DA=0.507 SharpeLS=3.20 (8.6s)
+news_untimed  lstm        seed=2
+  [2026H1] train=32935 val=2989 test=5769 best_epoch=6/12 mse=9.151e-04 (zero 9.311e-04) DA=0.519 SharpeLS=4.15 (12.8s)
+news_untimed  lstm        seed=2
+  [2026H2] train=38690 val=3000 test=4252 best_epoch=2/8 mse=9.803e-04 (zero 9.610e-04) DA=0.499 SharpeLS=0.52 (9.7s)
+news_untimed  lstm        seed=3
+  [2024H1] train=8750 val=3100 test=5850 best_epoch=4/10 mse=4.563e-04 (zero 4.575e-04) DA=0.510 SharpeLS=3.11 (3.1s)
+news_untimed  lstm        seed=3
+  [2024H2] train=14700 val=3000 test=6209 best_epoch=4/10 mse=5.062e-04 (zero 5.008e-04) DA=0.505 SharpeLS=0.47 (4.9s)
+news_untimed  lstm        seed=3
+  [2025H1] train=20873 val=3037 test=5800 best_epoch=1/7 mse=6.828e-04 (zero 6.869e-04) DA=0.522 SharpeLS=0.88 (4.7s)
+news_untimed  lstm        seed=3
+  [2025H2] train=26709 val=3000 test=6212 best_epoch=4/10 mse=4.087e-04 (zero 4.083e-04) DA=0.510 SharpeLS=1.45 (8.6s)
+news_untimed  lstm        seed=3
+  [2026H1] train=32935 val=2989 test=5769 best_epoch=5/11 mse=9.300e-04 (zero 9.311e-04) DA=0.517 SharpeLS=4.49 (11.7s)
+news_untimed  lstm        seed=3
+  [2026H2] train=38690 val=3000 test=4252 best_epoch=7/13 mse=1.146e-03 (zero 9.610e-04) DA=0.508 SharpeLS=0.17 (16.1s)
+news_untimed  lstm        seed=4
+  [2024H1] train=8750 val=3100 test=5850 best_epoch=5/11 mse=4.548e-04 (zero 4.575e-04) DA=0.511 SharpeLS=2.70 (3.3s)
+news_untimed  lstm        seed=4
+  [2024H2] train=14700 val=3000 test=6209 best_epoch=3/9 mse=5.054e-04 (zero 5.008e-04) DA=0.502 SharpeLS=0.24 (4.4s)
+news_untimed  lstm        seed=4
+  [2025H1] train=20873 val=3037 test=5800 best_epoch=1/7 mse=6.842e-04 (zero 6.869e-04) DA=0.517 SharpeLS=0.46 (4.9s)
+news_untimed  lstm        seed=4
+  [2025H2] train=26709 val=3000 test=6212 best_epoch=3/9 mse=4.066e-04 (zero 4.083e-04) DA=0.501 SharpeLS=2.76 (8.0s)
+news_untimed  lstm        seed=4
+  [2026H1] train=32935 val=2989 test=5769 best_epoch=3/9 mse=9.137e-04 (zero 9.311e-04) DA=0.520 SharpeLS=4.49 (9.6s)
+news_untimed  lstm        seed=4
+  [2026H2] train=38690 val=3000 test=4252 best_epoch=6/12 mse=1.110e-03 (zero 9.610e-04) DA=0.518 SharpeLS=1.34 (14.8s)
+news_untimed  transformer seed=0
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  [2024H1] train=8750 val=3100 test=5850 best_epoch=6/12 mse=4.549e-04 (zero 4.575e-04) DA=0.528 SharpeLS=4.47 (4.5s)
+news_untimed  transformer seed=0
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  [2024H2] train=14700 val=3000 test=6209 best_epoch=3/9 mse=5.038e-04 (zero 5.008e-04) DA=0.511 SharpeLS=0.73 (5.5s)
+news_untimed  transformer seed=0
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  [2025H1] train=20873 val=3037 test=5800 best_epoch=2/8 mse=6.823e-04 (zero 6.869e-04) DA=0.523 SharpeLS=0.59 (7.7s)
+news_untimed  transformer seed=0
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  [2025H2] train=26709 val=3000 test=6212 best_epoch=2/8 mse=4.100e-04 (zero 4.083e-04) DA=0.506 SharpeLS=2.42 (8.5s)
+news_untimed  transformer seed=0
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  [2026H1] train=32935 val=2989 test=5769 best_epoch=5/11 mse=9.218e-04 (zero 9.311e-04) DA=0.510 SharpeLS=3.10 (14.0s)
+news_untimed  transformer seed=0
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  [2026H2] train=38690 val=3000 test=4252 best_epoch=3/9 mse=1.003e-03 (zero 9.610e-04) DA=0.511 SharpeLS=1.44 (13.6s)
+news_untimed  transformer seed=1
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  [2024H1] train=8750 val=3100 test=5850 best_epoch=2/8 mse=4.538e-04 (zero 4.575e-04) DA=0.517 SharpeLS=3.01 (3.0s)
+news_untimed  transformer seed=1
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  [2024H2] train=14700 val=3000 test=6209 best_epoch=8/14 mse=5.068e-04 (zero 5.008e-04) DA=0.509 SharpeLS=0.74 (8.2s)
+news_untimed  transformer seed=1
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  [2025H1] train=20873 val=3037 test=5800 best_epoch=1/7 mse=6.807e-04 (zero 6.869e-04) DA=0.515 SharpeLS=0.87 (5.8s)
+news_untimed  transformer seed=1
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  [2025H2] train=26709 val=3000 test=6212 best_epoch=2/8 mse=4.103e-04 (zero 4.083e-04) DA=0.500 SharpeLS=0.77 (8.3s)
+news_untimed  transformer seed=1
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  [2026H1] train=32935 val=2989 test=5769 best_epoch=5/11 mse=9.334e-04 (zero 9.311e-04) DA=0.527 SharpeLS=3.13 (14.1s)
+news_untimed  transformer seed=1
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  [2026H2] train=38690 val=3000 test=4252 best_epoch=2/8 mse=9.726e-04 (zero 9.610e-04) DA=0.510 SharpeLS=2.64 (12.2s)
+news_untimed  transformer seed=2
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  [2024H1] train=8750 val=3100 test=5850 best_epoch=2/8 mse=4.526e-04 (zero 4.575e-04) DA=0.525 SharpeLS=4.02 (3.1s)
+news_untimed  transformer seed=2
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  [2024H2] train=14700 val=3000 test=6209 best_epoch=4/10 mse=5.018e-04 (zero 5.008e-04) DA=0.503 SharpeLS=0.38 (5.9s)
+news_untimed  transformer seed=2
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  [2025H1] train=20873 val=3037 test=5800 best_epoch=4/10 mse=6.872e-04 (zero 6.869e-04) DA=0.521 SharpeLS=1.10 (8.3s)
+news_untimed  transformer seed=2
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  [2025H2] train=26709 val=3000 test=6212 best_epoch=1/7 mse=4.100e-04 (zero 4.083e-04) DA=0.506 SharpeLS=3.19 (7.4s)
+news_untimed  transformer seed=2
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  [2026H1] train=32935 val=2989 test=5769 best_epoch=5/11 mse=9.272e-04 (zero 9.311e-04) DA=0.526 SharpeLS=3.83 (14.2s)
+news_untimed  transformer seed=2
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  [2026H2] train=38690 val=3000 test=4252 best_epoch=6/12 mse=1.004e-03 (zero 9.610e-04) DA=0.524 SharpeLS=2.81 (18.2s)
+news_untimed  transformer seed=3
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  [2024H1] train=8750 val=3100 test=5850 best_epoch=5/11 mse=4.577e-04 (zero 4.575e-04) DA=0.517 SharpeLS=3.51 (4.0s)
+news_untimed  transformer seed=3
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  [2024H2] train=14700 val=3000 test=6209 best_epoch=3/9 mse=5.029e-04 (zero 5.008e-04) DA=0.529 SharpeLS=1.44 (5.3s)
+news_untimed  transformer seed=3
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  [2025H1] train=20873 val=3037 test=5800 best_epoch=1/7 mse=6.859e-04 (zero 6.869e-04) DA=0.521 SharpeLS=0.62 (5.8s)
+news_untimed  transformer seed=3
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  [2025H2] train=26709 val=3000 test=6212 best_epoch=6/12 mse=4.117e-04 (zero 4.083e-04) DA=0.507 SharpeLS=-0.22 (14.2s)
+news_untimed  transformer seed=3
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  [2026H1] train=32935 val=2989 test=5769 best_epoch=3/9 mse=9.221e-04 (zero 9.311e-04) DA=0.517 SharpeLS=3.86 (13.4s)
+news_untimed  transformer seed=3
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  [2026H2] train=38690 val=3000 test=4252 best_epoch=2/8 mse=9.720e-04 (zero 9.610e-04) DA=0.510 SharpeLS=1.41 (14.3s)
+news_untimed  transformer seed=4
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  [2024H1] train=8750 val=3100 test=5850 best_epoch=3/9 mse=4.543e-04 (zero 4.575e-04) DA=0.519 SharpeLS=3.73 (3.4s)
+news_untimed  transformer seed=4
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  [2024H2] train=14700 val=3000 test=6209 best_epoch=5/11 mse=5.138e-04 (zero 5.008e-04) DA=0.510 SharpeLS=0.34 (6.5s)
+news_untimed  transformer seed=4
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  [2025H1] train=20873 val=3037 test=5800 best_epoch=2/8 mse=6.876e-04 (zero 6.869e-04) DA=0.501 SharpeLS=0.03 (6.6s)
+news_untimed  transformer seed=4
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  [2025H2] train=26709 val=3000 test=6212 best_epoch=2/8 mse=4.118e-04 (zero 4.083e-04) DA=0.506 SharpeLS=-1.40 (8.4s)
+news_untimed  transformer seed=4
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  [2026H1] train=32935 val=2989 test=5769 best_epoch=10/16 mse=9.430e-04 (zero 9.311e-04) DA=0.516 SharpeLS=2.61 (20.5s)
+news_untimed  transformer seed=4
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+  [2026H2] train=38690 val=3000 test=4252 best_epoch=2/8 mse=9.751e-04 (zero 9.610e-04) DA=0.490 SharpeLS=1.38 (12.1s)
+258 runs -> /home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/results/metrics_all.csv

@@ -1,0 +1,19 @@
+# conda env create -f environment.yml && conda activate marketoracle
+name: marketoracle
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - numpy
+  - pandas
+  - scipy
+  - scikit-learn
+  - matplotlib
+  - pyyaml
+  - tqdm
+  - pip
+  - pip:
+      - torch>=2.3          # PyPI wheel ships its own CUDA runtime
+      - transformers>=4.40
+      - safetensors
+      - yfinance
