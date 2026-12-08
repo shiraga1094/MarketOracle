@@ -192,3 +192,10 @@ The predicted candles are one-day-ahead and very small. The models predict moves
 the predicted candle sits near yesterday's close and trails the real price by about one day.
 In the loss curves, training loss keeps falling while validation loss is flat or rising after 1–5
 epochs, so early stopping keeps an early epoch (the signal in daily returns is weak).
+
+## Experiments r00–r36 (this branch)
+
+Follow-up experiments on top of this code (news cutoff and recency weighting, LLM-paired macro / sector news,
+same-industry peers' news, ...) are documented in [`EXPERIMENTS.md`](EXPERIMENTS.md) (Chinese): one config per
+experiment in `configs/experiments/`, run with `scripts/run_exp.sh`; reports and the analysis are in
+[`reports/ANALYSIS.md`](reports/ANALYSIS.md).

@@ -1,8 +1,10 @@
 .venv/
 __pycache__/
 *.pyc
-data/raw/
-data/processed/
+data/
+outputs/
 runs/
+hf_cache/
+pairing/out
 results/**/model.pt
 results/runs/**/predictions.csv

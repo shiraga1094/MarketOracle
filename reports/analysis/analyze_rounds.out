@@ -1,0 +1,52 @@
+== 1. noise vs effect: val MSE/naive, news variant
+mean seed sd within (backbone,fold) %:
+round
+r00    0.269
+r01    0.323
+r02    0.451
+r03    0.311
+r05    0.320
+mean |delta vs r00| %:
+round
+r00    0.000
+r01    0.157
+r02    0.473
+r03    0.305
+r05    0.060
+== 2. per-fold news-price gap % (seed mean), r00 and r05
+r00
+fold         2024H1  2024H2  2025H1  2025H2  2026H1  2026H2
+backbone                                                   
+lstm          0.274   -0.22  -0.209   0.106   0.215  -0.302
+transformer   0.189   -0.13  -0.069  -0.493   0.093  -0.221
+r05
+fold         2024H1  2024H2  2025H1  2025H2  2026H1  2026H2
+backbone                                                   
+lstm          0.271  -0.228  -0.282   0.100   0.245  -0.534
+transformer   0.177  -0.029  -0.086  -0.447   0.096  -0.413
+== 3. best_epoch r00
+                  mean  25%  50%  75%   max
+variant                                    
+news          4.833333  2.0  4.0  7.0  13.0
+news_untimed  4.866667  2.0  4.0  7.0  15.0
+price         3.916667  1.0  3.0  6.0  16.0
+sentiment     3.850000  2.0  3.0  5.0  12.0
+== 4. prediction scale (r00 news_lstm seed0, validation not saved -> 2024H1 test preds, std only)
+std(yhat)/std(y)=0.052  corr=0.045
+== 5. news timing vs returns, 2023 only
+ts hour share (top):
+ts
+15:00    0.092
+16:00    0.050
+04:10    0.011
+03:00    0.009
+17:00    0.008
+kind
+after close / non-trading day      0.783
+intraday(before 13:30 same day)    0.217
+after close / non-trading day n=7695 corr(tone, return of that day)=0.179 corr(tone, next day)=0.012
+intraday(before 13:30 same day) n=3735 corr(tone, return of that day)=0.264 corr(tone, next day)=0.034
+== 6. after-close news: which part of next day moves? (2023)
+00:00-09:00 / weekend                            n=  590 corr gap=0.162 corr open->close=0.033
+13:30-24:00 day t                                n= 3836 corr gap=0.086 corr open->close=0.008
+exact hour (15:00/16:00 etc, likely date-only)   n= 7286 corr gap=0.126 corr open->close=0.124
