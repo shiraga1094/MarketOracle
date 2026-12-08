@@ -1,0 +1,224 @@
+diff --git a/marketoracle/models/oracle.py b/marketoracle/models/oracle.py
+index 05103b1..1372936 100644
+--- a/marketoracle/models/oracle.py
++++ b/marketoracle/models/oracle.py
+@@ -35,7 +35,8 @@ class MarketOracle(nn.Module):
+     def __init__(self, n_features: int, window: int, news_dim: int = 768, d_model: int = 128,
+                  n_heads: int = 4, num_layers: int = 2, dropout: float = 0.2, backbone: str = "lstm",
+                  use_news: bool = True, news_time_encoding: bool = True, causal_news: bool = True,
+-                 max_age: int = 7, target: str = "close", news_halflife: float | None = None):
++                 max_age: int = 7, target: str = "close", news_halflife: float | None = None,
++                 news_halflife_learn: bool = False):
+         super().__init__()
+         self.use_news, self.time_enc, self.causal = use_news, news_time_encoding, causal_news
+         self.halflife = None if news_halflife is None else float(news_halflife)  # r09; None = r07 behaviour
+@@ -72,6 +73,14 @@ class MarketOracle(nn.Module):
+         out_dim = {"close": 1, "ohlc": 4}[target]
+         self.head = nn.Sequential(nn.Linear(d_model, d_model), nn.ReLU(), nn.Dropout(dropout), nn.Linear(d_model, out_dim))
+ 
++        # r14: learnable half-life H = exp(log_halflife), one scalar per model, init log(news_halflife).
++        # Created last and without random numbers, so every other parameter starts exactly as in r10.
++        self.log_halflife = None
++        if news_halflife_learn:
++            if self.halflife is None:
++                raise ValueError("news_halflife_learn needs news_halflife (the initial value)")
++            self.log_halflife = nn.Parameter(torch.tensor(math.log(self.halflife)))
++
+     def encode_news(self, emb, mask, age):
+         n = self.news_proj(self.news_norm(emb))
+         if self.time_enc:
+@@ -101,7 +110,8 @@ class MarketOracle(nn.Module):
+                 # r09 recency weight w = 0.5 ** (age_days / H), age_days = (cutoff_t - ts) / 86400 (real-valued).
+                 # (b) cross attention: + log(w) on the logits of headline keys (null key: no bias), so
+                 #     softmax weight of a headline is proportional to w * exp(q.k).
+-                logw = -(news_age_days.float() / self.halflife) * math.log(2.0)          # [B,K]
++                hl = self.halflife if self.log_halflife is None else self.log_halflife.exp()  # r14
++                logw = -(news_age_days.float() / hl) * math.log(2.0)                     # [B,K]
+                 bias = torch.cat([torch.zeros(B, 1, device=x.device), logw], 1)           # [B,1+K]
+                 fmask = bias.unsqueeze(1).expand(B, W, -1).masked_fill(blocked, float("-inf"))
+                 mask = fmask.repeat_interleave(self.n_heads, 0)                           # [B*H,W,1+K] float
+diff --git a/marketoracle/train.py b/marketoracle/train.py
+index 6a5b9a4..8290d19 100644
+--- a/marketoracle/train.py
++++ b/marketoracle/train.py
+@@ -121,6 +121,9 @@ def apply_calibration(pred: np.ndarray, coefs: list[tuple[float, float]]) -> np.
+     return out
+ 
+ 
++HALFLIFE_LR = 1e-2  # r14: own lr for the learnable log half-life (with the model lr 3e-4, H could only reach ~0.16-0.38 d)
++
++
+ def build_model(cfg: dict, n_features: int, news_dim: int) -> MarketOracle:
+     m = cfg["model"]
+     return MarketOracle(n_features=n_features, window=cfg["data"]["window"], news_dim=news_dim,
+@@ -128,7 +131,8 @@ def build_model(cfg: dict, n_features: int, news_dim: int) -> MarketOracle:
+                         dropout=m["dropout"], backbone=m["backbone"], use_news=m["use_news"],
+                         news_time_encoding=m["news_time_encoding"], causal_news=m["causal_news"],
+                         max_age=cfg["data"]["news_days"], target=m.get("target", "close"),
+-                        news_halflife=m.get("news_halflife"))
++                        news_halflife=m.get("news_halflife"),
++                        news_halflife_learn=m.get("news_halflife_learn", False))
+ 
+ 
+ @torch.no_grad()
+@@ -200,7 +204,13 @@ def train_fold(cfg: dict, bank: SampleBank, news_feats: np.ndarray | None, fold:
+ 
+     news_dim = news_feats.shape[1] if (use_news and news_feats is not None) else 768
+     model = build_model(cfg, bank.x.shape[-1], news_dim).to(device)
+-    opt = torch.optim.AdamW(model.parameters(), lr=tc["lr"], weight_decay=tc["weight_decay"])
++    lh = getattr(model, "log_halflife", None)
++    if lh is None:
++        opt = torch.optim.AdamW(model.parameters(), lr=tc["lr"], weight_decay=tc["weight_decay"])
++    else:  # r14: log half-life in its own group: lr HALFLIFE_LR, no weight decay (decay would pull H towards 1 day)
++        rest = [p for n, p in model.named_parameters() if n != "log_halflife"]
++        opt = torch.optim.AdamW([{"params": rest}, {"params": [lh], "lr": HALFLIFE_LR, "weight_decay": 0.0}],
++                                lr=tc["lr"], weight_decay=tc["weight_decay"])
+     sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=tc["epochs"])
+ 
+     best, best_epoch, best_state, bad, history = float("inf"), -1, None, 0, []
+@@ -271,6 +281,12 @@ def train_fold(cfg: dict, bank: SampleBank, news_feats: np.ndarray | None, fold:
+     metrics.update(val_stats)
+     metrics.update(fold=fold["name"], best_val_loss=best, best_epoch=best_epoch, epochs=len(history),
+                    seconds=round(time.time() - t0, 1), n_train=len(split["train"]), n_val=len(split["val"]))
++    if lh is not None:  # r14: learned half-life (best-epoch weights), in days
++        metrics.update(learned_halflife=float(model.log_halflife.detach().exp()),
++                       init_halflife=float(cfg["model"]["news_halflife"]))
++        if verbose:
++            print(f"  [{fold['name']}] learned news_halflife = {metrics['learned_halflife']:.4f} days "
++                  f"(init {metrics['init_halflife']})")
+     if verbose:
+         print(f"  [{fold['name']}] train={len(split['train'])} val={len(split['val'])} test={len(test_idx)} "
+               f"best_epoch={best_epoch}/{len(history)} mse={metrics['mse']:.3e} (zero {metrics['mse_zero']:.3e}) "
+diff --git a/scripts/check_r14.py b/scripts/check_r14.py
+new file mode 100755
+index 0000000..cbd3c1b
+--- /dev/null
++++ b/scripts/check_r14.py
+@@ -0,0 +1,127 @@
++"""r14 pre-run check (CPU; writes only temp files). Does not train.
++1. config: r14.yaml = r10.yaml + model.news_halflife_learn true (+ paths); same data -> bank key 092dacd45b.
++2. identity: with news_halflife_learn unset, the r14 code gives bit-identical outputs to the r10 code
++   (same seed, same 64 real samples, lstm + transformer, eval and train mode).
++3. learnable path: at init (H = exp(log 0.25)) the outputs ~= r10's; log_halflife gets a non-zero gradient;
++   all other parameters start bit-identical to r10's; optimizer groups cover every parameter once.
++4. how far log H can move: Adam moves a parameter by at most ~lr per step, so over a run the bound is
++   sum of the cosine lr (log_halflife's own lr 1e-2) over the steps actually taken (r10's n_train and epochs).
++The forward-pass children run on one CPU thread (torch.set_num_threads(1), OMP/MKL_NUM_THREADS=1) so the exact
++comparison does not depend on thread scheduling."""
++import copy
++import glob
++import io
++import json
++import math
++import subprocess
++import sys
++import tempfile
++
++import numpy as np
++import yaml
++
++R10 = "/path/to/PL_Final/exp/r10_hl025"
++R14 = "/path/to/PL_Final/exp/r14_learn_hl"
++sys.path.insert(0, R14)
++from marketoracle.config import load_config  # noqa: E402
++from marketoracle.pipeline import _bank_key, load_bank, load_news_features, news_age_days  # noqa: E402
++
++# 1. config
++c10, c14 = load_config(f"{R10}/configs/r10.yaml"), load_config(f"{R14}/configs/r14.yaml")
++a, b = copy.deepcopy(c10), copy.deepcopy(c14)
++assert "news_halflife_learn" not in a["model"] and b["model"].pop("news_halflife_learn") is True
++for k in ("processed", "runs", "results"):
++    a["paths"].pop(k); b["paths"].pop(k)
++assert a == b, "r14.yaml differs from r10.yaml beyond model.news_halflife_learn / paths"
++assert _bank_key(c14) == _bank_key(c10) == "092dacd45b"
++print("config check OK: r14 = r10 + model.news_halflife_learn true; bank key", _bank_key(c14))
++
++# inputs: 64 real samples with news, from r10's bank and r10's age cache
++bank = load_bank(c10, verbose=False)
++age = news_age_days(c10, bank)
++emb, _ = load_news_features(c10)
++cnt = (bank.news_ids >= 0).sum(1)
++rows = np.flatnonzero(cnt > 0)[::700][:64]
++ids = bank.news_ids[rows]
++tmp = tempfile.mkdtemp(prefix="r14chk_")
++np.savez(f"{tmp}/inp.npz", x=bank.x[rows], ids=ids, emb=np.asarray(emb)[np.clip(ids, 0, None)].astype(np.float32),
++         age=bank.news_age[rows], pos=bank.news_pos[rows], age_days=age[rows])
++yaml.safe_dump(c10, open(f"{tmp}/unset.yaml", "w"))
++yaml.safe_dump(c14, open(f"{tmp}/learn.yaml", "w"))
++
++CHILD = r'''
++import sys, io, numpy as np, torch
++root, cfgp, tmp = sys.argv[1:4]
++sys.path.insert(0, root)
++from marketoracle.config import load_config
++from marketoracle.train import build_model
++torch.use_deterministic_algorithms(True)
++torch.set_num_threads(1)  # single CPU thread: reductions in a fixed order -> exact comparison is stable
++cfg = load_config(cfgp); d = np.load(tmp + "/inp.npz")
++out, params, info = [], [], []
++for bb in ("lstm", "transformer"):
++    cfg["model"]["backbone"] = bb
++    torch.manual_seed(0)
++    m = build_model(cfg, d["x"].shape[-1], d["emb"].shape[-1])
++    params.append(np.concatenate([p.detach().numpy().ravel() for n, p in m.named_parameters() if n != "log_halflife"]))
++    inp = dict(x=torch.as_tensor(d["x"]), news_emb=torch.as_tensor(d["emb"]), news_mask=torch.as_tensor(d["ids"] >= 0),
++               news_age=torch.as_tensor(d["age"]), news_pos=torch.as_tensor(d["pos"]),
++               news_age_days=torch.as_tensor(d["age_days"]))
++    for train in (False, True):
++        m.train(train); torch.manual_seed(1)
++        with torch.no_grad():
++            out.append(m(**inp).numpy())
++    lh = getattr(m, "log_halflife", None)
++    if lh is not None:
++        m.train(False); m.zero_grad(); m(**inp).pow(2).mean().backward()
++        info.append([float(lh.exp()), float(lh.grad.abs())])
++buf = io.BytesIO()
++np.savez(buf, out=np.stack(out), params=np.concatenate(params), info=np.array(info if info else [[np.nan, np.nan]]))
++sys.stdout.buffer.write(buf.getvalue())
++'''
++
++
++def run(root, cfg):
++    r = subprocess.run([sys.executable, "-c", CHILD, root, f"{tmp}/{cfg}.yaml", tmp], capture_output=True,
++                       env={"CUDA_VISIBLE_DEVICES": "", "PATH": "/usr/bin:/bin", "OMP_NUM_THREADS": "1",
++                            "MKL_NUM_THREADS": "1"})
++    assert r.returncode == 0, r.stderr.decode()[-2000:]
++    return np.load(io.BytesIO(r.stdout))
++
++
++# 2. identity
++o10, o14 = run(R10, "unset"), run(R14, "unset")
++ident = np.array_equal(o10["out"], o14["out"]) and np.array_equal(o10["params"], o14["params"])
++print(f"TEST identity (news_halflife_learn unset, r10 code vs r14 code, 64 samples x lstm/transformer x eval/train): "
++      f"bit-identical {ident}, max |diff| {np.abs(o10['out'] - o14['out']).max():.3e}")
++
++# 3. learnable path at init
++ol = run(R14, "learn")
++same_p = np.array_equal(ol["params"], o10["params"])
++dmax = np.abs(ol["out"] - o10["out"]).max()
++print(f"TEST learn at init: H = {ol['info'][:, 0]} days; other parameters bit-identical to r10: {same_p}; "
++      f"outputs vs r10 max |diff| {dmax:.3e}; |grad log_halflife| {ol['info'][:, 1]}")
++sys.path.insert(0, R14)
++import torch  # noqa: E402
++from marketoracle.train import build_model  # noqa: E402
++m = build_model(c14, bank.x.shape[-1], 768)
++rest = [p for n, p in m.named_parameters() if n != "log_halflife"]
++groups_ok = len(rest) + 1 == len(list(m.parameters())) and m.log_halflife.requires_grad
++print(f"TEST optimizer groups: {len(rest)} decayed + 1 log_halflife (no decay) == all {len(list(m.parameters()))}: {groups_ok}")
++assert ident and same_p and dmax < 1e-5 and (ol["info"][:, 1] > 0).all() and groups_ok
++
++# 4. movement bound from r10's runs, with log_halflife's own lr (train.HALFLIFE_LR)
++from marketoracle.train import HALFLIFE_LR  # noqa: E402
++lr, E = HALFLIFE_LR, c10["train"]["epochs"]
++bound = []
++for f in sorted(glob.glob(f"{R10}/results_r10/runs/news_*/s*/*/metrics.json")):
++    mt = json.load(open(f))
++    steps = math.ceil(mt["n_train"] / c10["train"]["batch_size"])
++    s = sum(steps * lr * 0.5 * (1 + math.cos(math.pi * e / E)) for e in range(mt["epochs"]))
++    bound.append((mt["fold"], s))
++by = {}
++for fo, s in bound:
++    by.setdefault(fo, []).append(s)
++print(f"max |change of log H| ~ sum of lr {lr} over r10's steps (Adam step <= ~lr), mean per fold: " +
++      ", ".join(f"{k} {np.mean(v):.2f} (H x{math.exp(np.mean(v)):.1f})" for k, v in by.items()))
++print("ALL OK")

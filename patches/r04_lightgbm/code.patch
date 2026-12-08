@@ -1,0 +1,164 @@
+diff --git a/scripts/analyze.py b/scripts/analyze.py
+index 79018b7..e3ba038 100644
+--- a/scripts/analyze.py
++++ b/scripts/analyze.py
+@@ -63,7 +63,7 @@ ens = (allp.groupby(keys, as_index=False)
+        .agg(y=("y", "first"), yhat=("yhat", "mean"), close_t=("close_t", "first"),
+             close_t1=("close_t1", "first"), n_news=("n_news", "first"), n_seeds=("seed", "nunique")))
+ variants = [v for v in ["price", "news", "sentiment", "news_untimed"] if v in ens["variant"].unique()]
+-backbones = [b for b in ["lstm", "transformer"] if b in ens["backbone"].unique()]
++backbones = [b for b in ["lstm", "transformer", "lgbm"] if b in ens["backbone"].unique()]
+ seed_table = pd.read_csv(results / "metrics_all.csv") if (results / "metrics_all.csv").exists() else None
+ 
+ lines = ["# MarketOracle — results", "",
+diff --git a/scripts/decide_lgbm.py b/scripts/decide_lgbm.py
+new file mode 100755
+index 0000000..b2f0f85
+--- /dev/null
++++ b/scripts/decide_lgbm.py
+@@ -0,0 +1,32 @@
++"""Round 4 decision (VALIDATION columns only, rule fixed in SPEC.md): do news aggregates help LightGBM?
++Pairs news_lgbm with price_lgbm by (seed, fold) -> 30 pairs, score val_mse / val_mse_naive.
++"news helps" iff mean ratio(news) < mean ratio(price) AND news better in >= 20/30 pairs.
++
++    python scripts/decide_lgbm.py --results results_r04
++"""
++import argparse
++from pathlib import Path
++
++import pandas as pd
++
++ap = argparse.ArgumentParser()
++ap.add_argument("--results", required=True)
++ap.add_argument("--min-wins", type=int, default=20)
++args = ap.parse_args()
++res = Path(args.results)
++t = pd.read_csv(res / "metrics_all.csv", usecols=["variant", "backbone", "seed", "fold", "val_mse", "val_mse_naive"])
++t = t[t.backbone == "lgbm"].assign(ratio=lambda d: d.val_mse / d.val_mse_naive)
++m = t[t.variant == "news"].merge(t[t.variant == "price"], on=["seed", "fold"], suffixes=("_n", "_p"))
++assert len(m) == 30, f"expected 30 pairs, got {len(m)}"
++wins = int((m.ratio_n < m.ratio_p).sum())
++ok = m.ratio_n.mean() < m.ratio_p.mean() and wins >= args.min_wins
++lines = ["# Validation decision: news aggregates in LightGBM", "",
++         f"- mean val MSE/naive: news {m.ratio_n.mean():.5f}, price-only {m.ratio_p.mean():.5f} "
++         f"({(m.ratio_n.mean() / m.ratio_p.mean() - 1) * 100:+.3f} %)",
++         f"- news better in {wins}/30 (seed, fold) pairs (rule: >= {args.min_wins})",
++         f"- **DECISION: {'NEWS HELPS' if ok else 'NO EVIDENCE NEWS HELPS'}**", "",
++         "| fold | ratio news | ratio price | wins (of seeds) |", "|---|---|---|---|"]
++for f, g in m.groupby("fold"):
++    lines.append(f"| {f} | {g.ratio_n.mean():.5f} | {g.ratio_p.mean():.5f} | {int((g.ratio_n < g.ratio_p).sum())}/{len(g)} |")
++(res / "val_decision.md").write_text("\n".join(lines), encoding="utf-8")
++print("\n".join(lines))
+diff --git a/scripts/run_lgbm.py b/scripts/run_lgbm.py
+new file mode 100755
+index 0000000..cb3fd4f
+--- /dev/null
++++ b/scripts/run_lgbm.py
+@@ -0,0 +1,107 @@
++"""Round 4 control: LightGBM on the same samples / folds / target as r00. CPU only.
++
++price: the Ridge baseline's input (20 x 14 window, normalised with training statistics, flattened = 280).
++news : price + news aggregates of the sample's <= 50 headlines of the past week (same lookup as r00):
++       n_news / 50, has_news, mean FinBERT tone probabilities (3), and the first K principal components
++       of the mean FinBERT [CLS] vector (PCA fitted on the fold's TRAINING samples with news only;
++       0 for samples without news).
++Target: next-day close log return (bank.y). Fixed hyperparameters (SPEC.md), early stopping on the
++fold's validation period, 5 seeds (bagging / feature-fraction seed). Output layout = run_experiments.py:
++results/runs/{price,news}_lgbm/s<seed>/<fold>/{predictions.csv, metrics.json}.
++
++    python scripts/run_lgbm.py --config configs/r04.yaml --seeds 0 1 2 3 4
++"""
++import argparse
++import json
++import sys
++import time
++from pathlib import Path
++
++import lightgbm as lgb
++import numpy as np
++import pandas as pd
++
++sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
++from marketoracle.baselines import _flat  # noqa: E402
++from marketoracle.config import load_config, resolve  # noqa: E402
++from marketoracle.metrics import evaluate  # noqa: E402
++from marketoracle.pipeline import load_bank, load_news_features  # noqa: E402
++from marketoracle.train import fold_split, prediction_frame, save_run  # noqa: E402
++
++PARAMS = dict(objective="regression", n_estimators=4000, learning_rate=0.005, num_leaves=7,
++              min_child_samples=1000, subsample=0.8, subsample_freq=1, colsample_bytree=0.5,
++              reg_lambda=1.0, n_jobs=8, verbose=-1)
++EARLY_STOP, PCA_K = 200, 16
++
++ap = argparse.ArgumentParser()
++ap.add_argument("--config", required=True)
++ap.add_argument("--seeds", nargs="+", type=int, default=[0, 1, 2, 3, 4])
++args = ap.parse_args()
++cfg = load_config(args.config)
++results = resolve(cfg, "results")
++bank = load_bank(cfg, verbose=False)                      # r00's bank (shared, read only)
++emb, tone = load_news_features(cfg)                       # r00's FinBERT [CLS] and tone
++
++ids = bank.news_ids
++valid = ids >= 0
++cnt = valid.sum(1)
++K = ids.shape[1]
++
++
++def mean_of(table):
++    out = np.zeros((len(ids), table.shape[1]), np.float32)
++    for i in range(0, len(ids), 4096):
++        g = np.asarray(table[np.clip(ids[i:i + 4096], 0, None)], np.float32) * valid[i:i + 4096, :, None]
++        out[i:i + 4096] = g.sum(1) / np.maximum(cnt[i:i + 4096], 1)[:, None]
++    return out
++
++
++mean_emb, mean_tone = mean_of(emb), mean_of(tone)
++has = (cnt > 0).astype(np.float32)
++
++for fold in cfg["evaluation"]["folds"]:
++    sp = fold_split(bank, fold, cfg["evaluation"]["val_months"])
++    tr, va, te = sp["train"], sp["val"], sp["test"]
++    last = bank.x[tr, -1]
++    mu, sd = last.mean(0), last.std(0) + 1e-8
++    Xp = {k: _flat(bank, i, mu, sd) for k, i in (("tr", tr), ("va", va), ("te", te))}
++    # PCA of the mean headline vector, fitted on training samples that have news
++    fit = tr[cnt[tr] > 0]
++    c = mean_emb[fit].mean(0)
++    _, _, vt = np.linalg.svd(mean_emb[fit] - c, full_matrices=False)
++    comp = vt[:PCA_K]
++
++    def news_block(i):
++        pcs = (mean_emb[i] - c) @ comp.T * has[i, None]
++        return np.concatenate([cnt[i, None] / K, has[i, None], mean_tone[i], pcs], 1)
++
++    Xn = {k: np.concatenate([Xp[k], news_block(i)], 1) for k, i in (("tr", tr), ("va", va), ("te", te))}
++    for variant, X in (("price", Xp), ("news", Xn)):
++        for seed in args.seeds:
++            out = results / "runs" / f"{variant}_lgbm" / f"s{seed}" / fold["name"]
++            if (out / "metrics.json").exists():
++                continue
++            t0 = time.time()
++            m = lgb.LGBMRegressor(**PARAMS, random_state=seed)
++            m.fit(X["tr"], bank.y[tr], eval_set=[(X["va"], bank.y[va])], eval_metric="l2",
++                  callbacks=[lgb.early_stopping(EARLY_STOP, verbose=False)])
++            pv = m.predict(X["va"]).astype(np.float32)
++            pt = m.predict(X["te"]).astype(np.float32)
++            yv = bank.y[va]
++            metrics = evaluate(prediction_frame(bank, te, pt), cfg["evaluation"].get("trading_cost_bps", 0))
++            metrics.update(fold=fold["name"], val_mse=float(np.mean((pv - yv) ** 2)),
++                           val_mse_naive=float(np.mean(yv ** 2)),
++                           val_da=float(np.mean(np.sign(pv[yv != 0]) == np.sign(yv[yv != 0]))),
++                           best_iter=int(m.best_iteration_ or 0), n_features=X["tr"].shape[1],
++                           n_train=len(tr), n_val=len(va), seconds=round(time.time() - t0, 1))
++            save_run(out, prediction_frame(bank, te, pt), metrics)
++            print(f"{variant:5s} lgbm s{seed} [{fold['name']}] features={X['tr'].shape[1]} "
++                  f"best_iter={metrics['best_iter']} ({metrics['seconds']}s)", flush=True)
++
++rows = []
++for mf in sorted((results / "runs").glob("*/s*/*/metrics.json")):
++    vb, seed = mf.parts[-4], int(mf.parts[-3][1:])
++    variant, backbone = vb.rsplit("_", 1)
++    rows.append({"variant": variant, "backbone": backbone, "seed": seed, **json.loads(mf.read_text())})
++pd.DataFrame(rows).to_csv(results / "metrics_all.csv", index=False)
++print(f"{len(rows)} runs -> {results / 'metrics_all.csv'}")

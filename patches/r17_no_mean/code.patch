@@ -1,0 +1,175 @@
+diff --git a/marketoracle/models/oracle.py b/marketoracle/models/oracle.py
+index 05103b1..6aa69fd 100644
+--- a/marketoracle/models/oracle.py
++++ b/marketoracle/models/oracle.py
+@@ -35,10 +35,12 @@ class MarketOracle(nn.Module):
+     def __init__(self, n_features: int, window: int, news_dim: int = 768, d_model: int = 128,
+                  n_heads: int = 4, num_layers: int = 2, dropout: float = 0.2, backbone: str = "lstm",
+                  use_news: bool = True, news_time_encoding: bool = True, causal_news: bool = True,
+-                 max_age: int = 7, target: str = "close", news_halflife: float | None = None):
++                 max_age: int = 7, target: str = "close", news_halflife: float | None = None,
++                 news_pooled: bool = True):
+         super().__init__()
+         self.use_news, self.time_enc, self.causal = use_news, news_time_encoding, causal_news
+         self.halflife = None if news_halflife is None else float(news_halflife)  # r09; None = r07 behaviour
++        self.pooled = bool(news_pooled)  # r17: False = no mean-news fusion term (attention context only)
+         self.n_heads, self.backbone_kind = n_heads, backbone
+ 
+         self.price_proj = nn.Linear(n_features, d_model)
+@@ -54,6 +56,8 @@ class MarketOracle(nn.Module):
+             self.cross_attn = nn.MultiheadAttention(d_model, n_heads, dropout=dropout, batch_first=True)
+             self.cross_norm = nn.LayerNorm(d_model)
+             fused = 3 * d_model  # [stock token ; cross-attention context ; pooled news]
++            if not self.pooled:  # r17: [stock token ; cross-attention context]
++                fused = 2 * d_model
+ 
+         if backbone == "lstm":
+             self.seq = nn.LSTM(fused, d_model, num_layers=num_layers, batch_first=True,
+@@ -107,7 +111,9 @@ class MarketOracle(nn.Module):
+                 mask = fmask.repeat_interleave(self.n_heads, 0)                           # [B*H,W,1+K] float
+             ctx, attn = self.cross_attn(h, kv, kv, attn_mask=mask, need_weights=return_attn)
+             ctx = self.cross_norm(ctx + h)
+-            if self.halflife is None:
++            if not self.pooled:  # r17: attention context only, no mean-news term
++                z = torch.cat([h, ctx], -1)
++            elif self.halflife is None:
+                 cnt = news_mask.sum(1, keepdim=True).clamp(min=1).unsqueeze(-1)
+                 pooled = (n.sum(1, keepdim=True) / cnt).expand(-1, W, -1)
+             else:
+@@ -115,7 +121,8 @@ class MarketOracle(nn.Module):
+                 w = torch.exp(logw) * news_mask                                           # [B,K]
+                 wsum = w.sum(1, keepdim=True).clamp(min=1e-12).unsqueeze(-1)              # [B,1,1]
+                 pooled = ((n * w.unsqueeze(-1)).sum(1, keepdim=True) / wsum).expand(-1, W, -1)
+-            z = torch.cat([h, ctx, pooled], -1)
++            if self.pooled:
++                z = torch.cat([h, ctx, pooled], -1)
+         else:
+             z = h
+ 
+diff --git a/marketoracle/train.py b/marketoracle/train.py
+index 6a5b9a4..a0dd4ba 100644
+--- a/marketoracle/train.py
++++ b/marketoracle/train.py
+@@ -128,7 +128,8 @@ def build_model(cfg: dict, n_features: int, news_dim: int) -> MarketOracle:
+                         dropout=m["dropout"], backbone=m["backbone"], use_news=m["use_news"],
+                         news_time_encoding=m["news_time_encoding"], causal_news=m["causal_news"],
+                         max_age=cfg["data"]["news_days"], target=m.get("target", "close"),
+-                        news_halflife=m.get("news_halflife"))
++                        news_halflife=m.get("news_halflife"),
++                        news_pooled=m.get("news_pooled", True))  # r17
+ 
+ 
+ @torch.no_grad()
+diff --git a/scripts/check_r17.py b/scripts/check_r17.py
+new file mode 100755
+index 0000000..eaa3024
+--- /dev/null
++++ b/scripts/check_r17.py
+@@ -0,0 +1,107 @@
++"""r17 pre-run check (CPU; writes only temp files). Does not train.
++1. config: r17.yaml = r10.yaml + model.news_pooled false (+ paths); same data -> bank key 092dacd45b.
++2. identity: with news_pooled unset, the r17 code gives bit-identical outputs and initial parameters to the r10 code
++   (same seed, same 64 real samples, lstm + transformer, eval and train mode).
++3. news_pooled false: the fusion input is [stock token ; attention context] (2*d_model, r10: 3*d_model);
++   every parameter created before the backbone (price/news projections, age embedding, cross-attention) starts
++   bit-identical to r10's; outputs finite; every parameter gets a gradient (the news branch still trains).
++The forward-pass children run on one CPU thread (torch.set_num_threads(1), OMP/MKL_NUM_THREADS=1) so the exact
++comparison does not depend on thread scheduling (as fixed in r14 b206cd8)."""
++import copy
++import io
++import subprocess
++import sys
++import tempfile
++
++import numpy as np
++import yaml
++
++R10 = "/path/to/PL_Final/exp/r10_hl025"
++R17 = "/path/to/PL_Final/exp/r17_no_mean"
++sys.path.insert(0, R17)
++from marketoracle.config import load_config  # noqa: E402
++from marketoracle.pipeline import _bank_key, load_bank, load_news_features, news_age_days  # noqa: E402
++
++# 1. config
++c10, c17 = load_config(f"{R10}/configs/r10.yaml"), load_config(f"{R17}/configs/r17.yaml")
++a, b = copy.deepcopy(c10), copy.deepcopy(c17)
++assert "news_pooled" not in a["model"] and b["model"].pop("news_pooled") is False
++for k in ("processed", "runs", "results"):
++    a["paths"].pop(k); b["paths"].pop(k)
++assert a == b, "r17.yaml differs from r10.yaml beyond model.news_pooled / paths"
++assert _bank_key(c17) == _bank_key(c10) == "092dacd45b"
++print("config check OK: r17 = r10 + model.news_pooled false; bank key", _bank_key(c17))
++
++# inputs: 64 real samples with news, from r10's bank and r10's age cache
++bank = load_bank(c10, verbose=False)
++age = news_age_days(c10, bank)
++emb, _ = load_news_features(c10)
++cnt = (bank.news_ids >= 0).sum(1)
++rows = np.flatnonzero(cnt > 0)[::700][:64]
++ids = bank.news_ids[rows]
++tmp = tempfile.mkdtemp(prefix="r17chk_")
++np.savez(f"{tmp}/inp.npz", x=bank.x[rows], ids=ids, emb=np.asarray(emb)[np.clip(ids, 0, None)].astype(np.float32),
++         age=bank.news_age[rows], pos=bank.news_pos[rows], age_days=age[rows])
++yaml.safe_dump(c10, open(f"{tmp}/unset.yaml", "w"))
++yaml.safe_dump(c17, open(f"{tmp}/nomean.yaml", "w"))
++
++CHILD = r'''
++import sys, io, numpy as np, torch
++root, cfgp, tmp = sys.argv[1:4]
++sys.path.insert(0, root)
++from marketoracle.config import load_config
++from marketoracle.train import build_model
++torch.use_deterministic_algorithms(True)
++torch.set_num_threads(1)  # single CPU thread: reductions in a fixed order -> exact comparison is stable
++cfg = load_config(cfgp); d = np.load(tmp + "/inp.npz")
++out, params, pre, info = [], [], [], []
++for bb in ("lstm", "transformer"):
++    cfg["model"]["backbone"] = bb
++    torch.manual_seed(0)
++    m = build_model(cfg, d["x"].shape[-1], d["emb"].shape[-1])
++    params.append(np.concatenate([p.detach().numpy().ravel() for n, p in m.named_parameters()]))
++    pre.append(np.concatenate([p.detach().numpy().ravel() for n, p in m.named_parameters()
++                               if not n.startswith(("seq.", "in_proj.", "head."))]))
++    inp = dict(x=torch.as_tensor(d["x"]), news_emb=torch.as_tensor(d["emb"]), news_mask=torch.as_tensor(d["ids"] >= 0),
++               news_age=torch.as_tensor(d["age"]), news_pos=torch.as_tensor(d["pos"]),
++               news_age_days=torch.as_tensor(d["age_days"]))
++    for train in (False, True):
++        m.train(train); torch.manual_seed(1)
++        with torch.no_grad():
++            out.append(m(**inp).numpy())
++    m.train(False); m.zero_grad(); m(**inp).pow(2).mean().backward()
++    first = m.seq.weight_ih_l0 if bb == "lstm" else m.in_proj.weight
++    nograd = sum(p.grad is None or not bool(p.grad.abs().sum() > 0) for p in m.parameters())
++    info.append([first.shape[1], nograd])
++buf = io.BytesIO()
++np.savez(buf, out=np.stack(out), params=np.concatenate(params), pre=np.concatenate(pre), info=np.array(info))
++sys.stdout.buffer.write(buf.getvalue())
++'''
++
++
++def run(root, cfg):
++    r = subprocess.run([sys.executable, "-c", CHILD, root, f"{tmp}/{cfg}.yaml", tmp], capture_output=True,
++                       env={"CUDA_VISIBLE_DEVICES": "", "PATH": "/usr/bin:/bin", "OMP_NUM_THREADS": "1",
++                            "MKL_NUM_THREADS": "1"})
++    assert r.returncode == 0, r.stderr.decode()[-2000:]
++    return np.load(io.BytesIO(r.stdout))
++
++
++# 2. identity
++o10, o17 = run(R10, "unset"), run(R17, "unset")
++ident = np.array_equal(o10["out"], o17["out"]) and np.array_equal(o10["params"], o17["params"])
++print(f"TEST identity (news_pooled unset, r10 code vs r17 code, 64 samples x lstm/transformer x eval/train): "
++      f"bit-identical {ident}, max |diff| {np.abs(o10['out'] - o17['out']).max():.3e}")
++
++# 3. news_pooled false
++d = c10["model"]["d_model"]
++on = run(R17, "nomean")
++dims_ok = list(on["info"][:, 0]) == [2 * d, 2 * d] and list(o10["info"][:, 0]) == [3 * d, 3 * d]
++pre_ok = np.array_equal(on["pre"], o10["pre"])
++fin = bool(np.isfinite(on["out"]).all())
++grads_ok = (on["info"][:, 1] == 0).all()
++print(f"TEST news_pooled false: backbone input dim {on['info'][:, 0].tolist()} (r10 {o10['info'][:, 0].tolist()}, d_model {d}): "
++      f"{dims_ok}; pre-backbone parameters bit-identical to r10: {pre_ok}; outputs finite: {fin}; "
++      f"parameters without gradient: {on['info'][:, 1].tolist()}")
++assert ident and dims_ok and pre_ok and fin and grads_ok
++print("ALL OK")

@@ -1,0 +1,387 @@
+diff --git a/marketoracle/models/oracle.py b/marketoracle/models/oracle.py
+index 4bb92b0..3e8a7bc 100644
+--- a/marketoracle/models/oracle.py
++++ b/marketoracle/models/oracle.py
+@@ -22,6 +22,16 @@ A learnable "no news" key lets a query attend to nothing (and handles stocks wit
+ the head emits (close, open, upper, lower) and builds
+ high = max(open, close) + softplus(upper), low = min(open, close) - softplus(lower),
+ so every predicted candle is valid. Output order is (open, high, low, close).
++
++``fusion`` (round r01) says how the news branch is joined to the price branch:
++* ``"concat"``   (default, original) - [stock token ; context ; pooled news] is the input of one
++  sequence model.
++* ``"residual"`` - the price path is exactly the price-only network (same modules, built in the same
++  order, so the same seed gives the same initial weights), and the news enters as a correction:
++      raw = head(seq(h)) + g * has_news * news_head(news_seq([h ; ctx ; pooled]))
++  with ``g`` a learned scalar initialised to 0 and ``has_news`` = 0 for a sample without any headline.
++  At initialisation (and for every sample with no headline) the news model's output equals its price
++  path's output.
+ """
+ from __future__ import annotations
+ 
+@@ -33,23 +43,22 @@ class MarketOracle(nn.Module):
+     def __init__(self, n_features: int, window: int, news_dim: int = 768, d_model: int = 128,
+                  n_heads: int = 4, num_layers: int = 2, dropout: float = 0.2, backbone: str = "lstm",
+                  use_news: bool = True, news_time_encoding: bool = True, causal_news: bool = True,
+-                 max_age: int = 7, target: str = "close"):
++                 max_age: int = 7, target: str = "close", fusion: str = "concat"):
+         super().__init__()
++        if fusion not in ("concat", "residual"):
++            raise ValueError(fusion)
+         self.use_news, self.time_enc, self.causal = use_news, news_time_encoding, causal_news
+         self.n_heads, self.backbone_kind = n_heads, backbone
++        self.fusion = fusion
++        concat_news = use_news and fusion == "concat"
+ 
+         self.price_proj = nn.Linear(n_features, d_model)
+         self.day_pos = nn.Parameter(torch.zeros(1, window, d_model))
+         nn.init.normal_(self.day_pos, std=0.02)
+ 
+         fused = d_model
+-        if use_news:
+-            self.news_norm = nn.LayerNorm(news_dim)
+-            self.news_proj = nn.Linear(news_dim, d_model)
+-            self.age_emb = nn.Embedding(max_age, d_model)
+-            self.null_news = nn.Parameter(torch.zeros(1, 1, d_model))
+-            self.cross_attn = nn.MultiheadAttention(d_model, n_heads, dropout=dropout, batch_first=True)
+-            self.cross_norm = nn.LayerNorm(d_model)
++        if concat_news:
++            self._build_news_encoder(news_dim, d_model, n_heads, dropout, max_age)
+             fused = 3 * d_model  # [stock token ; cross-attention context ; pooled news]
+ 
+         if backbone == "lstm":
+@@ -57,9 +66,7 @@ class MarketOracle(nn.Module):
+                                dropout=dropout if num_layers > 1 else 0.0)
+         elif backbone == "transformer":
+             self.in_proj = nn.Linear(fused, d_model)
+-            layer = nn.TransformerEncoderLayer(d_model, n_heads, 4 * d_model, dropout, batch_first=True,
+-                                               norm_first=True)
+-            self.seq = nn.TransformerEncoder(layer, num_layers)
++            self.seq = self._transformer(d_model, n_heads, dropout, num_layers)
+             self.register_buffer("causal_mask", torch.triu(torch.ones(window, window, dtype=torch.bool), 1),
+                                  persistent=False)
+         else:
+@@ -69,43 +76,91 @@ class MarketOracle(nn.Module):
+         out_dim = {"close": 1, "ohlc": 4}[target]
+         self.head = nn.Sequential(nn.Linear(d_model, d_model), nn.ReLU(), nn.Dropout(dropout), nn.Linear(d_model, out_dim))
+ 
++        if use_news and fusion == "residual":
++            # built after the whole price path, so the price path consumes the RNG exactly like price-only
++            self._build_news_encoder(news_dim, d_model, n_heads, dropout, max_age)
++            if backbone == "lstm":
++                self.news_seq = nn.LSTM(3 * d_model, d_model, num_layers=num_layers, batch_first=True,
++                                        dropout=dropout if num_layers > 1 else 0.0)
++            else:
++                self.news_in_proj = nn.Linear(3 * d_model, d_model)
++                self.news_seq = self._transformer(d_model, n_heads, dropout, num_layers)
++            self.news_head = nn.Sequential(nn.Linear(d_model, d_model), nn.ReLU(), nn.Dropout(dropout),
++                                           nn.Linear(d_model, out_dim))
++            self.news_gate = nn.Parameter(torch.zeros(1))
++
++    @staticmethod
++    def _transformer(d_model, n_heads, dropout, num_layers):
++        layer = nn.TransformerEncoderLayer(d_model, n_heads, 4 * d_model, dropout, batch_first=True,
++                                           norm_first=True)
++        return nn.TransformerEncoder(layer, num_layers)
++
++    def _build_news_encoder(self, news_dim, d_model, n_heads, dropout, max_age):
++        self.news_norm = nn.LayerNorm(news_dim)
++        self.news_proj = nn.Linear(news_dim, d_model)
++        self.age_emb = nn.Embedding(max_age, d_model)
++        self.null_news = nn.Parameter(torch.zeros(1, 1, d_model))
++        self.cross_attn = nn.MultiheadAttention(d_model, n_heads, dropout=dropout, batch_first=True)
++        self.cross_norm = nn.LayerNorm(d_model)
++
+     def encode_news(self, emb, mask, age):
+         n = self.news_proj(self.news_norm(emb))
+         if self.time_enc:
+             n = n + self.age_emb(age.clamp(0, self.age_emb.num_embeddings - 1))
+         return n * mask.unsqueeze(-1)
+ 
+-    def forward(self, x, news_emb=None, news_mask=None, news_age=None, news_pos=None, return_attn=False):
+-        """x [B,W,F]; news_emb [B,K,D]; news_mask [B,K] bool (True = real item); news_age/pos [B,K] long."""
++    def news_tokens(self, h, news_emb, news_mask, news_age, news_pos, return_attn=False):
++        """[stock token ; cross-attention context ; pooled news] per window day -> ([B,W,3d], attn)."""
++        B, W, _ = h.shape
++        n = self.encode_news(news_emb, news_mask, news_age)                          # [B,K,d]
++        kv = torch.cat([self.null_news.expand(B, -1, -1), n], 1)                      # [B,1+K,d]
++        blocked = ~news_mask.unsqueeze(1).expand(B, W, -1)                            # [B,W,K]
++        if self.causal:
++            day = torch.arange(W, device=h.device).view(1, W, 1)
++            blocked = blocked | (news_pos.unsqueeze(1) > day)
++        blocked = torch.cat([torch.zeros(B, W, 1, dtype=torch.bool, device=h.device), blocked], -1)
++        mask = blocked.repeat_interleave(self.n_heads, 0)                             # [B*H,W,1+K]
++        ctx, attn = self.cross_attn(h, kv, kv, attn_mask=mask, need_weights=return_attn)
++        ctx = self.cross_norm(ctx + h)
++        cnt = news_mask.sum(1, keepdim=True).clamp(min=1).unsqueeze(-1)
++        pooled = (n.sum(1, keepdim=True) / cnt).expand(-1, W, -1)
++        return torch.cat([h, ctx, pooled], -1), attn
++
++    def _sequence(self, seq, in_proj, z):
++        W = z.shape[1]
++        if self.backbone_kind == "lstm":
++            out, _ = seq(z)
++        else:
++            out = seq(in_proj(z), mask=self.causal_mask[:W, :W])
++        return out[:, -1]
++
++    def forward(self, x, news_emb=None, news_mask=None, news_age=None, news_pos=None, return_attn=False,
++                return_parts=False):
++        """x [B,W,F]; news_emb [B,K,D]; news_mask [B,K] bool (True = real item); news_age/pos [B,K] long.
++        return_parts (residual only): also return (raw of the price path, raw correction before the gate)."""
+         B, W, _ = x.shape
+         h = self.price_proj(x) + self.day_pos[:, :W]
+         attn = None
+-        if self.use_news:
+-            n = self.encode_news(news_emb, news_mask, news_age)                          # [B,K,d]
+-            kv = torch.cat([self.null_news.expand(B, -1, -1), n], 1)                      # [B,1+K,d]
+-            blocked = ~news_mask.unsqueeze(1).expand(B, W, -1)                            # [B,W,K]
+-            if self.causal:
+-                day = torch.arange(W, device=x.device).view(1, W, 1)
+-                blocked = blocked | (news_pos.unsqueeze(1) > day)
+-            blocked = torch.cat([torch.zeros(B, W, 1, dtype=torch.bool, device=x.device), blocked], -1)
+-            mask = blocked.repeat_interleave(self.n_heads, 0)                             # [B*H,W,1+K]
+-            ctx, attn = self.cross_attn(h, kv, kv, attn_mask=mask, need_weights=return_attn)
+-            ctx = self.cross_norm(ctx + h)
+-            cnt = news_mask.sum(1, keepdim=True).clamp(min=1).unsqueeze(-1)
+-            pooled = (n.sum(1, keepdim=True) / cnt).expand(-1, W, -1)
+-            z = torch.cat([h, ctx, pooled], -1)
++        if self.use_news and self.fusion == "concat":
++            z, attn = self.news_tokens(h, news_emb, news_mask, news_age, news_pos, return_attn)
+         else:
+             z = h
+ 
+-        if self.backbone_kind == "lstm":
+-            out, _ = self.seq(z)
+-        else:
+-            out = self.seq(self.in_proj(z), mask=self.causal_mask[:W, :W])
+-        raw = self.head(out[:, -1])
++        raw = self.head(self._sequence(self.seq, getattr(self, "in_proj", None), z))
++        parts = None
++        if self.use_news and self.fusion == "residual":
++            zn, attn = self.news_tokens(h, news_emb, news_mask, news_age, news_pos, return_attn)
++            delta = self.news_head(self._sequence(self.news_seq, getattr(self, "news_in_proj", None), zn))
++            has_news = news_mask.any(1, keepdim=True).to(raw.dtype)                  # [B,1]; 0 = no headline
++            parts = (raw, delta)
++            raw = raw + self.news_gate * has_news * delta
++
+         if self.target == "close":
+             y = raw.squeeze(-1)
+         else:
+             c, o, up, lo = raw.unbind(-1)
+             f = nn.functional.softplus
+             y = torch.stack([o, torch.maximum(o, c) + f(up), torch.minimum(o, c) - f(lo), c], -1)
++        if return_parts:
++            return y, parts
+         return (y, attn) if return_attn else y
+diff --git a/marketoracle/train.py b/marketoracle/train.py
+index 8775be1..e443f93 100644
+--- a/marketoracle/train.py
++++ b/marketoracle/train.py
+@@ -122,7 +122,8 @@ def build_model(cfg: dict, n_features: int, news_dim: int) -> MarketOracle:
+                         d_model=m["d_model"], n_heads=m["n_heads"], num_layers=m["num_layers"],
+                         dropout=m["dropout"], backbone=m["backbone"], use_news=m["use_news"],
+                         news_time_encoding=m["news_time_encoding"], causal_news=m["causal_news"],
+-                        max_age=cfg["data"]["news_days"], target=m.get("target", "close"))
++                        max_age=cfg["data"]["news_days"], target=m.get("target", "close"),
++                        fusion=m.get("fusion", "concat"))
+ 
+ 
+ @torch.no_grad()
+diff --git a/scripts/check_r01_init.py b/scripts/check_r01_init.py
+new file mode 100755
+index 0000000..ba20b0b
+--- /dev/null
++++ b/scripts/check_r01_init.py
+@@ -0,0 +1,124 @@
++"""Round 1 pre-run check (no training, writes nothing). Runs on CPU by default.
++
++1. price-only model: r01 code == r00 code, bit for bit (same initial weights for the same seed, same output)
++2. concat news model (r00's news model): r01 code == r00 code, bit for bit
++3. residual news model: its price path has the same initial weights as the price-only model of the same
++   seed, its output at initialisation equals the price-only output exactly, samples without headlines
++   keep the price-path output even when the gate is non-zero, and the first backward reaches the gate.
++4. one real batch from r00's (read-only) sample bank through the residual model, loss + backward.
++
++    python scripts/check_r01_init.py [--device cpu|cuda] [--bank]
++"""
++import argparse
++import importlib.util
++import sys
++from pathlib import Path
++
++import torch
++
++ROOT = Path(__file__).resolve().parents[1]
++sys.path.insert(0, str(ROOT))
++from marketoracle.config import load_config, with_overrides  # noqa: E402
++from marketoracle.models.oracle import MarketOracle as New  # noqa: E402
++from marketoracle.train import build_model, compute_loss  # noqa: E402
++
++R00 = Path("/path/to/PL_Final/exp/r00_baseline/marketoracle/models/oracle.py")
++spec = importlib.util.spec_from_file_location("oracle_r00", R00)
++old_mod = importlib.util.module_from_spec(spec)
++spec.loader.exec_module(old_mod)
++Old = old_mod.MarketOracle
++
++ap = argparse.ArgumentParser()
++ap.add_argument("--device", default="cpu")
++ap.add_argument("--bank", action="store_true", help="also push one real batch from r00's sample bank")
++args = ap.parse_args()
++dev = args.device
++torch.use_deterministic_algorithms(dev == "cpu")
++cfg = load_config(ROOT / "configs" / "r01.yaml")
++F, W, K, B = 14, cfg["data"]["window"], cfg["data"]["max_news"], 64
++
++
++def kwargs(c):
++    m = c["model"]
++    return dict(n_features=F, window=W, news_dim=768, d_model=m["d_model"], n_heads=m["n_heads"],
++                num_layers=m["num_layers"], dropout=m["dropout"], backbone=m["backbone"], use_news=m["use_news"],
++                news_time_encoding=m["news_time_encoding"], causal_news=m["causal_news"],
++                max_age=c["data"]["news_days"], target=m["target"])
++
++
++def same_state(a, b, keys=None):
++    sa, sb = a.state_dict(), b.state_dict()
++    keys = keys or sa.keys()
++    return all(torch.equal(sa[k], sb[k]) for k in keys) and set(keys) <= set(sb)
++
++
++g = torch.Generator().manual_seed(123)
++x = torch.randn(B, W, F, generator=g).to(dev)
++mask = torch.rand(B, K, generator=g) > 0.6
++mask[:8] = False                                    # 8 samples without any headline
++news = dict(news_emb=torch.randn(B, K, 768, generator=g).to(dev), news_mask=mask.to(dev),
++            news_age=torch.randint(0, 7, (B, K), generator=g).to(dev),
++            news_pos=torch.randint(0, W, (B, K), generator=g).to(dev))
++ok_all = True
++
++
++def report(name, ok):
++    global ok_all
++    ok_all &= bool(ok)
++    print(f"{'OK ' if ok else 'FAIL'} {name}")
++
++
++for bb in ["lstm", "transformer"]:
++    for seed in [0, 3]:
++        cp = with_overrides(cfg, **{"model.backbone": bb, "model.use_news": False})
++        cn = with_overrides(cfg, **{"model.backbone": bb, "model.use_news": True})
++        torch.manual_seed(seed); p_old = Old(**kwargs(cp)).to(dev).eval()
++        torch.manual_seed(seed); p_new = build_model(cp, F, 768).to(dev).eval()
++        with torch.no_grad():
++            report(f"{bb} s{seed} price-only: same weights + same output as r00",
++                   same_state(p_old, p_new) and torch.equal(p_old(x), p_new(x)))
++        torch.manual_seed(seed); c_old = Old(**kwargs(cn)).to(dev).eval()
++        torch.manual_seed(seed); c_new = New(**kwargs(cn), fusion="concat").to(dev).eval()
++        with torch.no_grad():
++            report(f"{bb} s{seed} concat news (r00 news model): same weights + same output as r00",
++                   same_state(c_old, c_new) and torch.equal(c_old(x, **news), c_new(x, **news)))
++        torch.manual_seed(seed); r = build_model(cn, F, 768).to(dev).eval()
++        assert r.fusion == "residual", "configs/r01.yaml must set model.fusion: residual"
++        price_keys = list(p_new.state_dict().keys())
++        with torch.no_grad():
++            y_r, (raw_p, delta) = r(x, **news, return_parts=True)
++            y_p = p_new(x)
++            report(f"{bb} s{seed} residual: price path has the price-only initial weights", same_state(p_new, r, price_keys))
++            report(f"{bb} s{seed} residual: output at init == price-only output (bit for bit)", torch.equal(y_r, y_p))
++            report(f"{bb} s{seed} residual: correction is non-trivial before the gate", float(delta.abs().mean()) > 0)
++            r.news_gate.fill_(0.5)
++            y_g = r(x, **news)
++            nonews = ~mask.any(1).to(dev)
++            report(f"{bb} s{seed} residual, gate=0.5: no-headline samples keep the price output, others move",
++                   torch.equal(y_g[nonews], y_p[nonews]) and not torch.equal(y_g[~nonews], y_p[~nonews]))
++            r.news_gate.zero_()
++        r.train()
++        y4 = torch.randn(B, 4, generator=g).to(dev)
++        loss = compute_loss(r(x, **news), y4, torch.ones(B, 4, dtype=torch.bool, device=dev), 0.0)
++        loss.backward()
++        report(f"{bb} s{seed} residual: first backward reaches the gate (grad {float(r.news_gate.grad):+.2e})",
++               float(r.news_gate.grad.abs()) > 0 and torch.isfinite(loss))
++
++if args.bank:
++    from marketoracle.pipeline import load_bank, news_features_for
++    from marketoracle.train import GpuData, fold_split
++    cn = with_overrides(cfg, **{"model.backbone": "transformer", "model.use_news": True})
++    bank = load_bank(cn, verbose=False)              # r00's cache, read only
++    data = GpuData(bank, news_features_for(cn), dev)
++    sp = fold_split(bank, cfg["evaluation"]["folds"][0], cfg["evaluation"]["val_months"])
++    data.fit_scaler(sp["train"])
++    torch.manual_seed(0)
++    model = build_model(cn, bank.x.shape[-1], data.news.shape[1]).to(dev)
++    inp, y4, m4 = data.batch(torch.as_tensor(sp["train"][:256], device=dev), cfg["train"]["news_dropout"])
++    loss = compute_loss(model(**inp), y4, m4, cfg["train"]["ohl_weight"])
++    loss.backward()
++    report(f"real batch from r00 bank (features {bank.x.shape[-1]}, news dim {data.news.shape[1]}): loss {loss.item():.3f}",
++           torch.isfinite(loss))
++
++print("ALL OK" if ok_all else "SOME CHECKS FAILED")
++sys.exit(0 if ok_all else 1)
+diff --git a/scripts/decide_validation.py b/scripts/decide_validation.py
+new file mode 100755
+index 0000000..da59886
+--- /dev/null
++++ b/scripts/decide_validation.py
+@@ -0,0 +1,61 @@
++"""Adoption decision for one round, from VALIDATION columns only (fixed before the run, see SPEC.md).
++
++Pairs every candidate run with the reference run of the same (variant, backbone, seed, fold) and compares
++val_mse / val_mse_naive (validation MSE relative to the naive forecast; test columns are never read).
++Adopt iff  mean ratio(candidate) < mean ratio(reference)  AND  candidate wins >= --min-wins pairs.
++
++    python scripts/decide_validation.py --ours results_r01 --ref <r00 results> --variant news --min-wins 40
++"""
++import argparse
++from pathlib import Path
++
++import pandas as pd
++import torch
++
++ap = argparse.ArgumentParser()
++ap.add_argument("--ours", required=True)
++ap.add_argument("--ref", required=True)
++ap.add_argument("--variant", default="news")
++ap.add_argument("--min-wins", type=int, default=40)
++args = ap.parse_args()
++ours, ref = Path(args.ours), Path(args.ref)
++
++VAL = ["variant", "backbone", "seed", "fold", "val_mse", "val_mse_naive"]   # the only columns read
++key = ["variant", "backbone", "seed", "fold"]
++a = pd.read_csv(ours / "metrics_all.csv", usecols=VAL)
++b = pd.read_csv(ref / "metrics_all.csv", usecols=VAL)
++a, b = a[a["variant"] == args.variant], b[b["variant"] == args.variant]
++m = a.merge(b, on=key, suffixes=("_ours", "_ref"))
++assert len(m) == len(a) == len(b), f"unpaired runs: ours {len(a)}, ref {len(b)}, paired {len(m)}"
++assert (m["val_mse_naive_ours"] == m["val_mse_naive_ref"]).all(), "validation targets differ"
++m["ratio_ours"] = m["val_mse_ours"] / m["val_mse_naive_ours"]
++m["ratio_ref"] = m["val_mse_ref"] / m["val_mse_naive_ref"]
++wins = int((m["ratio_ours"] < m["ratio_ref"]).sum())
++mo, mr = m["ratio_ours"].mean(), m["ratio_ref"].mean()
++adopt = bool(mo < mr and wins >= args.min_wins)
++
++lines = [f"# Validation decision ({args.variant})", "",
++         f"- pairs: {len(m)} (backbone x seed x fold)",
++         f"- mean val MSE / naive: ours {mo:.5f}, reference {mr:.5f} ({(mo / mr - 1) * 100:+.3f} %)",
++         f"- ours better in {wins}/{len(m)} pairs (rule: >= {args.min_wins})",
++         f"- **DECISION: {'ADOPT' if adopt else 'REJECT'}**", "",
++         "| backbone | fold | mean ratio ours | mean ratio ref | wins (of seeds) |", "|---|---|---|---|---|"]
++for (bb, f), g in m.groupby(["backbone", "fold"]):
++    lines.append(f"| {bb} | {f} | {g.ratio_ours.mean():.5f} | {g.ratio_ref.mean():.5f} | "
++                 f"{int((g.ratio_ours < g.ratio_ref).sum())}/{len(g)} |")
++
++# learned gate values (model weights, not test data)
++gates = []
++for p in sorted((ours / "runs").glob(f"{args.variant}_*/s*/*/model.pt")):
++    sd = torch.load(p, map_location="cpu", weights_only=False)["state_dict"]
++    if "news_gate" in sd:
++        gates.append({"run": "/".join(p.parts[-4:-1]), "gate": float(sd["news_gate"])})
++if gates:
++    gd = pd.DataFrame(gates)
++    gd["backbone"] = gd["run"].str.split("/").str[0]
++    lines += ["", "## learned gate g", "", "| backbone | mean | min | max |", "|---|---|---|---|"]
++    for bb, g in gd.groupby("backbone"):
++        lines.append(f"| {bb} | {g.gate.mean():+.4f} | {g.gate.min():+.4f} | {g.gate.max():+.4f} |")
++
++(ours / "val_decision.md").write_text("\n".join(lines), encoding="utf-8")
++print("\n".join(lines))

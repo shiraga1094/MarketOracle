@@ -1,0 +1,67 @@
+
+paths:
+  raw: data/raw/Dataset/external
+  processed: data/processed
+  runs: outputs/r15_maxnews100/runs
+  results: outputs/r15_maxnews100/results_r15
+
+data:
+  price_source: hybrid       # hybrid (official close/returns + yfinance candles & volume) | local (offline, close only) | yfinance
+  price_start: "2019-01-01"
+  price_end: "2026-11-07"    # exclusive; news data ends 2026-11-06
+  window: 20                 # trading days of stock history fed to the model
+  news_days: 7               # r09: back to the r06 week (r07: 1); old headlines are down-weighted by model.news_halflife
+  max_news: 100              # r15 (r10: 50): most recent K headlines in the 7-day window
+  include_market_news: false # also add 0050 / whole-market headlines to every stock
+  close_time: "13:30"        # Taipei market close; only news published before it is usable for t+1
+  news_cutoff: next_open     # r06: news usable until open_time of the next trading day (r00 = close)
+  open_time: "09:00"         # Taipei open; exact-hour timestamps shifted to the end of the next day (pipeline.shift_hour_rounded)
+
+finbert:
+  model: yiyanghkust/finbert-tone-chinese   # Chinese FinBERT (headlines are Traditional Chinese)
+  max_length: 64
+  batch_size: 512
+  pooling: cls               # cls | mean
+
+model:
+  backbone: lstm             # lstm | transformer
+  d_model: 64
+  n_heads: 4
+  num_layers: 1
+  dropout: 0.4
+  use_news: true             # false = price-only baseline (same network, news branch removed)
+  target: ohlc               # ohlc (predict next-day open/high/low/close -> K-line) | close
+  news_input: finbert        # finbert (768-d headline embedding) | sentiment (FinBERT 3-way tone only, ablation)
+  news_time_encoding: true   # add "age of the article" embedding: news organised in time
+  causal_news: true          # day-j stock token only attends to news published before close j
+  news_halflife: 0.25        # r10: days (r09: 0.5); w = 0.5^(age/H), age = (cutoff - ts)/86400; weighted mean news + log(w) attention bias
+
+train:
+  epochs: 30
+  batch_size: 256
+  lr: 3.0e-4
+  weight_decay: 1.0e-2
+  patience: 6                # early stopping on validation loss
+  grad_clip: 1.0
+  news_dropout: 0.1          # randomly drop headlines during training (regularisation)
+  ohl_weight: 0.0            # loss = MSE(close) + ohl_weight * MSE(open, high, low)
+  loss: mse                  # mse | huber (robust to fat-tailed return days)
+  huber_delta: 1.0           # in units of the training-return std
+  calibrate: false           # post-hoc shrinkage y' = a + b*y fitted on the validation period
+  calib_max_slope: 1.0
+  num_workers: 2
+  seed: 0
+
+evaluation:
+  # Walk-forward (expanding window): train on everything before the test period,
+  # last `val_months` before the test period are validation. One fold per period.
+  first_data_day: "2023-01-01"   # news starts in Jan 2023
+  folds:
+    - {name: 2024H1, test_start: "2024-01-01", test_end: "2024-06-30"}
+    - {name: 2024H2, test_start: "2024-07-01", test_end: "2024-12-31"}
+    - {name: 2025H1, test_start: "2025-01-01", test_end: "2025-06-30"}
+    - {name: 2025H2, test_start: "2025-07-01", test_end: "2025-12-31"}
+    - {name: 2026H1, test_start: "2026-01-01", test_end: "2026-06-30"}
+    - {name: 2026H2, test_start: "2026-07-01", test_end: "2026-11-06"}
+  val_months: 3
+  trading_cost_bps: 0        # one-way cost for Sharpe-ratio backtest (e.g. 15 for TW stocks)
