@@ -1,0 +1,15 @@
+r10_hl025: keys 092dacd45b / 092dacd45b  arrays 12  (only in new: news_src)  IDENTICAL
+r22v_sector_verified: keys 1ef69969a0 / f566ce1fcc  arrays 12  (only in new: news_src)  IDENTICAL
+r23_related: keys de3069eb78 / ba35099dc7  arrays 12  (only in new: news_src)  IDENTICAL
+r26_peers_only: keys 17ca4ce07d / 3bb23ab357  arrays 12  (only in new: news_src)  IDENTICAL
+r30_peer_corr: keys 7b582603da / 81f928db11  arrays 12  IDENTICAL
+r33_peer_price_r10: keys c20b5d6dce / c20b5d6dce  arrays 12  (only in new: news_src)  IDENTICAL
+r36_peer_after_close: keys 5d66a6d5ee / dfa1c96325  arrays 12  (only in new: news_src)  IDENTICAL
+ALL IDENTICAL
+
+End-to-end check (scripts/run_exp.sh, r36, seed 0, 2026H2, LSTM): metrics differ from the original run by about as much as
+rerunning the original code itself does (GPU training is not bit-deterministic):
+  original run   mse 0.0009741339  val_mse 0.0010185636
+  original rerun mse 0.0009789054  val_mse 0.0010192305
+  this layout    mse 0.0009693647  val_mse 0.0010220640
+  this, rerun    mse 0.0009939077  val_mse 0.0010184537
