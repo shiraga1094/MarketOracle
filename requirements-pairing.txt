@@ -1,0 +1,6 @@
+# LLM news pairing (pairing/); separate environment from requirements.txt. Versions used for the r21+ labels.
+vllm==0.34.0
+torch==2.14.0
+transformers==5.22.2
+numpy==2.3.5
+pandas==3.1.2
