@@ -44,7 +44,9 @@ def fold_split(bank: SampleBank, fold: dict, val_months: int) -> dict[str, np.nd
 
 
 class GpuData:
-    def __init__(self, bank: SampleBank, news_feats: np.ndarray | None, device: str):
+    def __init__(self, bank: SampleBank, news_feats: np.ndarray | None, device: str,
+                 age_days: np.ndarray | None = None, use_source: bool = False,
+                 extra_w: np.ndarray | None = None):
         self.device = device
         t = lambda a, dt=None: torch.as_tensor(np.array(a), device=device, dtype=dt)
         self.x = t(bank.x, torch.float32)
@@ -54,6 +56,14 @@ class GpuData:
         self.ids = t(bank.news_ids, torch.long)
         self.age = t(bank.news_age, torch.long)
         self.pos = t(bank.news_pos, torch.long)
+        # r27: source code per headline (own / macro / sector / related / peer); None = not used
+        if use_source:
+            assert bank.news_src is not None, "model.news_source needs a bank built with news_src (data.news_source)"
+        self.src = t(bank.news_src, torch.long) if use_source else None
+        # r30: fixed multiplier on each headline's recency weight (peer correlation); None = not used
+        self.logw_extra = None if extra_w is None else t(np.log(np.clip(extra_w, 1e-6, None)), torch.float32)
+        # r09: real-valued age in days [S,K] (pipeline.news_age_days); None = not used (r07 behaviour)
+        self.age_days = None if age_days is None else t(age_days, torch.float32)
         self.news = None if news_feats is None else t(np.asarray(news_feats), torch.float16)
         self.mu = self.sd = None
         self.y_sd = 1.0
@@ -75,6 +85,12 @@ class GpuData:
                 mask = mask & (torch.rand(mask.shape, device=self.device) > news_dropout)
             out.update(news_emb=self.news[ids.clamp(min=0)].float(), news_mask=mask,
                        news_age=self.age[idx], news_pos=self.pos[idx])
+            if self.age_days is not None:
+                out["news_age_days"] = self.age_days[idx]
+            if self.src is not None:
+                out["news_src"] = self.src[idx]
+            if self.logw_extra is not None:
+                out["news_logw_extra"] = self.logw_extra[idx]
         return out, self.y4[idx] / self.y_sd, self.m4[idx]
 
 
@@ -122,7 +138,10 @@ def build_model(cfg: dict, n_features: int, news_dim: int) -> MarketOracle:
                         d_model=m["d_model"], n_heads=m["n_heads"], num_layers=m["num_layers"],
                         dropout=m["dropout"], backbone=m["backbone"], use_news=m["use_news"],
                         news_time_encoding=m["news_time_encoding"], causal_news=m["causal_news"],
-                        max_age=cfg["data"]["news_days"], target=m.get("target", "close"))
+                        max_age=cfg["data"]["news_days"], target=m.get("target", "close"),
+                        news_halflife=m.get("news_halflife"), news_source=bool(m.get("news_source", False)),
+                        news_source_weight=bool(m.get("news_source_weight", False)),
+                        source_init=m.get("news_source_init", "zero"))
 
 
 @torch.no_grad()
@@ -185,12 +204,26 @@ def train_fold(cfg: dict, bank: SampleBank, news_feats: np.ndarray | None, fold:
     set_seed(tc["seed"])
     split = fold_split(bank, fold, cfg["evaluation"]["val_months"])
     use_news = cfg["model"]["use_news"]
-    data = GpuData(bank, news_feats if use_news else None, device)
+    age_days = None
+    if use_news and cfg["model"].get("news_halflife") is not None:  # r09 recency weighting
+        from .pipeline import news_age_days
+        age_days = news_age_days(cfg, bank)
+    extra_w = None
+    if use_news and cfg["model"].get("peer_corr_weight"):
+        from .pipeline import news_peer_weight
+        extra_w = news_peer_weight(cfg, bank, verbose=False)
+    data = GpuData(bank, news_feats if use_news else None, device, age_days, extra_w=extra_w,
+                   use_source=use_news and bool(cfg["model"].get("news_source", False)
+                                                or cfg["model"].get("news_source_weight", False)))
     data.fit_scaler(split["train"])
 
     news_dim = news_feats.shape[1] if (use_news and news_feats is not None) else 768
     model = build_model(cfg, bank.x.shape[-1], news_dim).to(device)
-    opt = torch.optim.AdamW(model.parameters(), lr=tc["lr"], weight_decay=tc["weight_decay"])
+    # r28: the source log-weights get their own lr (train.source_weight_lr) and no weight decay
+    sw = [p for n, p in model.named_parameters() if n == "src_logw"]
+    rest = [p for n, p in model.named_parameters() if n != "src_logw"]
+    groups = [{"params": rest}] + ([{"params": sw, "lr": tc.get("source_weight_lr", tc["lr"]), "weight_decay": 0.0}] if sw else [])
+    opt = torch.optim.AdamW(groups, lr=tc["lr"], weight_decay=tc["weight_decay"])
     sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=tc["epochs"])
 
     best, best_epoch, best_state, bad, history = float("inf"), -1, None, 0, []

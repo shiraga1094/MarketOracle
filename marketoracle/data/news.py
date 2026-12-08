@@ -59,6 +59,22 @@ def load_news(raw: Path, stock_ids: list[str], include_market: bool = False) -> 
     return df[["stock_id", "ts", "source", "title"]].reset_index(drop=True)
 
 
+FORUM_SOURCES = {"CMoney", "理財寶"}                      # 股市爆料同學會 forum is published under these
+_FORUM_TITLE = re.compile(r"^\d{4}\s*\S+?\s*-|股市爆料同學會")   # forum post format "2330 台積電 - ..."
+_NEWS_BRACKET = re.compile(r"^【[^】]*新聞】")                 # CMoney投資網誌 news flashes, e.g. 【即時新聞】
+
+
+def is_forum(df: pd.DataFrame) -> np.ndarray:
+    """True for non-news CMoney items (round r05): forum posts of 股市爆料同學會 and CMoney投資網誌 columns.
+    Kept: CMoney投資網誌 items whose title starts with a 【…新聞】 tag, and CMoney / 理財寶 items that are not
+    in the forum post format (e.g. relayed news)."""
+    src = df["source"].fillna("")
+    title = df["title"].fillna("")
+    forum = src.isin(FORUM_SOURCES) & title.str.contains(_FORUM_TITLE)
+    blog = (src == "CMoney投資網誌") & ~title.str.contains(_NEWS_BRACKET)
+    return (forum | blog).to_numpy()
+
+
 class NewsIndex:
     """Fast lookup of the K most recent headlines of a stock before a cutoff time."""
 
