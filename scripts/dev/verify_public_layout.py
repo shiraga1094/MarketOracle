@@ -1,9 +1,9 @@
-"""Bank / age / peer-weight caches built by the public-layout repo == the original experiments' caches."""
-import sys, numpy as np
+"""Bank / age / peer-weight caches built by this repo layout == the caches of the original per-experiment clones ($PL_HOME/exp)."""
+import os, sys, numpy as np
 sys.path.insert(0, ".")
 from marketoracle.config import load_config, set_by_path
 from marketoracle.pipeline import load_bank, news_age_days, news_peer_weight, _bank_key
-E = "/home/shiraga/PL_Final/exp"
+E = os.path.join(os.environ.get("PL_HOME", os.path.expanduser("~/PL_Final")), "exp")  # original per-experiment clones
 CASES = [("r10_hl025", "r10"), ("r22v_sector_verified", "r22v"), ("r23_related", "r23"), ("r26_peers_only", "r26"),
          ("r30_peer_corr", "r30"), ("r33_peer_price_r10", "r33"), ("r36_peer_after_close", "r36")]
 def arrays(b):
