@@ -22,9 +22,9 @@
 | `reports/` | 每輪的測試報告、驗證比較、圖，和 `ANALYSIS.md` |
 
 ## 資料
-課程提供的資料（新聞、股價）不放在 repo。把 `Dataset/external` 解壓到 `data/raw/Dataset/external`，第一次跑 `run_exp.sh` 時會產生 `data/processed/`（股價表、`news.pkl`、FinBERT embedding、各實驗的樣本快取）。
+實驗用的原始資料在 `data/raw/Dataset/external/`：新聞（`news/`、`news_market/`，FinMind TaiwanStockNews）、證交所每日資料（`twse/`）、除權息與減資調整（`corp_actions/`）、前 50 大股票清單（`top50_info.csv`）。第一次跑 `run_exp.sh` 時會產生 `data/processed/`（股價表、`news.pkl`、FinBERT embedding、各實驗的樣本快取）。
 
-r21 起要用 LLM 的新聞分層結果 `pairing/out/classify/all_taiwan/`（r23 另外要 `pairing/out/label/all_taiwan/`，r22v 要 `pairing/out/classify_verified/all_taiwan.csv`）。這些檔案含新聞標題，也不放在 repo，用 `pairing/cls_taiwan.sh`、`lab_taiwan.sh`、`ver_taiwan.sh` 產生（要 GPU，套件見 `requirements-pairing.txt`）。
+r21 起要用 LLM 的新聞分層結果 `pairing/out/classify/all_taiwan/`（r23 另外要 `pairing/out/label/all_taiwan/`，r22v 要 `pairing/out/classify_verified/all_taiwan.csv`）。這些檔案不在 repo 裡，用 `pairing/cls_taiwan.sh`、`lab_taiwan.sh`、`ver_taiwan.sh` 產生（要 GPU，套件見 `requirements-pairing.txt`）。
 
 ## 跑一個實驗
 ```bash
