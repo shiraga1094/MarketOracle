@@ -1,0 +1,5 @@
+kind,variant,n,days,mse_x1e4,mse_gain_pct,mse_ci_lo,mse_ci_hi,rank_ic,rank_days,rank_gain,rank_ci_lo,rank_ci_hi,da_pct,da_gain_pp,da_ci_lo,da_ci_hi
+return,base,34092,687,5.7316761,0,0,0,0.086018609,685,0,0,0,,,,
+return,news,34092,687,5.7119746,0.34372989,-0.10150736,0.79347462,0.10940903,685,0.023390421,0.014348338,0.032362299,,,,
+direction,base,34092,687,,,,,,,,,,59.742462,0,0,0
+direction,news,34092,687,,,,,,,,,,60.097362,0.3548995,0.0094245601,0.72898383

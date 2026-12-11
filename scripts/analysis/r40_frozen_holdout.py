@@ -135,7 +135,6 @@ def controls(bank, old_public, fresh_public):
 def representation(titles, cached_path, last=LAST_TARGET):
     if cached_path is None:
         return lexicon(titles)
-    from r40_encode_headlines import encode
     cache = np.load(cached_path)
     old = pd.Index(cache["titles"])
     loc = old.get_indexer(titles)
@@ -146,6 +145,8 @@ def representation(titles, cached_path, last=LAST_TARGET):
         fresh_cache = cached_path.parent / ("fresh_headlines.npz" if last == LAST_TARGET
                                             else f"fresh_headlines_{last:%Y%m%d}.npz")
         if not fresh_cache.exists():
+            from r40_encode_headlines import encode
+
             encode(titles[missing].reset_index(drop=True), fresh_cache, 256)
         fresh = np.load(fresh_cache)
         fresh_loc = pd.Index(fresh["titles"]).get_indexer(titles[missing])

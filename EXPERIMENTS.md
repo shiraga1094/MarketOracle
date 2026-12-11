@@ -6,7 +6,7 @@
 - 切分：6 段 walk-forward 測試（2024H1～2026H2），每段之前 3 個月是驗證期。
 - 比較方式：同 seed、同段、同 backbone 配對，算驗證 MSE 的差異。測試看 MSE、DM 檢定和方向正確率。
 
-成績與結論見[實驗總表](reports/ANALYSIS.md)。本頁的 r00～r36 設定對應[歷史詳表](reports/ANALYSIS_HISTORY.md)，後續 r37～r60 的配對結果與重跑指令見[新聞證據](reports/NEWS_EVIDENCE.md)。
+[實驗總表](reports/ANALYSIS.md#run-scores)逐輪列出 r00～r61 的成績。r00～r36 的歷史分析見[歷史詳表](reports/ANALYSIS_HISTORY.md)。新聞消融、新期間測試與基準重跑方式見[新聞證據](reports/NEWS_EVIDENCE.md)和[資料與重現指南](reports/DATASETS.md)。
 
 ## 目錄
 | 路徑 | 內容 |
@@ -24,7 +24,7 @@
 ## 資料
 實驗用的原始資料在 `data/raw/Dataset/external/`：新聞（`news/`、`news_market/`，FinMind TaiwanStockNews）、證交所每日資料（`twse/`）、除權息與減資調整（`corp_actions/`）、前 50 大股票清單（`top50_info.csv`）。第一次跑 `run_exp.sh` 時會產生 `data/processed/`（股價表、`news.pkl`、FinBERT embedding、各實驗的樣本快取）。
 
-r21 起要用 LLM 的新聞分層結果 `pairing/out/classify/all_taiwan/`（r23 另外要 `pairing/out/label/all_taiwan/`，r22v 要 `pairing/out/classify_verified/all_taiwan.csv`）。這些檔案不在 repo 裡，用 `pairing/cls_taiwan.sh`、`lab_taiwan.sh`、`ver_taiwan.sh` 產生（要 GPU，套件見 `requirements-pairing.txt`）。
+r21、r22、r22v、r23 及使用大盤新聞的衍生設定需用 LLM 的新聞分層結果 `pairing/out/classify/all_taiwan/`（r23 另外要 `pairing/out/label/all_taiwan/`，r22v 要 `pairing/out/classify_verified/all_taiwan.csv`）。這些檔案不在 repo 裡，用 `pairing/cls_taiwan.sh`、`lab_taiwan.sh`、`ver_taiwan.sh` 產生（要 GPU，套件見 `requirements-pairing.txt`）。
 
 ## 跑一個實驗
 ```bash

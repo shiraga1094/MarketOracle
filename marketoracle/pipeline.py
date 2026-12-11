@@ -33,10 +33,13 @@ def extra_sources(cfg: dict, news: pd.DataFrame, stock_ids, panel=None) -> tuple
     (source X:macro, at most data.extra_news.macro per sample); level sector goes to the stocks of that TWSE
     category (source X:sector:<cat>, at most .sector; stocks of category 其他 get none). A headline's time is its
     earliest (timestamp-rule-applied) time in news.pkl. Returns (rows [stock_id, ts, text_id], per-stock sources)."""
-    from pathlib import Path
     e = cfg["data"]["extra_news"]
-    cls = pd.concat(pd.read_csv(f, usecols=["text_id", "level", "sector"])
-                    for f in sorted(_rp(e["classify"]).glob("*.csv")))
+    if e.get("macro") or e.get("sector"):
+        directory = _rp(e["classify"])
+        files = sorted(directory.glob("*.csv"))
+        if not files:
+            raise FileNotFoundError(f"Missing headline classifications in {directory}. Run pairing/cls_taiwan.sh.")
+        cls = pd.concat(pd.read_csv(f, usecols=["text_id", "level", "sector"]) for f in files)
     first = news.groupby("text_id")["ts"].min()
     rows, srcs = [], [[] for _ in stock_ids]
     if e.get("macro"):
@@ -66,8 +69,12 @@ def extra_sources(cfg: dict, news: pd.DataFrame, stock_ids, panel=None) -> tuple
             if cat[s] != "其他":
                 l.append((f"X:sector:{cat[s]}", int(e["sector"])))
     if e.get("related"):   # r23: retrieved (not ticker-tagged) headlines the LLM labelled related / target
+        directory = _rp(e["label"])
+        files = sorted(directory.glob("*.csv"))
+        if not files:
+            raise FileNotFoundError(f"Missing related-headline labels in {directory}. See pairing/DESIGN.md.")
         lab = pd.concat(pd.read_csv(f, usecols=["stock_id", "text_id", "field", "label"], dtype={"stock_id": str})
-                        for f in sorted(_rp(e["label"]).glob("*.csv")))
+                        for f in files)
         lab = lab[(lab["field"] != "tagged") & lab["label"].isin(["related", "target"])]
         lab = lab.drop_duplicates(["stock_id", "text_id"])
         rows.append(pd.DataFrame({"stock_id": "X:rel:" + lab["stock_id"].to_numpy(), "text_id": lab["text_id"].to_numpy(),
