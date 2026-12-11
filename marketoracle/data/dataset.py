@@ -233,3 +233,19 @@ def build_samples(panel: Panel, news_index: NewsIndex, window: int, news_days: i
         news_ids=np.stack(nid), news_age=np.stack(nage), news_pos=np.stack(npos),
         close_t=np.asarray(c0, np.float32), close_t1=c1_a, panel=panel, news_src=np.stack(nsrc),
     )
+
+
+def fold_split(bank: SampleBank, fold: dict, val_months: int) -> dict[str, np.ndarray]:
+    dates = bank.dates
+    test_start, test_end = pd.Timestamp(fold["test_start"]), pd.Timestamp(fold["test_end"])
+    val_start = test_start - pd.DateOffset(months=val_months)
+    test = np.flatnonzero((dates >= test_start) & (dates <= test_end))
+    val = np.flatnonzero((dates >= val_start) & (dates < test_start))
+    # Purge the last training day: its target (t+1 return) falls inside the validation period.
+    train_days = dates[dates < val_start].unique().sort_values()
+    train = np.flatnonzero(dates < train_days[-1]) if len(train_days) else np.empty(0, int)
+    # Validation targets must not reach into the test period either.
+    val_days = dates[val].unique().sort_values()
+    if len(val_days):
+        val = val[dates[val] < val_days[-1]]
+    return {"train": train, "val": val, "test": test}

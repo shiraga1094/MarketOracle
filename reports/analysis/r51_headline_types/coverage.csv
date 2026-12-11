@@ -1,0 +1,6 @@
+variant,usable_stock_days,coverage_pct,included_rows
+r41,30879,67.067026,224684
+ex_recap,30275,65.75518,198152
+recap_only,6457,14.024152,26532
+fundamental_only,12546,27.249033,50713
+ex_forum,28298,61.461274,190038

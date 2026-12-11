@@ -1,0 +1,7 @@
+variant,kind,n,days,regularization,news_scale,val_da_pct,test_da_pct,test_mse_x1e4,open_to_close_da_pct,da_gain_ci_lo,da_gain_ci_hi,mse_gain_ci_lo,mse_gain_ci_hi
+base,direction,180,15,10,0,59.349878,77.142857,,61.676647,0,0,,
+own,direction,180,15,10,0.35,59.769311,77.142857,,61.676647,0,0,,
+own_market,direction,180,15,10,0.35,59.909123,77.142857,,61.676647,0,0,,
+base,return,180,15,10,0,59.38483,77.142857,20.375623,61.676647,0,0,0,0
+own,return,180,15,10,0.35,59.734359,76,20.212329,60.479042,-3.4090909,0,0.20527194,1.7311603
+own_market,return,180,15,10,0.12,60.153792,77.142857,20.339392,61.676647,0,0,-0.43123966,0.7263148

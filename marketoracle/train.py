@@ -15,7 +15,7 @@ import pandas as pd
 import torch
 from torch import nn
 
-from .data.dataset import SampleBank
+from .data.dataset import SampleBank, fold_split
 from .metrics import evaluate
 from .models.oracle import MarketOracle
 
@@ -25,22 +25,6 @@ def set_seed(seed: int) -> None:
     np.random.seed(seed)
     torch.manual_seed(seed)
     torch.cuda.manual_seed_all(seed)
-
-
-def fold_split(bank: SampleBank, fold: dict, val_months: int) -> dict[str, np.ndarray]:
-    dates = bank.dates
-    test_start, test_end = pd.Timestamp(fold["test_start"]), pd.Timestamp(fold["test_end"])
-    val_start = test_start - pd.DateOffset(months=val_months)
-    test = np.flatnonzero((dates >= test_start) & (dates <= test_end))
-    val = np.flatnonzero((dates >= val_start) & (dates < test_start))
-    # Purge the last training day: its target (t+1 return) falls inside the validation period.
-    train_days = dates[dates < val_start].unique().sort_values()
-    train = np.flatnonzero(dates < train_days[-1]) if len(train_days) else np.empty(0, int)
-    # Validation targets must not reach into the test period either.
-    val_days = dates[val].unique().sort_values()
-    if len(val_days):
-        val = val[dates[val] < val_days[-1]]
-    return {"train": train, "val": val, "test": test}
 
 
 class GpuData:

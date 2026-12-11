@@ -3,7 +3,16 @@ __pycache__/
 *.pyc
 /data/*
 !/data/raw/
-/outputs/
+/outputs/*
+!/outputs/r40_public/
+!/outputs/r40_finbert/
+!/outputs/r40_lexical/
+!/outputs/r41_stock_specific/
+!/outputs/r42_strong_controls/
+!/outputs/r46_cash_open/
+!/outputs/r48_pca/
+!/outputs/r53_cash_train/
+/tmp/
 /runs/
 /hf_cache/
 /pairing/out

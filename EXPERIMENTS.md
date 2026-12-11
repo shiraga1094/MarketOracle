@@ -6,7 +6,7 @@
 - 切分：6 段 walk-forward 測試（2024H1～2026H2），每段之前 3 個月是驗證期。
 - 比較方式：同 seed、同段、同 backbone 配對，算驗證 MSE 的差異。測試看 MSE、DM 檢定和方向正確率。
 
-結果和分析在 [`reports/ANALYSIS.md`](reports/ANALYSIS.md)。
+成績與結論見[實驗總表](reports/ANALYSIS.md)。本頁的 r00～r36 設定對應[歷史詳表](reports/ANALYSIS_HISTORY.md)，後續 r37～r60 的配對結果與重跑指令見[新聞證據](reports/NEWS_EVIDENCE.md)。
 
 ## 目錄
 | 路徑 | 內容 |
