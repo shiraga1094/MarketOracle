@@ -1,0 +1,341 @@
+base             price lstm        s2: val MSE/naive 0.9874  val DA 0.5193  val IC 0.0516
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+base             price transformer s2: val MSE/naive 0.9845  val DA 0.5386  val IC 0.0821
+base             news  lstm        s2: val MSE/naive 0.9886  val DA 0.5256  val IC 0.0437
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+base             news  transformer s2: val MSE/naive 0.9859  val DA 0.5215  val IC 0.0490
+xstock           price lstm        s0: val MSE/naive 0.9896  val DA 0.5217  val IC 0.0449
+xstock           price lstm        s1: val MSE/naive 0.9876  val DA 0.5208  val IC 0.0555
+xstock           price lstm        s2: val MSE/naive 0.9854  val DA 0.5284  val IC 0.0566
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+xstock           price transformer s0: val MSE/naive 0.9846  val DA 0.5217  val IC 0.0650
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+xstock           price transformer s1: val MSE/naive 0.9845  val DA 0.5169  val IC 0.0697
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+xstock           price transformer s2: val MSE/naive 0.9838  val DA 0.5205  val IC 0.0475
+xstock           news  lstm        s0: val MSE/naive 0.9868  val DA 0.5193  val IC 0.0260
+xstock           news  lstm        s1: val MSE/naive 0.9840  val DA 0.5246  val IC 0.0524
+xstock           news  lstm        s2: val MSE/naive 0.9871  val DA 0.5202  val IC 0.0475
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+xstock           news  transformer s0: val MSE/naive 0.9874  val DA 0.5178  val IC 0.0475
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+xstock           news  transformer s1: val MSE/naive 0.9857  val DA 0.5311  val IC 0.0497
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+xstock           news  transformer s2: val MSE/naive 0.9869  val DA 0.5221  val IC 0.0289
+mgate            price lstm        s0: val MSE/naive 0.9887  val DA 0.5200  val IC 0.0462
+mgate            price lstm        s1: val MSE/naive 0.9908  val DA 0.5102  val IC 0.0315
+mgate            price lstm        s2: val MSE/naive 0.9885  val DA 0.5147  val IC 0.0376
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+mgate            price transformer s0: val MSE/naive 0.9883  val DA 0.5173  val IC 0.0518
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+mgate            price transformer s1: val MSE/naive 0.9890  val DA 0.5271  val IC 0.0503
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+mgate            price transformer s2: val MSE/naive 0.9855  val DA 0.5211  val IC 0.0552
+mgate            news  lstm        s0: val MSE/naive 0.9899  val DA 0.5173  val IC 0.0426
+mgate            news  lstm        s1: val MSE/naive 0.9891  val DA 0.5180  val IC 0.0473
+mgate            news  lstm        s2: val MSE/naive 0.9906  val DA 0.5181  val IC 0.0389
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+mgate            news  transformer s0: val MSE/naive 0.9902  val DA 0.5152  val IC 0.0417
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+mgate            news  transformer s1: val MSE/naive 0.9858  val DA 0.5198  val IC 0.0273
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+mgate            news  transformer s2: val MSE/naive 0.9881  val DA 0.5232  val IC 0.0487
+xstock_mgate     price lstm        s0: val MSE/naive 0.9889  val DA 0.5205  val IC 0.0419
+xstock_mgate     price lstm        s1: val MSE/naive 0.9891  val DA 0.5270  val IC 0.0539
+xstock_mgate     price lstm        s2: val MSE/naive 0.9872  val DA 0.5238  val IC 0.0432
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+xstock_mgate     price transformer s0: val MSE/naive 0.9913  val DA 0.5174  val IC 0.0567
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+xstock_mgate     price transformer s1: val MSE/naive 0.9886  val DA 0.5152  val IC 0.0502
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+xstock_mgate     price transformer s2: val MSE/naive 0.9872  val DA 0.5135  val IC 0.0406
+xstock_mgate     news  lstm        s0: val MSE/naive 0.9871  val DA 0.5121  val IC 0.0464
+xstock_mgate     news  lstm        s1: val MSE/naive 0.9822  val DA 0.5241  val IC 0.0350
+xstock_mgate     news  lstm        s2: val MSE/naive 0.9873  val DA 0.5198  val IC 0.0389
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+xstock_mgate     news  transformer s0: val MSE/naive 0.9851  val DA 0.5286  val IC 0.0417
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+xstock_mgate     news  transformer s1: val MSE/naive 0.9824  val DA 0.5208  val IC 0.0443
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+xstock_mgate     news  transformer s2: val MSE/naive 0.9869  val DA 0.5232  val IC 0.0426
+bneck16          news  lstm        s0: val MSE/naive 0.9908  val DA 0.5179  val IC 0.0347
+bneck16          news  lstm        s1: val MSE/naive 0.9892  val DA 0.5189  val IC 0.0403
+bneck16          news  lstm        s2: val MSE/naive 0.9875  val DA 0.5252  val IC 0.0415
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+bneck16          news  transformer s0: val MSE/naive 0.9881  val DA 0.5253  val IC 0.0590
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+bneck16          news  transformer s1: val MSE/naive 0.9919  val DA 0.5176  val IC 0.0538
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:79: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.seq = nn.TransformerEncoder(layer, num_layers)
+bneck16          news  transformer s2: val MSE/naive 0.9854  val DA 0.5207  val IC 0.0696
+   candidate variant    backbone  val_mse_over_naive  val_da  best_epoch  folds_beating_naive
+xstock_mgate    news        lstm              0.9856  0.5186      6.5556                    5
+      xstock    news        lstm              0.9860  0.5214      7.2222                    5
+        base    news        lstm              0.9885  0.5222      3.5556                    6
+     bneck16    news        lstm              0.9892  0.5207      3.1111                    6
+       mgate    news        lstm              0.9898  0.5178      3.1111                    6
+xstock_mgate    news transformer              0.9848  0.5242      7.3333                    6
+      xstock    news transformer              0.9867  0.5237      9.0556                    6
+        base    news transformer              0.9874  0.5220      5.8889                    6
+       mgate    news transformer              0.9880  0.5194      3.3889                    6
+     bneck16    news transformer              0.9885  0.5212      5.1667                    6
+      xstock   price        lstm              0.9876  0.5236      5.3889                    6
+xstock_mgate   price        lstm              0.9884  0.5237      4.1667                    5
+        base   price        lstm              0.9889  0.5176      3.2222                    6
+       mgate   price        lstm              0.9893  0.5150      2.5556                    6
+      xstock   price transformer              0.9843  0.5197      9.2222                    6
+        base   price transformer              0.9871  0.5332      5.5556                    6
+       mgate   price transformer              0.9876  0.5218      3.2778                    5
+xstock_mgate   price transformer              0.9890  0.5154      5.6111                    6

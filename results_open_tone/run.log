@@ -1,0 +1,331 @@
+  [2024H1] ridge_news: mse=3.365e-04 DA=0.507 SharpeLS=0.75 {'alpha': 1000000.0}
+  [2024H2] ridge_news: mse=3.301e-04 DA=0.536 SharpeLS=2.13 {'alpha': 100000.0}
+  [2025H1] ridge_news: mse=3.431e-04 DA=0.518 SharpeLS=1.36 {'alpha': 100000.0}
+  [2025H2] ridge_news: mse=3.099e-04 DA=0.517 SharpeLS=1.53 {'alpha': 10000.0}
+  [2026H1] ridge_news: mse=6.148e-04 DA=0.531 SharpeLS=2.48 {'alpha': 100000.0}
+  [2026H2] ridge_news: mse=6.842e-04 DA=0.533 SharpeLS=2.83 {'alpha': 1000000.0}
+news          lstm        seed=0
+  [2024H1] train=8750 val=3100 test=5850 best_epoch=12/18 mse=3.411e-04 (zero 3.369e-04) DA=0.513 SharpeLS=4.44 (4.0s)
+news          lstm        seed=0
+  [2024H2] train=14700 val=3000 test=6209 best_epoch=2/8 mse=3.301e-04 (zero 3.317e-04) DA=0.538 SharpeLS=3.99 (2.8s)
+news          lstm        seed=0
+  [2025H1] train=20873 val=3037 test=5800 best_epoch=2/8 mse=3.442e-04 (zero 3.445e-04) DA=0.509 SharpeLS=0.74 (3.9s)
+news          lstm        seed=0
+  [2025H2] train=26709 val=3000 test=6165 best_epoch=3/9 mse=3.060e-04 (zero 3.070e-04) DA=0.525 SharpeLS=2.88 (5.3s)
+news          lstm        seed=0
+  [2026H1] train=32888 val=2989 test=5769 best_epoch=3/9 mse=6.117e-04 (zero 6.177e-04) DA=0.550 SharpeLS=4.42 (6.1s)
+news          lstm        seed=0
+  [2026H2] train=38643 val=3000 test=4252 best_epoch=1/7 mse=6.828e-04 (zero 6.907e-04) DA=0.538 SharpeLS=4.15 (5.7s)
+news          lstm        seed=1
+  [2024H1] train=8750 val=3100 test=5850 best_epoch=19/25 mse=3.476e-04 (zero 3.369e-04) DA=0.530 SharpeLS=5.72 (4.8s)
+news          lstm        seed=1
+  [2024H2] train=14700 val=3000 test=6209 best_epoch=4/10 mse=3.328e-04 (zero 3.317e-04) DA=0.532 SharpeLS=1.95 (3.0s)
+news          lstm        seed=1
+  [2025H1] train=20873 val=3037 test=5800 best_epoch=1/7 mse=3.445e-04 (zero 3.445e-04) DA=0.498 SharpeLS=0.08 (2.8s)
+news          lstm        seed=1
+  [2025H2] train=26709 val=3000 test=6165 best_epoch=3/9 mse=3.061e-04 (zero 3.070e-04) DA=0.528 SharpeLS=2.99 (6.5s)
+news          lstm        seed=1
+  [2026H1] train=32888 val=2989 test=5769 best_epoch=1/7 mse=6.133e-04 (zero 6.177e-04) DA=0.536 SharpeLS=2.62 (6.6s)
+news          lstm        seed=1
+  [2026H2] train=38643 val=3000 test=4252 best_epoch=2/8 mse=6.871e-04 (zero 6.907e-04) DA=0.534 SharpeLS=4.05 (9.6s)
+news          lstm        seed=2
+  [2024H1] train=8750 val=3100 test=5850 best_epoch=11/17 mse=3.401e-04 (zero 3.369e-04) DA=0.519 SharpeLS=3.39 (5.1s)
+news          lstm        seed=2
+  [2024H2] train=14700 val=3000 test=6209 best_epoch=2/8 mse=3.315e-04 (zero 3.317e-04) DA=0.531 SharpeLS=2.91 (3.9s)
+news          lstm        seed=2
+  [2025H1] train=20873 val=3037 test=5800 best_epoch=2/8 mse=3.440e-04 (zero 3.445e-04) DA=0.520 SharpeLS=1.77 (5.3s)
+news          lstm        seed=2
+  [2025H2] train=26709 val=3000 test=6165 best_epoch=6/12 mse=3.104e-04 (zero 3.070e-04) DA=0.516 SharpeLS=2.26 (10.1s)
+news          lstm        seed=2
+  [2026H1] train=32888 val=2989 test=5769 best_epoch=3/9 mse=6.129e-04 (zero 6.177e-04) DA=0.547 SharpeLS=3.62 (9.2s)
+news          lstm        seed=2
+  [2026H2] train=38643 val=3000 test=4252 best_epoch=1/7 mse=6.830e-04 (zero 6.907e-04) DA=0.553 SharpeLS=4.45 (8.4s)
+news          transformer seed=0
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:65: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  dropout=dropout if num_layers > 1 else 0.0)
+  [2024H1] train=8750 val=3100 test=5850 best_epoch=19/25 mse=3.365e-04 (zero 3.369e-04) DA=0.517 SharpeLS=4.25 (9.8s)
+news          transformer seed=0
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:65: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  dropout=dropout if num_layers > 1 else 0.0)
+  [2024H2] train=14700 val=3000 test=6209 best_epoch=5/11 mse=3.365e-04 (zero 3.317e-04) DA=0.512 SharpeLS=1.38 (7.0s)
+news          transformer seed=0
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:65: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  dropout=dropout if num_layers > 1 else 0.0)
+  [2025H1] train=20873 val=3037 test=5800 best_epoch=2/8 mse=3.440e-04 (zero 3.445e-04) DA=0.505 SharpeLS=1.28 (6.9s)
+news          transformer seed=0
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:65: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  dropout=dropout if num_layers > 1 else 0.0)
+  [2025H2] train=26709 val=3000 test=6165 best_epoch=5/11 mse=3.101e-04 (zero 3.070e-04) DA=0.477 SharpeLS=-0.72 (12.4s)
+news          transformer seed=0
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:65: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  dropout=dropout if num_layers > 1 else 0.0)
+  [2026H1] train=32888 val=2989 test=5769 best_epoch=2/8 mse=6.133e-04 (zero 6.177e-04) DA=0.538 SharpeLS=2.42 (11.1s)
+news          transformer seed=0
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:65: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  dropout=dropout if num_layers > 1 else 0.0)
+  [2026H2] train=38643 val=3000 test=4252 best_epoch=1/7 mse=6.816e-04 (zero 6.907e-04) DA=0.548 SharpeLS=4.35 (11.7s)
+news          transformer seed=1
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:65: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  dropout=dropout if num_layers > 1 else 0.0)
+  [2024H1] train=8750 val=3100 test=5850 best_epoch=20/26 mse=3.354e-04 (zero 3.369e-04) DA=0.528 SharpeLS=4.25 (10.1s)
+news          transformer seed=1
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:65: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  dropout=dropout if num_layers > 1 else 0.0)
+  [2024H2] train=14700 val=3000 test=6209 best_epoch=6/12 mse=3.350e-04 (zero 3.317e-04) DA=0.531 SharpeLS=2.93 (7.6s)
+news          transformer seed=1
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:65: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  dropout=dropout if num_layers > 1 else 0.0)
+  [2025H1] train=20873 val=3037 test=5800 best_epoch=1/7 mse=3.460e-04 (zero 3.445e-04) DA=0.508 SharpeLS=1.01 (6.2s)
+news          transformer seed=1
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:65: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  dropout=dropout if num_layers > 1 else 0.0)
+  [2025H2] train=26709 val=3000 test=6165 best_epoch=11/17 mse=3.090e-04 (zero 3.070e-04) DA=0.489 SharpeLS=-0.50 (19.0s)
+news          transformer seed=1
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:65: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  dropout=dropout if num_layers > 1 else 0.0)
+  [2026H1] train=32888 val=2989 test=5769 best_epoch=7/13 mse=6.205e-04 (zero 6.177e-04) DA=0.540 SharpeLS=2.93 (17.7s)
+news          transformer seed=1
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:65: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  dropout=dropout if num_layers > 1 else 0.0)
+  [2026H2] train=38643 val=3000 test=4252 best_epoch=1/7 mse=6.844e-04 (zero 6.907e-04) DA=0.534 SharpeLS=3.33 (11.3s)
+news          transformer seed=2
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:65: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  dropout=dropout if num_layers > 1 else 0.0)
+  [2024H1] train=8750 val=3100 test=5850 best_epoch=26/30 mse=3.396e-04 (zero 3.369e-04) DA=0.517 SharpeLS=2.56 (12.1s)
+news          transformer seed=2
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:65: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  dropout=dropout if num_layers > 1 else 0.0)
+  [2024H2] train=14700 val=3000 test=6209 best_epoch=6/12 mse=3.373e-04 (zero 3.317e-04) DA=0.528 SharpeLS=2.57 (7.7s)
+news          transformer seed=2
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:65: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  dropout=dropout if num_layers > 1 else 0.0)
+  [2025H1] train=20873 val=3037 test=5800 best_epoch=1/7 mse=3.440e-04 (zero 3.445e-04) DA=0.503 SharpeLS=0.85 (6.3s)
+news          transformer seed=2
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:65: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  dropout=dropout if num_layers > 1 else 0.0)
+  [2025H2] train=26709 val=3000 test=6165 best_epoch=5/11 mse=3.101e-04 (zero 3.070e-04) DA=0.487 SharpeLS=-0.01 (12.7s)
+news          transformer seed=2
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:65: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  dropout=dropout if num_layers > 1 else 0.0)
+  [2026H1] train=32888 val=2989 test=5769 best_epoch=2/8 mse=6.132e-04 (zero 6.177e-04) DA=0.535 SharpeLS=2.25 (10.8s)
+news          transformer seed=2
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:65: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  dropout=dropout if num_layers > 1 else 0.0)
+  [2026H2] train=38643 val=3000 test=4252 best_epoch=1/7 mse=6.847e-04 (zero 6.907e-04) DA=0.522 SharpeLS=2.25 (10.8s)
+sentiment     lstm        seed=0
+  [2024H1] train=8750 val=3100 test=5850 best_epoch=5/11 mse=3.368e-04 (zero 3.369e-04) DA=0.510 SharpeLS=1.39 (3.1s)
+sentiment     lstm        seed=0
+  [2024H2] train=14700 val=3000 test=6209 best_epoch=1/7 mse=3.311e-04 (zero 3.317e-04) DA=0.525 SharpeLS=1.77 (3.1s)
+sentiment     lstm        seed=0
+  [2025H1] train=20873 val=3037 test=5800 best_epoch=1/7 mse=3.432e-04 (zero 3.445e-04) DA=0.514 SharpeLS=1.54 (4.2s)
+sentiment     lstm        seed=0
+  [2025H2] train=26709 val=3000 test=6165 best_epoch=3/9 mse=3.047e-04 (zero 3.070e-04) DA=0.527 SharpeLS=3.20 (6.8s)
+sentiment     lstm        seed=0
+  [2026H1] train=32888 val=2989 test=5769 best_epoch=2/8 mse=6.122e-04 (zero 6.177e-04) DA=0.544 SharpeLS=3.84 (7.5s)
+sentiment     lstm        seed=0
+  [2026H2] train=38643 val=3000 test=4252 best_epoch=1/7 mse=6.843e-04 (zero 6.907e-04) DA=0.534 SharpeLS=3.23 (8.0s)
+sentiment     lstm        seed=1
+  [2024H1] train=8750 val=3100 test=5850 best_epoch=4/10 mse=3.363e-04 (zero 3.369e-04) DA=0.508 SharpeLS=1.34 (2.9s)
+sentiment     lstm        seed=1
+  [2024H2] train=14700 val=3000 test=6209 best_epoch=1/7 mse=3.309e-04 (zero 3.317e-04) DA=0.527 SharpeLS=1.82 (3.1s)
+sentiment     lstm        seed=1
+  [2025H1] train=20873 val=3037 test=5800 best_epoch=2/8 mse=3.465e-04 (zero 3.445e-04) DA=0.508 SharpeLS=1.01 (5.0s)
+sentiment     lstm        seed=1
+  [2025H2] train=26709 val=3000 test=6165 best_epoch=4/10 mse=3.072e-04 (zero 3.070e-04) DA=0.520 SharpeLS=3.83 (8.4s)
+sentiment     lstm        seed=1
+  [2026H1] train=32888 val=2989 test=5769 best_epoch=2/8 mse=6.149e-04 (zero 6.177e-04) DA=0.525 SharpeLS=2.06 (7.8s)
+sentiment     lstm        seed=1
+  [2026H2] train=38643 val=3000 test=4252 best_epoch=1/7 mse=6.814e-04 (zero 6.907e-04) DA=0.528 SharpeLS=0.88 (8.2s)
+sentiment     lstm        seed=2
+  [2024H1] train=8750 val=3100 test=5850 best_epoch=3/9 mse=3.349e-04 (zero 3.369e-04) DA=0.512 SharpeLS=2.21 (2.6s)
+sentiment     lstm        seed=2
+  [2024H2] train=14700 val=3000 test=6209 best_epoch=1/7 mse=3.308e-04 (zero 3.317e-04) DA=0.524 SharpeLS=2.17 (3.3s)
+sentiment     lstm        seed=2
+  [2025H1] train=20873 val=3037 test=5800 best_epoch=1/7 mse=3.450e-04 (zero 3.445e-04) DA=0.514 SharpeLS=1.24 (4.6s)
+sentiment     lstm        seed=2
+  [2025H2] train=26709 val=3000 test=6165 best_epoch=5/11 mse=3.099e-04 (zero 3.070e-04) DA=0.501 SharpeLS=1.69 (8.9s)
+sentiment     lstm        seed=2
+  [2026H1] train=32888 val=2989 test=5769 best_epoch=1/7 mse=6.122e-04 (zero 6.177e-04) DA=0.527 SharpeLS=3.30 (7.2s)
+sentiment     lstm        seed=2
+  [2026H2] train=38643 val=3000 test=4252 best_epoch=1/7 mse=6.837e-04 (zero 6.907e-04) DA=0.549 SharpeLS=5.03 (8.3s)
+sentiment     transformer seed=0
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:65: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  dropout=dropout if num_layers > 1 else 0.0)
+  [2024H1] train=8750 val=3100 test=5850 best_epoch=8/14 mse=3.366e-04 (zero 3.369e-04) DA=0.504 SharpeLS=2.31 (5.4s)
+sentiment     transformer seed=0
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:65: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  dropout=dropout if num_layers > 1 else 0.0)
+  [2024H2] train=14700 val=3000 test=6209 best_epoch=8/14 mse=3.380e-04 (zero 3.317e-04) DA=0.511 SharpeLS=1.40 (8.8s)
+sentiment     transformer seed=0
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:65: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  dropout=dropout if num_layers > 1 else 0.0)
+  [2025H1] train=20873 val=3037 test=5800 best_epoch=2/8 mse=3.423e-04 (zero 3.445e-04) DA=0.506 SharpeLS=0.61 (6.9s)
+sentiment     transformer seed=0
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:65: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  dropout=dropout if num_layers > 1 else 0.0)
+  [2025H2] train=26709 val=3000 test=6165 best_epoch=10/16 mse=3.118e-04 (zero 3.070e-04) DA=0.486 SharpeLS=-0.44 (17.6s)
+sentiment     transformer seed=0
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:65: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  dropout=dropout if num_layers > 1 else 0.0)
+  [2026H1] train=32888 val=2989 test=5769 best_epoch=2/8 mse=6.152e-04 (zero 6.177e-04) DA=0.509 SharpeLS=2.31 (10.8s)
+sentiment     transformer seed=0
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:65: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  dropout=dropout if num_layers > 1 else 0.0)
+  [2026H2] train=38643 val=3000 test=4252 best_epoch=1/7 mse=6.831e-04 (zero 6.907e-04) DA=0.536 SharpeLS=3.36 (10.8s)
+sentiment     transformer seed=1
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:65: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  dropout=dropout if num_layers > 1 else 0.0)
+  [2024H1] train=8750 val=3100 test=5850 best_epoch=5/11 mse=3.360e-04 (zero 3.369e-04) DA=0.520 SharpeLS=2.74 (4.0s)
+sentiment     transformer seed=1
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:65: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  dropout=dropout if num_layers > 1 else 0.0)
+  [2024H2] train=14700 val=3000 test=6209 best_epoch=4/10 mse=3.364e-04 (zero 3.317e-04) DA=0.526 SharpeLS=1.20 (5.8s)
+sentiment     transformer seed=1
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:65: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  dropout=dropout if num_layers > 1 else 0.0)
+  [2025H1] train=20873 val=3037 test=5800 best_epoch=3/9 mse=3.445e-04 (zero 3.445e-04) DA=0.498 SharpeLS=-0.10 (7.4s)
+sentiment     transformer seed=1
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:65: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  dropout=dropout if num_layers > 1 else 0.0)
+  [2025H2] train=26709 val=3000 test=6165 best_epoch=12/18 mse=3.109e-04 (zero 3.070e-04) DA=0.498 SharpeLS=-1.23 (18.5s)
+sentiment     transformer seed=1
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:65: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  dropout=dropout if num_layers > 1 else 0.0)
+  [2026H1] train=32888 val=2989 test=5769 best_epoch=1/7 mse=6.151e-04 (zero 6.177e-04) DA=0.530 SharpeLS=1.91 (9.4s)
+sentiment     transformer seed=1
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:65: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  dropout=dropout if num_layers > 1 else 0.0)
+  [2026H2] train=38643 val=3000 test=4252 best_epoch=1/7 mse=6.840e-04 (zero 6.907e-04) DA=0.515 SharpeLS=1.94 (11.2s)
+sentiment     transformer seed=2
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:65: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  dropout=dropout if num_layers > 1 else 0.0)
+  [2024H1] train=8750 val=3100 test=5850 best_epoch=8/14 mse=3.352e-04 (zero 3.369e-04) DA=0.511 SharpeLS=2.39 (5.6s)
+sentiment     transformer seed=2
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:65: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  dropout=dropout if num_layers > 1 else 0.0)
+  [2024H2] train=14700 val=3000 test=6209 best_epoch=7/13 mse=3.446e-04 (zero 3.317e-04) DA=0.522 SharpeLS=1.88 (8.3s)
+sentiment     transformer seed=2
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:65: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  dropout=dropout if num_layers > 1 else 0.0)
+  [2025H1] train=20873 val=3037 test=5800 best_epoch=1/7 mse=3.439e-04 (zero 3.445e-04) DA=0.510 SharpeLS=0.94 (5.5s)
+sentiment     transformer seed=2
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:65: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  dropout=dropout if num_layers > 1 else 0.0)
+  [2025H2] train=26709 val=3000 test=6165 best_epoch=6/12 mse=3.090e-04 (zero 3.070e-04) DA=0.506 SharpeLS=1.05 (12.4s)
+sentiment     transformer seed=2
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:65: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  dropout=dropout if num_layers > 1 else 0.0)
+  [2026H1] train=32888 val=2989 test=5769 best_epoch=1/7 mse=6.139e-04 (zero 6.177e-04) DA=0.535 SharpeLS=2.77 (9.7s)
+sentiment     transformer seed=2
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:65: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  dropout=dropout if num_layers > 1 else 0.0)
+  [2026H2] train=38643 val=3000 test=4252 best_epoch=1/7 mse=6.839e-04 (zero 6.907e-04) DA=0.534 SharpeLS=3.72 (11.4s)
+news_untimed  lstm        seed=0
+  [2024H1] train=8750 val=3100 test=5850 best_epoch=9/15 mse=3.340e-04 (zero 3.369e-04) DA=0.522 SharpeLS=4.21 (4.7s)
+news_untimed  lstm        seed=0
+  [2024H2] train=14700 val=3000 test=6209 best_epoch=5/11 mse=3.325e-04 (zero 3.317e-04) DA=0.536 SharpeLS=2.02 (5.4s)
+news_untimed  lstm        seed=0
+  [2025H1] train=20873 val=3037 test=5800 best_epoch=1/7 mse=3.425e-04 (zero 3.445e-04) DA=0.516 SharpeLS=1.62 (4.9s)
+news_untimed  lstm        seed=0
+  [2025H2] train=26709 val=3000 test=6165 best_epoch=6/12 mse=3.078e-04 (zero 3.070e-04) DA=0.530 SharpeLS=2.23 (10.5s)
+news_untimed  lstm        seed=0
+  [2026H1] train=32888 val=2989 test=5769 best_epoch=2/8 mse=6.110e-04 (zero 6.177e-04) DA=0.548 SharpeLS=3.45 (7.9s)
+news_untimed  lstm        seed=0
+  [2026H2] train=38643 val=3000 test=4252 best_epoch=1/7 mse=6.850e-04 (zero 6.907e-04) DA=0.543 SharpeLS=4.22 (7.2s)
+news_untimed  lstm        seed=1
+  [2024H1] train=8750 val=3100 test=5850 best_epoch=10/16 mse=3.343e-04 (zero 3.369e-04) DA=0.518 SharpeLS=3.62 (4.1s)
+news_untimed  lstm        seed=1
+  [2024H2] train=14700 val=3000 test=6209 best_epoch=4/10 mse=3.315e-04 (zero 3.317e-04) DA=0.526 SharpeLS=1.28 (4.1s)
+news_untimed  lstm        seed=1
+  [2025H1] train=20873 val=3037 test=5800 best_epoch=1/7 mse=3.437e-04 (zero 3.445e-04) DA=0.514 SharpeLS=1.25 (4.0s)
+news_untimed  lstm        seed=1
+  [2025H2] train=26709 val=3000 test=6165 best_epoch=3/9 mse=3.055e-04 (zero 3.070e-04) DA=0.520 SharpeLS=3.03 (6.4s)
+news_untimed  lstm        seed=1
+  [2026H1] train=32888 val=2989 test=5769 best_epoch=2/8 mse=6.125e-04 (zero 6.177e-04) DA=0.544 SharpeLS=3.58 (7.1s)
+news_untimed  lstm        seed=1
+  [2026H2] train=38643 val=3000 test=4252 best_epoch=1/7 mse=6.864e-04 (zero 6.907e-04) DA=0.523 SharpeLS=2.68 (5.9s)
+news_untimed  lstm        seed=2
+  [2024H1] train=8750 val=3100 test=5850 best_epoch=7/13 mse=3.330e-04 (zero 3.369e-04) DA=0.511 SharpeLS=3.37 (1.9s)
+news_untimed  lstm        seed=2
+  [2024H2] train=14700 val=3000 test=6209 best_epoch=7/13 mse=3.388e-04 (zero 3.317e-04) DA=0.529 SharpeLS=1.48 (3.2s)
+news_untimed  lstm        seed=2
+  [2025H1] train=20873 val=3037 test=5800 best_epoch=3/9 mse=3.450e-04 (zero 3.445e-04) DA=0.507 SharpeLS=0.85 (2.9s)
+news_untimed  lstm        seed=2
+  [2025H2] train=26709 val=3000 test=6165 best_epoch=5/11 mse=3.100e-04 (zero 3.070e-04) DA=0.497 SharpeLS=0.44 (4.5s)
+news_untimed  lstm        seed=2
+  [2026H1] train=32888 val=2989 test=5769 best_epoch=3/9 mse=6.119e-04 (zero 6.177e-04) DA=0.545 SharpeLS=3.29 (4.4s)
+news_untimed  lstm        seed=2
+  [2026H2] train=38643 val=3000 test=4252 best_epoch=1/7 mse=6.838e-04 (zero 6.907e-04) DA=0.549 SharpeLS=4.17 (4.0s)
+news_untimed  transformer seed=0
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:65: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  dropout=dropout if num_layers > 1 else 0.0)
+  [2024H1] train=8750 val=3100 test=5850 best_epoch=14/20 mse=3.333e-04 (zero 3.369e-04) DA=0.513 SharpeLS=2.59 (3.8s)
+news_untimed  transformer seed=0
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:65: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  dropout=dropout if num_layers > 1 else 0.0)
+  [2024H2] train=14700 val=3000 test=6209 best_epoch=10/16 mse=3.363e-04 (zero 3.317e-04) DA=0.539 SharpeLS=2.63 (4.9s)
+news_untimed  transformer seed=0
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:65: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  dropout=dropout if num_layers > 1 else 0.0)
+  [2025H1] train=20873 val=3037 test=5800 best_epoch=1/7 mse=3.444e-04 (zero 3.445e-04) DA=0.515 SharpeLS=2.12 (3.1s)
+news_untimed  transformer seed=0
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:65: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  dropout=dropout if num_layers > 1 else 0.0)
+  [2025H2] train=26709 val=3000 test=6165 best_epoch=4/10 mse=3.077e-04 (zero 3.070e-04) DA=0.493 SharpeLS=0.48 (5.3s)
+news_untimed  transformer seed=0
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:65: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  dropout=dropout if num_layers > 1 else 0.0)
+  [2026H1] train=32888 val=2989 test=5769 best_epoch=2/8 mse=6.126e-04 (zero 6.177e-04) DA=0.546 SharpeLS=2.69 (8.1s)
+news_untimed  transformer seed=0
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:65: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  dropout=dropout if num_layers > 1 else 0.0)
+  [2026H2] train=38643 val=3000 test=4252 best_epoch=1/7 mse=6.821e-04 (zero 6.907e-04) DA=0.536 SharpeLS=3.72 (16.0s)
+news_untimed  transformer seed=1
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:65: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  dropout=dropout if num_layers > 1 else 0.0)
+  [2024H1] train=8750 val=3100 test=5850 best_epoch=8/14 mse=3.355e-04 (zero 3.369e-04) DA=0.515 SharpeLS=2.59 (8.0s)
+news_untimed  transformer seed=1
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:65: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  dropout=dropout if num_layers > 1 else 0.0)
+  [2024H2] train=14700 val=3000 test=6209 best_epoch=4/10 mse=3.343e-04 (zero 3.317e-04) DA=0.518 SharpeLS=1.23 (9.0s)
+news_untimed  transformer seed=1
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:65: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  dropout=dropout if num_layers > 1 else 0.0)
+  [2025H1] train=20873 val=3037 test=5800 best_epoch=1/7 mse=3.458e-04 (zero 3.445e-04) DA=0.508 SharpeLS=0.93 (9.0s)
+news_untimed  transformer seed=1
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:65: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  dropout=dropout if num_layers > 1 else 0.0)
+  [2025H2] train=26709 val=3000 test=6165 best_epoch=11/17 mse=3.082e-04 (zero 3.070e-04) DA=0.486 SharpeLS=-0.34 (26.5s)
+news_untimed  transformer seed=1
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:65: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  dropout=dropout if num_layers > 1 else 0.0)
+  [2026H1] train=32888 val=2989 test=5769 best_epoch=7/13 mse=6.188e-04 (zero 6.177e-04) DA=0.547 SharpeLS=2.57 (24.9s)
+news_untimed  transformer seed=1
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:65: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  dropout=dropout if num_layers > 1 else 0.0)
+  [2026H2] train=38643 val=3000 test=4252 best_epoch=6/12 mse=6.869e-04 (zero 6.907e-04) DA=0.534 SharpeLS=3.70 (26.9s)
+news_untimed  transformer seed=2
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:65: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  dropout=dropout if num_layers > 1 else 0.0)
+  [2024H1] train=8750 val=3100 test=5850 best_epoch=5/11 mse=3.325e-04 (zero 3.369e-04) DA=0.522 SharpeLS=3.66 (6.1s)
+news_untimed  transformer seed=2
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:65: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  dropout=dropout if num_layers > 1 else 0.0)
+  [2024H2] train=14700 val=3000 test=6209 best_epoch=13/19 mse=3.352e-04 (zero 3.317e-04) DA=0.538 SharpeLS=2.90 (16.9s)
+news_untimed  transformer seed=2
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:65: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  dropout=dropout if num_layers > 1 else 0.0)
+  [2025H1] train=20873 val=3037 test=5800 best_epoch=1/7 mse=3.438e-04 (zero 3.445e-04) DA=0.508 SharpeLS=0.78 (8.7s)
+news_untimed  transformer seed=2
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:65: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  dropout=dropout if num_layers > 1 else 0.0)
+  [2025H2] train=26709 val=3000 test=6165 best_epoch=6/12 mse=3.093e-04 (zero 3.070e-04) DA=0.520 SharpeLS=3.13 (18.2s)
+news_untimed  transformer seed=2
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:65: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  dropout=dropout if num_layers > 1 else 0.0)
+  [2026H1] train=32888 val=2989 test=5769 best_epoch=3/9 mse=6.159e-04 (zero 6.177e-04) DA=0.547 SharpeLS=2.47 (16.1s)
+news_untimed  transformer seed=2
+/home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/marketoracle/models/oracle.py:65: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  dropout=dropout if num_layers > 1 else 0.0)
+  [2026H2] train=38643 val=3000 test=4252 best_epoch=1/7 mse=6.846e-04 (zero 6.907e-04) DA=0.524 SharpeLS=0.75 (14.5s)
+192 runs -> /home/panda/Desktop/courses/PredictiveLearning/final_project/MarketOracle/results_open_tone/metrics_all.csv

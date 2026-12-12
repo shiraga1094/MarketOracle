@@ -166,3 +166,63 @@ def build_samples(panel: Panel, news_index: NewsIndex, window: int, news_days: i
         news_ids=np.stack(nid), news_age=np.stack(nage), news_pos=np.stack(npos),
         close_t=np.asarray(c0, np.float32), close_t1=c1_a, panel=panel,
     )
+
+
+def to_open_decision(bank: SampleBank, news_index: NewsIndex, window: int, news_days: int, max_news: int,
+                     open_time: str = "09:00", close_time: str = "13:30") -> SampleBank:
+    """Move the decision from the close of t to the opening auction of t+1 (data.decision=open).
+
+    * news: every headline published up to ``open_time`` of t+1 (after-close and overnight items included);
+    * features: the price window still ends at the close of t, plus ``open_gap`` = log(open_t+1 / close_t)
+      (known once the opening auction has printed), repeated on every window day;
+    * target: the intraday return log(close_t+1 / open_t+1), i.e. buy at the open, sell at the close.
+    Samples without a valid opening price are dropped.
+    """
+    gap = bank.y_ohlc[:, 0]
+    keep = np.isfinite(gap)
+    idx = np.flatnonzero(keep)
+    panel = bank.panel
+    oh, om = map(int, open_time.split(":"))
+    ch, cm = map(int, close_time.split(":"))
+    opens = (panel.dates + pd.Timedelta(hours=oh, minutes=om)).to_numpy("datetime64[s]").astype(np.int64)
+    closes = (panel.dates + pd.Timedelta(hours=ch, minutes=cm)).to_numpy("datetime64[s]").astype(np.int64)
+    lookback = news_days * 86400
+    S = len(idx)
+    nid = np.full((S, max_news), -1, np.int64)
+    nage = np.zeros((S, max_news), np.int64)
+    npos = np.zeros((S, max_news), np.int64)
+    for r, i in enumerate(idx):
+        t = bank.t_idx[i]
+        cut = opens[t + 1]
+        ids, ts = news_index.window(panel.stock_ids[bank.s_idx[i]], cut, lookback, max_news)
+        k = len(ids)
+        nid[r, :k] = ids
+        nage[r, :k] = np.clip((cut - ts) // 86400, 0, news_days - 1)
+        # window day j sees items public before its close; after-close items are seen by the last day
+        npos[r, :k] = np.minimum(np.searchsorted(closes[t - window + 1: t + 1], ts, side="left"), window - 1)
+    g = gap[idx]
+    x = np.concatenate([bank.x[idx], np.repeat(g[:, None, None], bank.x.shape[1], 1)], -1).astype(np.float32)
+    y = (bank.y[idx] - g).astype(np.float32)
+    open_px = (bank.base_t1[idx] * np.exp(g)).astype(np.float32)
+    y_ohlc = np.full((S, 4), np.nan, np.float32)
+    y_ohlc[:, 3] = y
+    new_panel = Panel(panel.dates, panel.stock_ids, panel.feats, panel.feat_names + ["open_gap"], panel.logret,
+                      panel.close, panel.ohl)
+    return SampleBank(x=x, y=y, y_ohlc=y_ohlc, base_t1=open_px, t_idx=bank.t_idx[idx], s_idx=bank.s_idx[idx],
+                      news_ids=nid, news_age=nage, news_pos=npos, close_t=open_px, close_t1=bank.close_t1[idx],
+                      panel=new_panel)
+
+
+def tone_features(bank: SampleBank, score: np.ndarray) -> np.ndarray:
+    """[S, W, 2] per window day: mean FinBERT tone (P(pos) - P(neg)) of the stock's headlines that became
+    public on that day (0 if none) and log(1 + number of headlines). Uses the same news slots the
+    cross attention sees (``news_ids`` / ``news_pos``), so nothing beyond the decision time."""
+    S, K = bank.news_ids.shape
+    W = bank.x.shape[1]
+    m = bank.news_ids >= 0
+    sc = np.where(m, score[np.clip(bank.news_ids, 0, None)], 0.0)
+    flat = (np.arange(S)[:, None] * W + bank.news_pos).ravel()
+    tot = np.bincount(flat, sc.ravel(), S * W).reshape(S, W)
+    cnt = np.bincount(flat, m.ravel().astype(float), S * W).reshape(S, W)
+    return np.stack([tot / np.maximum(cnt, 1), np.log1p(cnt)], -1).astype(np.float32)
+
