@@ -15,7 +15,7 @@ import pandas as pd
 import torch
 from torch import nn
 
-from .data.dataset import SampleBank
+from .data.dataset import SampleBank, tone_features
 from .metrics import evaluate
 from .models.oracle import MarketOracle
 
@@ -44,11 +44,24 @@ def fold_split(bank: SampleBank, fold: dict, val_months: int) -> dict[str, np.nd
 
 
 class GpuData:
-    def __init__(self, bank: SampleBank, news_feats: np.ndarray | None, device: str):
+    def __init__(self, bank: SampleBank, news_feats: np.ndarray | None, device: str,
+                 y_offset: np.ndarray | None = None, use_stock: bool = False, extra_x: np.ndarray | None = None,
+                 aux: bool = False):
         self.device = device
         t = lambda a, dt=None: torch.as_tensor(np.array(a), device=device, dtype=dt)
-        self.x = t(bank.x, torch.float32)
-        y4 = bank.y_ohlc
+        x = bank.x if extra_x is None else np.concatenate([bank.x, extra_x], -1)
+        self.x = t(x, torch.float32)
+        self.aux = None
+        if aux:  # per window day: return of the stock over the market (+ opening gap on the last day in open mode)
+            fn = bank.panel.feat_names
+            a = bank.x[:, :, fn.index("excess_ret1")].copy()
+            if "open_gap" in fn:
+                a[:, -1] += bank.x[:, -1, fn.index("open_gap")]
+            self.aux = t(np.nan_to_num(a), torch.float32)
+            self.aux_sd = 1.0
+        y4 = bank.y_ohlc if y_offset is None else bank.y_ohlc - y_offset[:, None]  # e.g. excess over market
+        self.stock = t(bank.s_idx, torch.long) if use_stock else None
+        self.day = t(bank.t_idx, torch.long)
         self.y4 = t(np.nan_to_num(y4), torch.float32)          # [S,4] open, high, low, close
         self.m4 = t(np.isfinite(y4), torch.bool)
         self.ids = t(bank.news_ids, torch.long)
@@ -64,10 +77,14 @@ class GpuData:
         self.mu = last.mean(0)
         self.sd = last.std(0).clamp(min=1e-8)
         self.y_sd = float(self.y4[i, 3].std())                  # one scale for all four log-prices
+        if self.aux is not None:
+            self.aux_sd = float(self.aux[i].std())
 
     def batch(self, idx: torch.Tensor, news_dropout: float = 0.0):
         x = ((self.x[idx] - self.mu) / self.sd).clamp(-5, 5)
-        out = {"x": x}
+        out = {"x": x, "day": self.day[idx]}
+        if self.stock is not None:
+            out["stock"] = self.stock[idx]
         if self.news is not None:
             ids = self.ids[idx]
             mask = ids >= 0
@@ -98,6 +115,57 @@ def compute_loss(pred: torch.Tensor, y4: torch.Tensor, m4: torch.Tensor, ohl_wei
     return close + ohl_weight * ohl
 
 
+def aux_loss(model: nn.Module, data: "GpuData", inp: dict, bidx: torch.Tensor) -> torch.Tensor:
+    """News-return alignment: every headline predicts the (scaled) return of the day it became public."""
+    a = data.aux[bidx] / data.aux_sd                                  # [B, W]
+    tgt = a.gather(1, inp["news_pos"])                                # [B, K]
+    m = inp["news_mask"].float()
+    return (((model.aux_out - tgt) ** 2) * m).sum() / m.sum().clamp(min=1)
+
+
+def news_extra_x(cfg: dict, bank: SampleBank) -> np.ndarray | None:
+    """Optional explicit news features appended to the price features (model.tone_features)."""
+    if not (cfg["model"]["use_news"] and cfg["model"].get("tone_features")):
+        return None
+    from .pipeline import load_news_features
+    tone = np.asarray(load_news_features(cfg)[1])
+    return tone_features(bank, tone[:, 1] - tone[:, 2])
+
+
+def rank_loss(pred: torch.Tensor, y: torch.Tensor, day: torch.Tensor) -> torch.Tensor:
+    """Pairwise ranking loss within each day (Feng et al. 2019, RSR): penalise pairs ordered wrongly."""
+    same = day.unsqueeze(0) == day.unsqueeze(1)
+    dp = pred.unsqueeze(0) - pred.unsqueeze(1)
+    dy = y.unsqueeze(0) - y.unsqueeze(1)
+    return (torch.relu(-dp * dy) * same).sum() / same.sum().clamp(min=1)
+
+
+def daily_ic(pred: np.ndarray, y: np.ndarray, dates) -> float:
+    """Mean daily Spearman rank correlation between forecast and realised return."""
+    df = pd.DataFrame({"d": np.asarray(dates), "p": pred, "y": y})
+    df["p"] = df.groupby("d").p.rank()
+    df["y"] = df.groupby("d").y.rank()
+    ic = df.groupby("d")[["p", "y"]].corr().unstack().iloc[:, 1]
+    return float(ic.mean())
+
+
+def day_batches(idx: torch.Tensor, t_idx: torch.Tensor, batch_size: int) -> list[torch.Tensor]:
+    """Shuffle whole days and pack them into batches of about batch_size samples (for the rank loss)."""
+    ids = idx.cpu().numpy()
+    days = t_idx[idx].cpu().numpy()
+    uniq = np.unique(days)
+    rank = np.empty(uniq.max() + 1, np.int64)
+    rank[np.random.permutation(uniq)] = np.arange(len(uniq))      # random day order
+    order = np.argsort(rank[days], kind="stable")
+    ids, d = ids[order], rank[days][order]
+    starts = np.r_[0, np.flatnonzero(np.diff(d)) + 1, len(d)]
+    out, s0 = [], 0
+    for e in starts[1:]:
+        if e - s0 >= batch_size or e == len(d):
+            out.append(torch.as_tensor(ids[s0:e], device=idx.device)); s0 = e
+    return out
+
+
 def fit_calibration(pred: np.ndarray, target: np.ndarray, max_slope: float = 1.0) -> tuple[float, float]:
     """OLS y = a + b*pred on validation, slope clipped to [0, max_slope] (shrinkage towards the mean)."""
     v = np.var(pred)
@@ -116,13 +184,41 @@ def apply_calibration(pred: np.ndarray, coefs: list[tuple[float, float]]) -> np.
     return out
 
 
-def build_model(cfg: dict, n_features: int, news_dim: int) -> MarketOracle:
+def market_next(bank: SampleBank) -> np.ndarray:
+    """TAIEX log return of t+1 per sample (target offset for train.excess_target)."""
+    j = bank.panel.feat_names.index("mkt_ret1")
+    return bank.panel.feats[bank.t_idx + 1, bank.s_idx, j].astype(np.float32)
+
+
+MARKET_FEATURES = ["mkt_ret1", "mkt_ret5"]
+
+
+def build_model(cfg: dict, n_features: int, news_dim: int, n_stocks: int = 0,
+                feat_names: list[str] | None = None) -> MarketOracle:
     m = cfg["model"]
+    midx = ([feat_names.index(f) for f in MARKET_FEATURES if f in feat_names]
+            if m.get("market_gate") and feat_names else None)
     return MarketOracle(n_features=n_features, window=cfg["data"]["window"], news_dim=news_dim,
                         d_model=m["d_model"], n_heads=m["n_heads"], num_layers=m["num_layers"],
                         dropout=m["dropout"], backbone=m["backbone"], use_news=m["use_news"],
                         news_time_encoding=m["news_time_encoding"], causal_news=m["causal_news"],
-                        max_age=cfg["data"]["news_days"], target=m.get("target", "close"))
+                        max_age=cfg["data"]["news_days"], target=m.get("target", "close"),
+                        n_stocks=n_stocks if m.get("stock_embedding") else 0,
+                        news_aux=bool(m["use_news"] and cfg["train"].get("aux_weight", 0) > 0),
+                        fusion=m.get("fusion", "concat"), cross_stock=bool(m.get("cross_stock")),
+                        market_idx=midx, news_bottleneck=int(m.get("news_bottleneck", 0)))
+
+
+def _day_chunks(idx: np.ndarray, data: "GpuData", bs: int) -> list[torch.Tensor]:
+    """Consecutive chunks of about bs samples that never split a decision day (for cross_stock)."""
+    t = data.day[torch.as_tensor(idx, device=data.device)].cpu().numpy() if len(idx) else np.empty(0)
+    out, s0 = [], 0
+    while s0 < len(idx):
+        e = min(s0 + bs, len(idx))
+        while e < len(idx) and t[e] == t[e - 1]:
+            e += 1
+        out.append(torch.as_tensor(idx[s0:e], device=data.device)); s0 = e
+    return out
 
 
 @torch.no_grad()
@@ -131,8 +227,7 @@ def evaluate_split(model: nn.Module, data: GpuData, idx: np.ndarray, ohl_weight:
     """(loss in training units, predictions in log-return units) with the model in eval mode."""
     model.eval()
     preds, tot = [], 0.0
-    for i in range(0, len(idx), bs):
-        b = torch.as_tensor(idx[i:i + bs], device=data.device)
+    for b in _day_chunks(idx, data, bs):
         inp, y4, m4 = data.batch(b)
         p = model(**inp).float()
         tot += compute_loss(p, y4, m4, ohl_weight, kind, delta).item() * len(b)
@@ -185,24 +280,41 @@ def train_fold(cfg: dict, bank: SampleBank, news_feats: np.ndarray | None, fold:
     set_seed(tc["seed"])
     split = fold_split(bank, fold, cfg["evaluation"]["val_months"])
     use_news = cfg["model"]["use_news"]
-    data = GpuData(bank, news_feats if use_news else None, device)
+    # excess_target: learn the return over the TAIEX; the forecast assumes a zero market move
+    off = market_next(bank) if tc.get("excess_target") else None
+    aw = tc.get("aux_weight", 0.0) if use_news else 0.0
+    data = GpuData(bank, news_feats if use_news else None, device, y_offset=off,
+                   use_stock=bool(cfg["model"].get("stock_embedding")), extra_x=news_extra_x(cfg, bank),
+                   aux=aw > 0)
     data.fit_scaler(split["train"])
 
     news_dim = news_feats.shape[1] if (use_news and news_feats is not None) else 768
-    model = build_model(cfg, bank.x.shape[-1], news_dim).to(device)
+    fn = bank.panel.feat_names + (["news_tone", "news_count"] if data.x.shape[-1] > len(bank.panel.feat_names) else [])
+    model = build_model(cfg, data.x.shape[-1], news_dim, len(bank.panel.stock_ids), fn).to(device)
     opt = torch.optim.AdamW(model.parameters(), lr=tc["lr"], weight_decay=tc["weight_decay"])
     sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=tc["epochs"])
 
     best, best_epoch, best_state, bad, history = float("inf"), -1, None, 0, []
     tr = torch.as_tensor(split["train"], device=device)
+    rw = tc.get("rank_weight", 0.0)
+    select = tc.get("select_metric", "loss")            # loss | ic : what early stopping maximises
+    t_all = torch.as_tensor(bank.t_idx, device=device)
+    va_dates = bank.dates[split["val"]]
     t0 = time.time()
     for epoch in range(tc["epochs"]):
         model.train()
         perm = tr[torch.randperm(len(tr), device=device)]
+        batches = (day_batches(tr, t_all, tc["batch_size"]) if (rw > 0 or cfg["model"].get("cross_stock"))
+                   else [perm[i:i + tc["batch_size"]] for i in range(0, len(perm), tc["batch_size"])])
         tot = 0.0
-        for i in range(0, len(perm), tc["batch_size"]):
-            inp, y4, m4 = data.batch(perm[i:i + tc["batch_size"]], tc["news_dropout"])
-            loss = compute_loss(model(**inp), y4, m4, w, lk, ld)
+        for bidx in batches:
+            inp, y4, m4 = data.batch(bidx, tc["news_dropout"])
+            out = model(**inp)
+            loss = compute_loss(out, y4, m4, w, lk, ld)
+            if aw > 0:
+                loss = loss + aw * aux_loss(model, data, inp, bidx)
+            if rw > 0:
+                loss = loss + rw * rank_loss(out if out.ndim == 1 else out[:, 3], y4[:, 3], t_all[bidx])
             opt.zero_grad(set_to_none=True)
             loss.backward()
             nn.utils.clip_grad_norm_(model.parameters(), tc["grad_clip"])
@@ -213,9 +325,11 @@ def train_fold(cfg: dict, bank: SampleBank, news_feats: np.ndarray | None, fold:
         train_loss, _ = evaluate_split(model, data, split["train"], w, kind=lk, delta=ld)
         val_loss, val_pred = evaluate_split(model, data, split["val"], w, kind=lk, delta=ld)
         val_mse = float(np.mean((close_of(val_pred) - bank.y[split["val"]]) ** 2))
+        val_ic = daily_ic(close_of(val_pred), bank.y[split["val"]], va_dates)
         history.append({"epoch": epoch + 1, "train_loss_running": tot / len(perm), "train_loss": train_loss,
-                        "val_loss": val_loss, "val_close_mse": val_mse})
-        if val_loss < best - 1e-9:  # early stopping on validation loss
+                        "val_loss": val_loss, "val_close_mse": val_mse, "val_ic": val_ic})
+        score = -val_ic if select == "ic" else val_loss
+        if score < best - 1e-9:  # early stopping on validation loss (or validation IC)
             best, best_epoch, bad = val_loss, epoch + 1, 0
             best_state = {k: v.detach().clone() for k, v in model.state_dict().items()}
         else:
@@ -250,6 +364,7 @@ def train_fold(cfg: dict, bank: SampleBank, news_feats: np.ndarray | None, fold:
             vc[half] = close_of(apply_calibration(val_pred[half], fit(~half)))
     val_stats = {"val_mse": float(np.mean((vc - yv) ** 2)), "val_mse_naive": float(np.mean(yv ** 2)),
                  "val_da": float(np.mean(np.sign(vc[yv != 0]) == np.sign(yv[yv != 0]))),
+                 "val_ic": daily_ic(vc, yv, bank.dates[va]),
                  "calibration": calib}
 
     test_idx = split["test"]

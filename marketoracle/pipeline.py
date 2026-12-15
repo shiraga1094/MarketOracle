@@ -10,7 +10,7 @@ import pandas as pd
 
 from .config import resolve
 from .data.exog import build_exog
-from .data.dataset import SampleBank, build_panel, build_samples
+from .data.dataset import SampleBank, build_panel, build_samples, to_open_decision
 from .data.news import NewsIndex, load_news
 from .data.prices import load_prices, load_universe
 
@@ -60,6 +60,10 @@ def load_bank(cfg: dict, verbose: bool = True) -> SampleBank:
     processed = resolve(cfg, "processed")
     d = cfg["data"]
     kd = {k: v for k, v in d.items() if d.get("exog") or k not in ("exog", "exog_lag")}  # old caches stay valid
+    if kd.get("decision", "close") == "close":
+        kd.pop("decision", None)
+    if str(cfg["evaluation"]["first_data_day"]) != "2023-01-01":  # sample start (default keeps old cache names)
+        kd["_first_data_day"] = str(cfg["evaluation"]["first_data_day"])
     key = hashlib.md5(json.dumps({**kd, "_bank_version": BANK_VERSION}, sort_keys=True).encode()).hexdigest()[:10]
     cache = processed / f"bank_{key}.pkl"
     if cache.exists():
@@ -78,6 +82,8 @@ def load_bank(cfg: dict, verbose: bool = True) -> SampleBank:
     index = NewsIndex(news, news["text_id"].to_numpy())
     bank = build_samples(panel, index, d["window"], d["news_days"], d["max_news"], d["close_time"],
                          start=cfg["evaluation"]["first_data_day"], include_market=d["include_market_news"])
+    if d.get("decision", "close") == "open":  # decide at the next open: overnight news + opening gap
+        bank = to_open_decision(bank, index, d["window"], d["news_days"], d["max_news"], close_time=d["close_time"])
     with open(cache, "wb") as fh:
         pickle.dump(bank, fh, protocol=5)
     if verbose:

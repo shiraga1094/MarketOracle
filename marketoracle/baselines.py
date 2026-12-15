@@ -22,11 +22,12 @@ from .data.dataset import SampleBank
 from .metrics import evaluate
 from .train import fold_split, prediction_frame, save_run
 
-BASELINES = ["naive", "mean", "ridge"]
+BASELINES = ["naive", "mean", "ridge", "ridge_news"]
+# ridge_news: the same Ridge with the per-day FinBERT tone and headline count added (price+news, linear)
 
 
-def _flat(bank: SampleBank, idx: np.ndarray, mu: np.ndarray, sd: np.ndarray) -> np.ndarray:
-    x = np.clip((bank.x[idx] - mu) / sd, -5, 5)
+def _flat(x: np.ndarray, idx: np.ndarray, mu: np.ndarray, sd: np.ndarray) -> np.ndarray:
+    x = np.clip((x[idx] - mu) / sd, -5, 5)
     return x.reshape(len(idx), -1)
 
 
@@ -40,22 +41,33 @@ def run_baseline(kind: str, cfg: dict, bank: SampleBank, fold: dict, out_dir: Pa
         pred = np.zeros(len(te), np.float32)
     elif kind == "mean":
         pred = np.full(len(te), bank.y[tr].mean(), np.float32)
-    elif kind == "ridge":
-        last = bank.x[tr, -1]
+    elif kind in ("ridge", "ridge_news"):
+        X = bank.x
+        if kind == "ridge_news":
+            from .pipeline import load_news_features
+            from .data.dataset import tone_features
+            tone = np.asarray(load_news_features(cfg)[1])
+            X = np.concatenate([X, tone_features(bank, tone[:, 1] - tone[:, 2])], -1)
+        last = X[tr, -1]
         mu, sd = last.mean(0), last.std(0) + 1e-8
-        Xtr, Xva, Xte = (_flat(bank, i, mu, sd) for i in (tr, va, te))
-        ok = np.isfinite(bank.y_ohlc[tr]).all(1)                     # rows with a full candle
+        Xtr, Xva, Xte = (_flat(X, i, mu, sd) for i in (tr, va, te))
+        candle = np.isfinite(bank.y_ohlc[:, :3]).any()             # False in data.decision=open (close only)
+        Y = bank.y_ohlc if candle else bank.y[:, None]
+        ok = np.isfinite(Y[tr]).all(1)                               # rows with a full candle
         best = (np.inf, None)
         for alpha in [1e1, 1e2, 1e3, 1e4, 1e5, 1e6, 1e7]:
-            m = Ridge(alpha=alpha).fit(Xtr[ok], bank.y_ohlc[tr][ok])
-            mse = float(np.mean((m.predict(Xva)[:, 3] - bank.y[va]) ** 2))
+            m = Ridge(alpha=alpha).fit(Xtr[ok], Y[tr][ok])
+            mse = float(np.mean((m.predict(Xva).reshape(len(va), -1)[:, -1] - bank.y[va]) ** 2))
             if mse < best[0]:
                 best = (mse, alpha)
         info["alpha"] = best[1]
-        p = Ridge(alpha=best[1]).fit(Xtr[ok], bank.y_ohlc[tr][ok]).predict(Xte).astype(np.float32)
-        o, c = p[:, 0], p[:, 3]
-        p[:, 1] = np.maximum(p[:, 1], np.maximum(o, c))               # make the candle valid
-        p[:, 2] = np.minimum(p[:, 2], np.minimum(o, c))
+        p = Ridge(alpha=best[1]).fit(Xtr[ok], Y[tr][ok]).predict(Xte).reshape(len(te), -1).astype(np.float32)
+        if candle:
+            o, c = p[:, 0], p[:, 3]
+            p[:, 1] = np.maximum(p[:, 1], np.maximum(o, c))           # make the candle valid
+            p[:, 2] = np.minimum(p[:, 2], np.minimum(o, c))
+        else:
+            p = p[:, 0]
         pred = p
     else:
         raise ValueError(kind)

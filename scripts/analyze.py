@@ -36,7 +36,8 @@ plt.rcParams.update({
 COLORS = {"news": C_NEWS, "price": C_PRICE, "sentiment": C_EXTRA[0], "news_untimed": C_EXTRA[1]}
 LABELS = {"news": "News + price (MarketOracle)", "price": "Price only", "sentiment": "Sentiment score + price",
           "news_untimed": "News, not time-organised", "naive": "Naive random walk (r̂=0)",
-          "mean": "Historical mean return", "ridge": "Ridge regression (linear AR)"}
+          "mean": "Historical mean return", "ridge": "Ridge regression (linear AR)",
+          "ridge_news": "Ridge + FinBERT tone (linear price+news)"}
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--config")
@@ -95,7 +96,7 @@ def row(m: dict) -> dict:
 
 # ---- Baselines ----------------------------------------------------------------------------------
 base_rows = []
-for v in ["naive", "mean", "ridge"]:
+for v in ["naive", "mean", "ridge", "ridge_news"]:
     g = ens[(ens.variant == v) & (ens.backbone == "baseline")]
     if len(g):
         base_rows.append({"model": LABELS[v], **row(evaluate(g, args.cost_bps))})
@@ -112,7 +113,7 @@ if base_rows:
               fmt_table(pd.DataFrame(base_rows), FMT), ""]
     if len(naive):
         dm = []
-        for v, b in [("ridge", "baseline")] + [(v, b) for b in backbones for v in variants]:
+        for v, b in [("ridge", "baseline"), ("ridge_news", "baseline")] + [(v, b) for b in backbones for v in variants]:
             g = ens[(ens.variant == v) & (ens.backbone == b)]
             m = naive.merge(g, on=["date", "stock_id"], suffixes=("_0", "_1"))
             if m.empty:

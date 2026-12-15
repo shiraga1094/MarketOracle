@@ -13,7 +13,7 @@ import torch
 
 from marketoracle.config import resolve
 from marketoracle.pipeline import load_bank, news_features_for
-from marketoracle.train import apply_calibration, build_model
+from marketoracle.train import apply_calibration, build_model, news_extra_x
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--run", required=True, help="run directory containing model.pt")
@@ -33,12 +33,15 @@ if len(idx) == 0:
     raise SystemExit(f"no samples for {day.date()} {args.stock or ''}")
 
 feats = news_features_for(cfg)
-model = build_model(cfg, bank.x.shape[-1], feats.shape[1] if feats is not None else 768)
+X = bank.x if (ex := news_extra_x(cfg, bank)) is None else np.concatenate([bank.x, ex], -1)
+model = build_model(cfg, X.shape[-1], feats.shape[1] if feats is not None else 768, len(bank.panel.stock_ids))
 model.load_state_dict(ckpt["state_dict"])
 model.eval()
 sc = ckpt["scaler"]
-x = ((torch.as_tensor(bank.x[idx]) - sc["mu"]) / sc["sd"]).clamp(-5, 5)
+x = ((torch.as_tensor(X[idx]) - sc["mu"]) / sc["sd"]).clamp(-5, 5)
 inp = {"x": x}
+if cfg["model"].get("stock_embedding"):
+    inp["stock"] = torch.as_tensor(bank.s_idx[idx])
 if cfg["model"]["use_news"]:
     ids = torch.as_tensor(bank.news_ids[idx])
     inp.update(news_emb=torch.as_tensor(np.asarray(feats)[ids.clamp(min=0).numpy()]).float(), news_mask=ids >= 0,

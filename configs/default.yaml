@@ -16,6 +16,8 @@ data:
   max_news: 50               # "50 news articles": most recent K headlines in the window
   include_market_news: false # also add 0050 / whole-market headlines to every stock
   close_time: "13:30"        # Taipei market close; only news published before it is usable for t+1
+  decision: close            # close: forecast close->next close at 13:30 | open: forecast open->close of t+1 at the
+                             #   09:00 open, using overnight news and the opening gap (data/dataset.py:to_open_decision)
   exog: []                   # extra feature groups: margin sbl daytrade inst futures us (data/exog.py)
   exog_lag: 1                # TWSE/TAIFEX reports of day d come out after the close -> used from d+1
 

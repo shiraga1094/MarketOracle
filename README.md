@@ -170,6 +170,117 @@ test periods, once.
 | fewer headlines (K=20) / shorter news window (3 days) | +0.11% / +0.25% | 9/24 / 5/24 |
 | add market-wide headlines | +0.77% | 4/24 |
 | extra data on top of tuned (`data.exog`): margin / SBL / day-trading, institutional flows, futures OI, put/call ratio, NASDAQ | −0.14 … +0.05% | ≤ 21/48 |
+| on top of tuned: train from 2019 (pre-2023 days have no news, `evaluation.first_data_day`) | +0.04% | 24/48 |
+| on top of tuned: learn the return over the TAIEX (`train.excess_target`) | +0.24% | 13/48 |
+| on top of tuned: 2019 start + excess target | −0.22% | 17/48 (gain from a few folds only) |
+| on top of tuned: per-stock embedding (`model.stock_embedding`) | +0.31% | 14/48 |
+
+Averaging 10 seeds instead of 5 did not help on test either (news Transformer: 6.363 → 6.366).
+
+Ranking objectives were also tried: a pairwise ranking loss within each day (Feng et al. 2019,
+`train.rank_weight`) and early stopping on validation IC (`train.select_metric=ic`). Both made the
+validation IC lower or less stable and the MSE worse.
+
+### Analyses (`scripts/feature_importance.py`, `per_stock.py`, `news_timing.py`)
+
+* **Feature importance** (permutation on validation, 30 runs): candle shadows (`lower_shadow`,
+  `upper_shadow`) matter most for the daily ranking (IC). Removing all headlines raises validation
+  MSE by 1.1% but leaves IC unchanged. `vol_ratio20` and `ret5` add nothing to the news model.
+* **Per industry / stock**: no industry shows a significant news gain (|t| < 1.7), and the best
+  single-stock t-statistic is 2.0 out of 50 stocks. The higher DA of financials (~54%) comes from
+  their steady uptrend.
+* **News timing**: 50% of headlines are published after the 13:30 close, 15% before the 09:00 open
+  and 13% on non-trading days. A forecast made at the close can not use them, but they carry most
+  of the signal: the FinBERT tone of after-close news has a daily IC of 0.076 (t = 11) with the
+  next-day return, against 0.027 for headlines published during the session.
+
+### Open-decision variant (`configs/tuned_open.yaml`, `data.decision=open`)
+
+The forecast is made at the 09:00 open of *t+1* instead of the close of *t*. It uses all headlines
+up to 09:00 and the opening gap, and predicts the open→close return of *t+1* (buy at the open,
+sell at the close). Test 2024-01 … 2026-11, 5 seeds (`results_open/report.md`):
+
+| model | MSE ×1e4 | R²oos % | DA % | IC | L/S Sharpe, no cost | L/S Sharpe, 0.24% day-trade cost |
+|---|---|---|---|---|---|---|
+| Naive (open→close = 0) | 4.236 | 0 | – | – | – | – |
+| price | 4.223 | +0.31 | 52.30 | 0.076 | 3.30 | −1.88 |
+| price+LSTM | **4.205** | **+0.75** (DM vs naive p = 0.02) | **53.04** | 0.084 | 3.53 | −1.58 |
+| price+Transformer | 4.218 | +0.42 | 51.74 | 0.074 | 3.38 | −1.78 |
+| price+news+LSTM | 4.215 | +0.50 (p = 0.03) | 52.50 | 0.081 | **4.30** | −1.07 |
+| price+news+Transformer | 4.230 | +0.14 | 52.43 | 0.081 | 4.16 | **−0.97** |
+
+L/S = long the 10 highest and short the 10 lowest forecasts every day. Both legs are day trades,
+so the cost is paid twice a day.
+
+* In this variant the networks beat the random walk significantly for the first time. Most of the
+  gain comes from the opening gap: the gap tends to reverse during the day.
+* News does not lower the MSE here. It does improve direction and stock ranking: DA is higher for
+  the news Transformer (McNemar p = 0.006), and the L/S return is higher (paired t = +2.1 for the
+  Transformer, +2.4 for the untimed-news LSTM). At the close, news did not help the ranking
+  (t ≈ −1.4). So news helps when it is used at the right time.
+* After Taiwan day-trade costs every strategy loses money. The gross L/S edge is about 0.4% a day,
+  less than the about 0.48% a day it costs.
+
+#### Making the news branch learn more (open-decision, `configs/tuned_open_tone.yaml`)
+
+The news branch learns only from the next-day return, which is a weak signal. A headline's FinBERT
+tone matches the same-day return much better (rank IC 0.315, t = 35, `results/news_timing.csv`).
+Four news-only options were added (all off by default) and chosen on the validation periods only:
+
+| option | what it does | val MSE/naive vs base (open) | (close) |
+|---|---|---|---|
+| `train.aux_weight` = 0.3 / 1 / 3 | every encoded headline also predicts the return of the day it became public | −0.34 / −0.33 / −0.29 % | +0.05 / +0.11 / +0.17 % |
+| `model.tone_features: true` | per-day mean FinBERT tone (P(pos) − P(neg)) and log(1 + headlines) added to the price features | −0.44 % | −0.11 % |
+| `model.fusion: residual` | the sequence model sees prices only; a news head adds a zero-initialised correction | −0.64 % | +0.20 % |
+| residual + tone | both | **−0.73 %** | −0.06 % |
+
+Seed noise is about 0.24 %. In close mode nothing helps, which fits the timing result that most
+headlines arrive after the close. In open mode most of the validation gain comes from one fold
+(2024H1, validated on Oct–Dec 2023). On test, residual + tone (`configs/tuned_open_rt.yaml`) did
+**not** beat tone alone, so the validation gain from residual fusion did not carry over.
+Test results with tone features (5 seeds each, `results_open_tone/report.md`):
+
+| model | MSE ×1e4 | R²oos % | DA % | IC | L/S Sharpe, no cost | L/S Sharpe, 0.24% cost |
+|---|---|---|---|---|---|---|
+| price | 4.223 | +0.31 | 52.30 | 0.076 | 3.30 | −1.88 |
+| price+news (Ridge with tone) | 4.222 | +0.33 | 52.32 | 0.078 | – | – |
+| price+LSTM | **4.205** | **+0.75** | 53.04 | 0.084 | 3.53 | −1.58 |
+| price+Transformer | 4.218 | +0.42 | 51.74 | 0.074 | 3.38 | −1.78 |
+| price+news+LSTM | 4.209 | +0.65 (DM vs naive p = 0.015) | **53.14** | **0.087** | **4.51** | **−0.90** |
+| price+news+Transformer | 4.222 | +0.34 | 52.24 | 0.083 | 4.19 | −1.12 |
+
+Paired news-minus-price tests on daily values (t-statistic, and the number of the 6 test periods in which news is better):
+
+| backbone | MSE | DA | IC | L/S return |
+|---|---|---|---|---|
+| LSTM, tone | t = −0.65, 1/6 | +0.08, 3/6 | +0.55, 4/6 | +1.90, 4/6 |
+| Transformer, tone | −0.30, 3/6 | +1.45, 3/6 (McNemar p = 0.02) | +1.57, 5/6 | +1.73, 5/6 |
+| LSTM, no tone (before) | −1.15, 1/6 | −1.81, 1/6 | −0.48, 3/6 | +1.49, 3/6 |
+| Transformer, no tone (before) | −1.02, 1/6 | +1.82, 4/6 | +1.20, 5/6 | +2.08, 5/6 |
+
+* The tone features shrink the MSE gap to price-only and turn the LSTM's DA and IC from worse to
+  slightly better. News still does not lower the MSE, and none of the gains is significant at 5 %
+  except the Transformer's DA.
+* The proposal's first outcome (news beats price) holds for ranking and Sharpe but not for MSE.
+  The second (the gain holds in every period) is not met: news wins at most 5 of 6 periods.
+* Permutation importance on validation (`results_open_tone/feature_importance_news_lstm.csv`):
+  removing all headlines lowers the IC by 0.016 (t = 3.4) and raises the MSE by 1.0 %. That makes
+  news the second most useful input after the opening gap (IC −0.023). In the close-time model,
+  removing news did not change the IC.
+* Architecture variants (all off by default; validation only, every model type, 3 seeds × 6 folds,
+  difference in val MSE/naive vs the same setting without the option; seed noise ≈ 0.24 %):
+
+  | option | open + tone | close (`tuned.yaml`) |
+  |---|---|---|
+  | `model.cross_stock` — the final state of each stock attends to the other stocks of the same day (MASTER / HIST / RSR) | +0.18 % | −0.18 % (37/72 wins) |
+  | `model.market_gate` — 20-day TAIEX returns rescale every input feature (MASTER) | +0.19 % | +0.07 % |
+  | cross_stock + market_gate | +0.35 % | −0.10 % |
+  | `model.news_bottleneck: 16` — FinBERT 768-d → 16-d before the projection | +0.39 % | +0.09 % |
+
+  None helps by more than seed noise, so none is used. With early stopping at epoch 1–5, the
+  limit is the weak signal in daily returns, not the capacity or the structure of the network.
+* Adding tone to Ridge barely changes it (IC 0.076 → 0.078): the overnight-tone signal is small
+  next to the opening-gap reversal.
 
 Test results with `configs/tuned.yaml` (5 seeds, `results_tuned/report.md`):
 

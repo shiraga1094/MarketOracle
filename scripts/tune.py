@@ -56,7 +56,7 @@ out_dir.mkdir(parents=True, exist_ok=True)
 log = out_dir / "tuning_runs.csv"
 done = pd.read_csv(log) if log.exists() else pd.DataFrame()
 
-NEWS_ONLY = {"data.max_news", "data.news_days", "data.include_market_news"}
+NEWS_ONLY = {"data.max_news", "data.news_days", "data.include_market_news", "train.aux_weight", "model.tone_features", "model.fusion", "model.news_bottleneck"}
 
 for name, ov in cands.items():
     for variant in args.variants:
@@ -76,12 +76,13 @@ for name, ov in cands.items():
                     m = train_fold(cfg, bank, feats, fold, verbose=False)["metrics"]
                     rows.append({"candidate": name, "variant": variant, "backbone": b, "seed": seed,
                                  "fold": fold["name"], "val_mse": m["val_mse"], "val_mse_naive": m["val_mse_naive"],
-                                 "val_da": m["val_da"], "best_epoch": m["best_epoch"]})
+                                 "val_da": m["val_da"], "val_ic": m.get("val_ic"), "best_epoch": m["best_epoch"]})
                 done = pd.concat([done, pd.DataFrame(rows)], ignore_index=True)
                 done.to_csv(log, index=False)
                 r = pd.DataFrame(rows)
                 print(f"{name:16s} {variant:5s} {b:11s} s{seed}: val MSE/naive "
-                      f"{(r.val_mse / r.val_mse_naive).mean():.4f}  val DA {r.val_da.mean():.4f}", flush=True)
+                      f"{(r.val_mse / r.val_mse_naive).mean():.4f}  val DA {r.val_da.mean():.4f}  val IC {r.val_ic.mean():.4f}",
+                      flush=True)
 
 d = done[done.candidate.isin(cands)].copy()
 d["ratio"] = d.val_mse / d.val_mse_naive
