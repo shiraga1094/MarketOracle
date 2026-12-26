@@ -20,7 +20,8 @@ BANK_VERSION = 2  # bump when the SampleBank format changes (v2: next-day OHLC t
 
 def _emb_name(cfg) -> str:
     fb = cfg["finbert"]
-    return f"news_emb_{fb['model'].replace('/', '__')}_{fb['pooling']}_{fb['max_length']}"
+    body = "_body" if fb.get("text", "title") == "title_body" else ""  # scripts/encode_bodies.py
+    return f"news_emb_{fb['model'].replace('/', '__')}_{fb['pooling']}_{fb['max_length']}{body}"
 
 
 def prepare(cfg: dict, encode: bool = True) -> None:

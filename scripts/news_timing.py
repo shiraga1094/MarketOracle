@@ -12,6 +12,8 @@
    how much of the move the close-time forecast can not see.
 
     python scripts/news_timing.py
+    python scripts/news_timing.py --compare-body   # headline tone vs "headline + body" tone, on the
+                                                   # headlines that have a fetched body (encode_bodies.py)
 """
 import argparse
 
@@ -24,6 +26,8 @@ from marketoracle.pipeline import _emb_name, load_bank
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--config")
+ap.add_argument("--compare-body", action="store_true")
+ap.add_argument("--body-max-length", type=int, default=256)
 args = ap.parse_args()
 cfg = load_config(args.config)
 proc = resolve(cfg, "processed")
@@ -31,6 +35,16 @@ proc = resolve(cfg, "processed")
 news = pd.read_pickle(proc / "news.pkl")
 tone = np.load(proc / f"{_emb_name(cfg)}_tone.npy").astype(np.float32)
 news["score"] = tone[news.text_id, 1] - tone[news.text_id, 2]
+SCORES = ["score"]
+if args.compare_body:
+    from marketoracle.config import with_overrides
+    bname = _emb_name(with_overrides(cfg, **{"finbert.text": "title_body", "finbert.max_length": args.body_max_length}))
+    btone = np.load(proc / f"{bname}_tone.npy").astype(np.float32)
+    has = np.load(proc / f"{bname}_has_body.npy")
+    news = news[has[news.text_id]].copy()               # same headlines for both scores
+    news["score_body"] = btone[news.text_id, 1] - btone[news.text_id, 2]
+    SCORES = ["score", "score_body"]
+    print(f"comparing on {len(news)} news items with a body\n")
 bank = load_bank(cfg, verbose=False)
 days = bank.panel.dates
 
@@ -69,17 +83,20 @@ lr.columns = ["t", "stock_id", "same_day"]
 samples = samples.merge(lr, on=["t", "stock_id"], how="left")
 
 rows = []
-for kind in ["before_close", "after_close", "date_only"]:
-    s = (news[news.kind == kind].groupby(["t_dec", "stock_id"]).score.agg(["mean", "size"])
-         .reset_index().rename(columns={"t_dec": "t"}))
-    m = samples.merge(s, on=["t", "stock_id"])
-    for ret in ["same_day", "next_day", "gap", "intraday"]:
-        g = m.dropna(subset=[ret]).groupby("t")
-        ic = g.apply(lambda d: d["mean"].rank().corr(d[ret].rank()) if len(d) >= 5 else np.nan,
-                     include_groups=False).dropna()
-        rows.append({"news": kind, "return": ret, "stock-days": len(m), "IC": ic.mean(),
-                     "t-stat": ic.mean() / ic.std() * np.sqrt(len(ic)), "days": len(ic)})
+for col in SCORES:
+    for kind in ["before_close", "after_close", "date_only"]:
+        s = (news[news.kind == kind].groupby(["t_dec", "stock_id"])[col].agg(["mean", "size"])
+             .reset_index().rename(columns={"t_dec": "t"}))
+        m = samples.merge(s, on=["t", "stock_id"])
+        for ret in ["same_day", "next_day", "gap", "intraday"]:
+            g = m.dropna(subset=[ret]).groupby("t")
+            ic = g.apply(lambda d: d["mean"].rank().corr(d[ret].rank()) if len(d) >= 5 else np.nan,
+                         include_groups=False) if len(m) else pd.Series(dtype=float)
+            ic = pd.Series(np.asarray(ic, dtype=float).ravel()).dropna()   # empty groups give a DataFrame
+            rows.append({"text": {"score": "headline", "score_body": "headline+body"}[col], "news": kind,
+                         "return": ret, "stock-days": len(m), "IC": ic.mean(),
+                         "t-stat": ic.mean() / ic.std() * np.sqrt(len(ic)), "days": len(ic)})
 out = pd.DataFrame(rows)
 print("== FinBERT tone vs returns (daily cross-sectional rank IC) ==")
 print(out.to_string(index=False, float_format=lambda v: f"{v:.4f}"))
-out.to_csv(resolve(cfg, "results") / "news_timing.csv", index=False)
+out.to_csv(resolve(cfg, "results") / ("news_timing_body.csv" if args.compare_body else "news_timing.csv"), index=False)

@@ -10,6 +10,11 @@ Seeds are averaged. Taiwan colour convention: red = close >= open, green = close
     python scripts/plot_kline.py --stock 2317 --model price_transformer --start 2025-03-01 --end 2025-05-31
     python scripts/plot_kline.py --stock 2330 --model ridge_baseline
     python scripts/plot_kline.py --stock 2330 --layout split
+    python scripts/plot_kline.py --config configs/tuned_open_tone.yaml --stock 2330   # open decision
+
+Open-decision runs (data.decision=open) forecast only open -> close of day d+1, made at its 09:00 open:
+the predicted candle is the actual open to the predicted close (body only, no high/low forecast), and
+the actual candles are read from the processed price file.
 """
 import argparse
 from pathlib import Path
@@ -47,12 +52,23 @@ if not files:
 p = pd.concat([pd.read_csv(f, dtype={"stock_id": str}, parse_dates=["date", "target_date"]) for f in files])
 p = p[p.stock_id == args.stock]
 cols = ["pred_open", "pred_high", "pred_low", "pred_close"]
-if not set(cols) <= set(p.columns):
-    raise SystemExit(f"{args.model} predicts only the close (train with model.target=ohlc)")
-d = (p.groupby("target_date")
-     .agg(**{c: (c, "mean") for c in cols}, open=("open_t1", "first"), high=("high_t1", "first"),
-          low=("low_t1", "first"), close=("close_t1", "first"), seeds=("pred_close", "size"))
-     .sort_index())
+open_mode = cfg["data"].get("decision", "close") == "open"
+if open_mode:  # forecast made at the open: predicted candle = actual open -> predicted close
+    px = pd.read_csv(resolve(cfg, "processed") / f"prices_{cfg['data']['price_source']}.csv",
+                     dtype={"stock_id": str}, parse_dates=["date"])
+    px = px[px.stock_id == args.stock].set_index("date")[["open", "high", "low", "close"]]
+    d = (p.groupby("target_date").agg(pred_close=("pred_close", "mean"), seeds=("pred_close", "size"))
+         .join(px, how="inner").sort_index())
+    d["pred_open"] = d["open"]
+    d["pred_high"] = d[["pred_open", "pred_close"]].max(axis=1)
+    d["pred_low"] = d[["pred_open", "pred_close"]].min(axis=1)
+else:
+    if not set(cols) <= set(p.columns):
+        raise SystemExit(f"{args.model} predicts only the close (train with model.target=ohlc)")
+    d = (p.groupby("target_date")
+         .agg(**{c: (c, "mean") for c in cols}, open=("open_t1", "first"), high=("high_t1", "first"),
+              low=("low_t1", "first"), close=("close_t1", "first"), seeds=("pred_close", "size"))
+         .sort_index())
 if args.start:
     d = d[d.index >= pd.Timestamp(args.start)]
 if args.end:
@@ -88,8 +104,13 @@ plt.rcParams.update({"font.family": ["Noto Sans CJK TC", "Noto Sans CJK JP", "We
 A = [d[c].to_numpy() for c in ["open", "high", "low", "close"]]
 P = [d[c].to_numpy() for c in cols]
 mape = np.mean(np.abs(d.pred_close / d.close - 1)) * 100
-hit = np.mean((np.sign(d.pred_close - d.close.shift(1)) == np.sign(d.close.diff())).iloc[1:]) * 100
-desc = f"{args.model}, one-day-ahead, {int(d.seeds.max())} seeds avg — close MAPE {mape:.2f}%, direction hit {hit:.0f}%"
+if open_mode:  # direction of the day: close vs open
+    hit = np.mean(np.sign(d.pred_close - d.open) == np.sign(d.close - d.open)) * 100
+    desc = (f"{args.model}, open decision (forecast at 09:00 open → close), {int(d.seeds.max())} seeds avg — "
+            f"close MAPE {mape:.2f}%, direction hit {hit:.0f}%")
+else:
+    hit = np.mean((np.sign(d.pred_close - d.close.shift(1)) == np.sign(d.close.diff())).iloc[1:]) * 100
+    desc = f"{args.model}, one-day-ahead, {int(d.seeds.max())} seeds avg — close MAPE {mape:.2f}%, direction hit {hit:.0f}%"
 
 if args.layout == "overlay":
     fig, ax = plt.subplots(figsize=(13, 5.5))
