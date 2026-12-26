@@ -125,7 +125,9 @@ def aux_loss(model: nn.Module, data: "GpuData", inp: dict, bidx: torch.Tensor) -
 
 def news_extra_x(cfg: dict, bank: SampleBank) -> np.ndarray | None:
     """Optional explicit news features appended to the price features (model.tone_features)."""
-    if not (cfg["model"]["use_news"] and cfg["model"].get("tone_features")):
+    m = cfg["model"]
+    # tone_for_price: price-only control that receives the same tone features (no news branch)
+    if not (m.get("tone_features") and (m["use_news"] or m.get("tone_for_price"))):
         return None
     from .pipeline import load_news_features
     tone = np.asarray(load_news_features(cfg)[1])

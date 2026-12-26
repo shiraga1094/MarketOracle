@@ -56,7 +56,7 @@ out_dir.mkdir(parents=True, exist_ok=True)
 log = out_dir / "tuning_runs.csv"
 done = pd.read_csv(log) if log.exists() else pd.DataFrame()
 
-NEWS_ONLY = {"data.max_news", "data.news_days", "data.include_market_news", "train.aux_weight", "model.tone_features", "model.fusion", "model.news_bottleneck"}
+NEWS_ONLY = {"data.max_news", "data.news_days", "data.include_market_news", "train.aux_weight", "model.tone_features", "model.fusion", "model.news_bottleneck", "finbert.text", "finbert.max_length"}
 
 for name, ov in cands.items():
     for variant in args.variants:

@@ -34,6 +34,11 @@ ABLATIONS = {
                      "model.news_time_encoding": False, "model.causal_news": False},
 }
 
+CONTROLS = {
+    # price-only network + the daily tone features the news models get (separates tone from the news branch)
+    "price_tone": {"model.use_news": False, "model.tone_for_price": True},
+}
+
 ap = argparse.ArgumentParser()
 ap.add_argument("--config")
 ap.add_argument("--backbones", nargs="+", default=["lstm", "transformer"])
@@ -49,7 +54,7 @@ args = ap.parse_args()
 base = load_config(args.config, args.overrides)
 variants = dict(VARIANTS, **(ABLATIONS if args.ablations else {}))
 if args.variants:
-    variants = {k: v for k, v in {**VARIANTS, **ABLATIONS}.items() if k in args.variants}
+    variants = {k: v for k, v in {**VARIANTS, **ABLATIONS, **CONTROLS}.items() if k in args.variants}
 folds = [f for f in base["evaluation"]["folds"] if not args.folds or f["name"] in args.folds]
 results = resolve(base, "results")
 bank = load_bank(base)

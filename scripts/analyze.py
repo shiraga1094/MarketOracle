@@ -33,9 +33,10 @@ plt.rcParams.update({
     "grid.color": GRID, "grid.linewidth": 0.8, "axes.axisbelow": True, "legend.frameon": False,
     "lines.linewidth": 2, "figure.dpi": 130,
 })
-COLORS = {"news": C_NEWS, "price": C_PRICE, "sentiment": C_EXTRA[0], "news_untimed": C_EXTRA[1]}
+COLORS = {"news": C_NEWS, "price": C_PRICE, "sentiment": C_EXTRA[0], "news_untimed": C_EXTRA[1],
+          "price_tone": C_PRICE}
 LABELS = {"news": "News + price (MarketOracle)", "price": "Price only", "sentiment": "Sentiment score + price",
-          "news_untimed": "News, not time-organised", "naive": "Naive random walk (r̂=0)",
+          "news_untimed": "News, not time-organised", "price_tone": "Price + tone (no news branch)", "naive": "Naive random walk (r̂=0)",
           "mean": "Historical mean return", "ridge": "Ridge regression (linear AR)",
           "ridge_news": "Ridge + FinBERT tone (linear price+news)"}
 
@@ -63,7 +64,7 @@ keys = ["variant", "backbone", "fold", "date", "stock_id"]
 ens = (allp.groupby(keys, as_index=False)
        .agg(y=("y", "first"), yhat=("yhat", "mean"), close_t=("close_t", "first"),
             close_t1=("close_t1", "first"), n_news=("n_news", "first"), n_seeds=("seed", "nunique")))
-variants = [v for v in ["price", "news", "sentiment", "news_untimed"] if v in ens["variant"].unique()]
+variants = [v for v in ["price", "news", "sentiment", "news_untimed", "price_tone"] if v in ens["variant"].unique()]
 backbones = [b for b in ["lstm", "transformer"] if b in ens["backbone"].unique()]
 seed_table = pd.read_csv(results / "metrics_all.csv") if (results / "metrics_all.csv").exists() else None
 
